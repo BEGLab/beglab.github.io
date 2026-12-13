@@ -1,0 +1,9 @@
+---
+title: "Aureliano Bombarely elected ERGA Vice-Chair"
+date: 2026-11-02
+description: "Aureliano joins the Executive Board of the European Reference Genome Atlas."
+image: /assets/social/news-2026-11-02-erga-vice-chair.png
+image-alt: "Share card: News. Aureliano Bombarely elected ERGA Vice-Chair. 2026-11-02, Bombarely Lab news."
+---
+
+Aureliano Bombarely was elected Vice-Chair of the [European Reference Genome Atlas (ERGA)](https://www.erga-biodiversity.eu/), the pan-European initiative that produces reference genomes for European species to support biodiversity research and conservation. He joins the ERGA Executive Board ([ERGA community page](https://www.erga-biodiversity.eu/community-contacts)).

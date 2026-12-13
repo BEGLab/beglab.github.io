@@ -1,0 +1,58 @@
+---
+title: "About us"
+description: "The Bombarely Lab: our history, from Virginia Tech (2014) to Milan (2019) and the IBMCP in Valencia (2021)."
+listing:   # PhD students per stage, built from data/people.yml (consented only)
+  - id: students-vt
+    contents: generated/students_vt.yml
+    template: _templates/raw.ejs
+  - id: students-unimi
+    contents: generated/students_unimi.yml
+    template: _templates/raw.ejs
+  - id: students-ibmcp
+    contents: generated/students_ibmcp.yml
+    template: _templates/raw.ejs
+---
+
+## Our history
+
+The Bombarely Lab started in 2014 and has worked in three countries. The questions have stayed the same: how genomes change, and how we read them.
+
+::: {.lab-timeline}
+
+::: {.timeline-stage}
+### ![](/assets/flags/us.svg){.flag alt="Flag of the United States"} 2014 · Virginia Tech, USA
+
+The lab was founded when Aureliano Bombarely joined the [Department of Horticulture at Virginia Tech](https://news.vt.edu/articles/2014/10/100714-cals-bombarely.html) (Blacksburg, Virginia) as Assistant Professor of translational plant genomics and bioinformatics. There the lab sequenced, assembled and annotated the genomes of ornamental crops and model plants, such as petunia, gloxinia and *Nicotiana benthamiana*.
+
+::: {#students-vt}
+:::
+:::
+
+::: {.timeline-stage}
+### ![](/assets/flags/it.svg){.flag alt="Flag of Italy"} 2019 · University of Milan, Italy
+
+In January 2019 the lab moved to the University of Milan (La Statale), when Aureliano Bombarely joined the Department of Biosciences as Associate Professor (*Professore di seconda fascia*) in the Botany section. The Milan years centred on the olive: its genome, and the diversity, population history and domestication of olive trees. The lab also took part in the genome of the mango cultivar 'Tommy Atkins'.
+
+Key papers from this stage:
+
+- Jiménez‐Ruiz, J., Ramírez‐Tejero, J.A., Fernández‐Pozo, N., Leyva‐Pérez, M.d.l.O., Yan, H., Rosa, R.d.l., Belaj, A., Montes, E., Rodríguez‐Ariza, M.O., Navarro, F., Barroso, J.B., Beuzón, C.R., Valpuesta, V., **Bombarely, A.** and Luque, F. (2020) 'Transposon activation is a major driver in the genome evolution of cultivated olive trees (*Olea europaea* L.)', *The Plant Genome*, 13, e20010. [doi:10.1002/tpg2.20010](https://doi.org/10.1002/tpg2.20010)
+- Friel, J., **Bombarely, A.**, Fornell, C.D., Luque, F. and Fernández-Ocaña, A.M. (2021) 'Comparative analysis of genotyping by sequencing and whole-genome sequencing methods in diversity studies of *Olea europaea* L.', *Plants*, 10, 2514. [doi:10.3390/plants10112514](https://doi.org/10.3390/plants10112514)
+- **Bombarely, A.**, Doulis, A.G., Lambrou, K.K., Zioutis, C., Margaritis, E. and Koubouris, G. (2021) 'Elucidation of the origin of the monumental olive tree of Vouves in Crete, Greece', *Plants*, 10, 2374. [doi:10.3390/plants10112374](https://doi.org/10.3390/plants10112374)
+- **Bombarely, A.**, Friel, J. and Luque, F. (2023) 'Olive genome structure, evolution and domestication', in *The Olive*, pp. 121–130. [doi:10.1079/9781789247350.0005](https://doi.org/10.1079/9781789247350.0005)
+- Mango Genome Consortium, Bally, I.S.E., **Bombarely, A.**, Chambers, A.H., Cohen, Y., Dillon, N.L., Innes, D.J., Islas-Osuna, M.A., Kuhn, D.N., Mueller, L.A., Ophir, R., Rambani, A., Sherman, A. and Yan, H. (2021) 'The ‘Tommy Atkins’ mango genome reveals candidate genes for fruit quality', *BMC Plant Biology*, 21, 108. [doi:10.1186/s12870-021-02858-1](https://doi.org/10.1186/s12870-021-02858-1)
+
+::: {#students-unimi}
+:::
+
+:::
+
+::: {.timeline-stage}
+### ![](/assets/flags/es.svg){.flag alt="Flag of Spain"} 2021 · IBMCP (CSIC-UPV), Valencia, Spain
+
+Since 2021 the lab has been at the [Institute for Plant Molecular and Cell Biology (IBMCP)](https://www.ibmcp.upv.es), a joint centre of the Spanish National Research Council (CSIC) and the Universitat Politècnica de València (UPV). Today it develops AI-based tools for genome annotation and studies genome evolution from crops to biodiversity genomes. See [Research](research/index.qmd).
+
+::: {#students-ibmcp}
+:::
+:::
+
+:::

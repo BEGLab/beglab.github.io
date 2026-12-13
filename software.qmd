@@ -1,0 +1,15 @@
+---
+title: "Software"
+description: "Open-source tools from the Bombarely Lab."
+listing:
+  id: software
+  contents: generated/software.yml
+  template: _templates/software.ejs
+  sort: false
+  page-size: 200
+---
+
+Our tools are open source and live on GitHub; each repository states its licence and how to cite it.
+
+::: {#software}
+:::

@@ -1,0 +1,416 @@
+/*-- scss:defaults --*/
+// Privacy: no Google Fonts. IBM Plex is self-hosted (assets/fonts/, OFL).
+$web-font-path: false;
+$font-family-sans-serif: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+$font-family-monospace: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+// Palette from the lab logo (LabLogo_v2)
+$primary: #773E9C;
+$dark: #3B1F4F;
+$navbar-bg: #ffffff;
+$navbar-fg: $dark;
+$navbar-hl: $primary;
+$footer-bg: #ffffff;
+$body-bg: #FBFAFC;
+$body-color: #1E1424;
+$headings-color: $dark;
+$link-color: $primary;
+
+// Direction A, "Genome browser" (design canvas 2026-12-12): track colours
+$band: #F1EBF6;
+$muted: #5B5066;
+$te: #B86E00;        // transposable elements (amber)
+$ai: #0B7A70;        // AI predictions (teal)
+$utr: #B48CCB;       // UTRs, lilac reads
+$highlight: #FFE58A;
+$condensed: "IBM Plex Sans Condensed", "IBM Plex Sans", system-ui, sans-serif;
+
+// IBMCP corporate identity (Plantilla_Carta_IBMCP)
+$ibmcp-green: #648B1A;
+$ibmcp-dark: #144633;
+
+/*-- scss:rules --*/
+/* IBM Plex (SIL Open Font License 1.1, see OFL.txt), self-hosted from
+   @fontsource packages: latin + latin-ext subsets only. */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(/assets/fonts/ibm-plex-sans-latin-ext-400-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(/assets/fonts/ibm-plex-sans-latin-400-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 400;
+  src: url(/assets/fonts/ibm-plex-sans-latin-ext-400-italic.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: italic;
+  font-display: swap;
+  font-weight: 400;
+  src: url(/assets/fonts/ibm-plex-sans-latin-400-italic.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(/assets/fonts/ibm-plex-sans-latin-ext-600-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(/assets/fonts/ibm-plex-sans-latin-600-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(/assets/fonts/ibm-plex-sans-latin-ext-700-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(/assets/fonts/ibm-plex-sans-latin-700-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'IBM Plex Sans Condensed';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(/assets/fonts/ibm-plex-sans-condensed-latin-ext-500-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'IBM Plex Sans Condensed';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(/assets/fonts/ibm-plex-sans-condensed-latin-500-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'IBM Plex Sans Condensed';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(/assets/fonts/ibm-plex-sans-condensed-latin-ext-600-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'IBM Plex Sans Condensed';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url(/assets/fonts/ibm-plex-sans-condensed-latin-600-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(/assets/fonts/ibm-plex-mono-latin-ext-400-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(/assets/fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(/assets/fonts/ibm-plex-mono-latin-ext-500-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url(/assets/fonts/ibm-plex-mono-latin-500-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+.navbar-logo {
+  max-height: 44px;
+}
+
+.nav-footer {
+  border-top: 2px solid $ibmcp-green;
+  align-items: center;
+}
+
+.footer-logo {
+  height: 40px;
+  width: auto;
+  margin: 0 0.5rem;
+}
+
+.footer-logo-ibmcp {
+  height: 48px;
+}
+
+.footer-address {
+  color: $ibmcp-dark;
+  font-size: 0.75rem;
+}
+
+
+.research-group .card h4,
+.research-cards .card h4 {
+  margin-top: 0;
+}
+
+.research-group .bi,
+.research-cards .bi,
+#quarto-document-content li > .bi {
+  color: $primary;
+  margin-right: 0.35rem;
+}
+
+.research-group h3 {
+  font-size: 1.25rem;
+  color: $dark;
+  min-height: 3em;   // keep the two columns' first cards aligned
+}
+
+.people-grid .person-name {
+  font-size: 1.15rem;
+  margin: 0.25rem 0;
+}
+
+.person-photo {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.person-period,
+.person-now {
+  color: $gray-600;
+  font-size: 0.9rem;
+  margin-bottom: 0.25rem;
+}
+
+// Projects
+.project-acronym { color: $primary; }
+.project-meta { color: $gray-600; font-size: 0.95em; }
+.project-publicity {
+  border-top: 1px solid $gray-300;
+  padding-top: 0.75rem;
+  .funder-logo { max-height: 56px; max-width: 100%; display: block; margin-bottom: 0.5rem; }
+  .publicity-sentence { font-size: 0.85em; color: $gray-600; margin-bottom: 0; }
+}
+
+// Software and data
+.tool-partners, .genome-common { color: $gray-600; }
+.tool-name, .genome-species { font-size: 1.25rem; }
+
+// People cards
+.person { text-align: center; }
+.person-photo { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; margin: 0 auto 0.75rem; display: block; }
+.person-initials {
+  background: rgba($primary, 0.12); color: $primary;
+  font-size: 2.25rem; font-weight: 600; line-height: 120px; text-align: center;
+}
+.person-profiles a { font-size: 1.3rem; margin: 0 0.3rem; color: $primary; }
+.person-profiles a:hover { color: $dark; }
+.tool-authors { color: $gray-600; font-size: 0.95em; }
+
+// Lab history timeline
+.lab-timeline {
+  border-left: 3px solid $primary;
+  margin-left: 0.5rem;
+  padding-left: 1.5rem;
+  .timeline-stage { position: relative; margin-bottom: 1.5rem; }
+  .timeline-stage::before {
+    content: ""; position: absolute; left: calc(-1.5rem - 9px); top: 0.45rem;
+    width: 15px; height: 15px; border-radius: 50%;
+    background: $primary; border: 3px solid $body-bg;
+  }
+  h3 { margin-top: 0; }
+  .flag { height: 1.1em; width: auto; vertical-align: -0.1em; margin-right: 0.4rem;
+          border: 1px solid rgba(0,0,0,.15); border-radius: 2px; }
+  .bi { color: $primary; }
+  .stage-students { display: block; margin-top: 0.5rem; font-style: italic; }
+}
+
+// People sections: full cards for current members, compact ones for the rest
+.people-section { margin-top: 2.5rem; border-bottom: 2px solid $primary; padding-bottom: 0.3rem; }
+.people-site { margin-top: 1.5rem; font-size: 1.15rem; color: $primary; }
+.people-note { color: $gray-600; font-style: italic; }
+.person-role .badge { background: $primary; font-weight: 500; }
+.person-compact {
+  font-size: 0.88rem;
+  .person-name { font-size: 1rem; margin-bottom: 0.25rem; }
+  .person-role { margin-bottom: 0.25rem; }
+  .person-role .badge { background: $gray-500; }
+  .person-profiles a { font-size: 1.05rem; }
+  p { margin-bottom: 0.35rem; }
+}
+
+// Preprints (not yet peer reviewed) on the Publications page
+.pub-preprint {
+  display: inline-block; font-size: 0.75em; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 0.03em; padding: 0.05rem 0.45rem; margin-right: 0.3rem;
+  border: 1px solid $gray-500; border-radius: 0.25rem; color: $gray-700; background: $gray-100;
+}
+
+// Navbar: "Join us" as a pill button (the last right-hand item)
+.navbar-nav.ms-auto .nav-link[href$="join.html"] {
+  background: $primary;
+  color: #fff !important;
+  border-radius: 999px;
+  padding: 0.45rem 1.1rem !important;
+  font-weight: 600;
+}
+
+
+// ── Direction A: genome-browser look ─────────────────────────────────────
+.navbar { border-bottom: 1px solid #E4DCEA; }
+.navbar .nav-link, .navbar .dropdown-item { font-family: $condensed; font-weight: 500; }
+.navbar-title { font-weight: 700; }
+
+.btn-highlight { background: $highlight; color: #1E1424; font-weight: 600; }
+.btn-highlight:hover { background: darken($highlight, 8%); color: #1E1424; }
+.btn-dark { background: $dark; border-color: $dark; font-weight: 600; }
+
+// Hero: text beside a genome-browser panel whose tracks are the research lines
+.hero {
+  display: flex; flex-wrap: wrap; gap: 2.5rem; align-items: center;
+  max-width: 1240px; margin: 1.5rem auto 3rem;
+}
+.hero-text { flex: 1 1 340px; min-width: 0; }
+.hero-kicker { font-family: $font-family-monospace; font-size: 0.875rem; color: $muted; }
+h1.hero-title {
+  font-size: clamp(2.1rem, 4.2vw, 3.1rem); line-height: 1.05; font-weight: 700;
+  margin: 0.75rem 0 1.25rem; border: 0;
+}
+.genome-browser {
+  flex: 1.3 1 460px; min-width: 0; background: #fff; border: 1px solid #E4DCEA;
+  border-radius: 10px; overflow: hidden; box-shadow: 0 18px 40px -24px rgba(59, 31, 79, 0.45);
+}
+.gb-bar {
+  display: flex; gap: 0.5rem; padding: 0.55rem 1rem; background: $band;
+  font-family: $font-family-monospace; font-size: 0.8rem; color: $muted;
+}
+.gb-chr { font-weight: 500; color: $dark; }
+.gb-hint { margin-left: auto; }
+.gb-body { padding: 0.8rem 1rem 1rem; display: flex; flex-direction: column; gap: 0.2rem; }
+.gb-ruler {
+  display: flex; justify-content: space-between; padding: 0 0 0.25rem 7.5rem;
+  border-bottom: 1px solid #CFC3D8; font-family: $font-family-monospace; font-size: 0.72rem; color: $muted;
+}
+.genome-browser a.track {
+  display: flex; align-items: center; gap: 0.75rem; min-height: 46px;
+  text-decoration: none; border-radius: 6px; padding: 0 0.25rem;
+  &:hover, &:focus-visible { background: #F7F3FA; }
+}
+.track-label {
+  width: 6.75rem; flex: none; font-family: $condensed; font-weight: 600;
+  font-size: 0.875rem; color: $dark;
+}
+.track-lane { flex: 1; position: relative; height: 26px; min-width: 0; }
+.track-lane i { position: absolute; display: block; }
+.gb-seq {
+  font-family: $font-family-monospace; font-size: 0.8rem; letter-spacing: 0.16em;
+  color: $muted; white-space: nowrap; overflow: hidden; line-height: 26px;
+}
+.gm-intron { top: 12px; height: 2px; background: $primary; }
+.gm-utr { top: 7px; height: 12px; background: $utr; }
+.gm-cds { top: 3px; height: 20px; background: $primary; }
+.gm-arrow {
+  top: 4px; width: 0; height: 0; border-top: 9px solid transparent;
+  border-bottom: 9px solid transparent; border-left: 12px solid $primary;
+}
+.te { top: 6px; height: 14px; background: $te; clip-path: polygon(0 0, 78% 0, 100% 50%, 78% 100%, 0 100%); }
+.te-rev { clip-path: polygon(22% 0, 100% 0, 100% 100%, 22% 100%, 0 50%); }
+.ai { top: 7px; height: 12px; border: 2px solid $ai; }
+.hom { top: 8px; height: 10px; background: $band; border: 1px solid $utr; }
+.gb-caption { margin: 0; padding: 0.55rem 1rem; border-top: 1px solid #E4DCEA; font-size: 0.85rem; color: $muted; }
+
+// Full-width bands
+.band { padding: 3.25rem 0; }
+.band-tint { background: $band; }
+.band-dark { background: $dark; color: #F4EEF8; }
+.band-inner { max-width: 1240px; margin: 0 auto; padding: 0 1rem; }
+.band-plain { padding-top: 3.25rem; padding-bottom: 3.25rem; }
+h2.band-title { font-size: 2rem; line-height: 1.1; margin: 0 0 0.4rem; border: 0; }
+.band-dark h2.band-title { color: #fff; }
+.band-lead { display: block; color: #3A2E42; max-width: 46em; margin-bottom: 1.75rem; }
+.band-dark .band-lead { color: #DCCFE6; }
+.band-dark .band-lead a { color: $highlight; }
+.band-tint .card { border: 0; }
+
+// Lab as a genome track: coverage (papers per year) and reads (PhD students)
+.lab-track { background: #fff; border: 1px solid #E4DCEA; border-radius: 10px; padding: 1.25rem 1.25rem 1rem; }
+.track-title { font-family: $condensed; font-weight: 600; font-size: 0.95rem; color: $dark; margin: 0 0 0.5rem; }
+.coverage { display: flex; align-items: flex-end; gap: 4px; height: 170px; margin-bottom: 1.75rem; }
+.cov-col { flex: 1; min-width: 0; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 3px; }
+.cov-n, .cov-year { font-family: $font-family-monospace; font-size: 0.7rem; color: $muted; }
+.cov-bar { width: 100%; background: $primary; border-radius: 2px 2px 0 0; }
+.cov-year { border-top: 1px solid #CFC3D8; width: 100%; text-align: center; padding-top: 2px; }
+.reads { position: relative; display: flex; flex-direction: column; gap: 8px; padding-top: 2rem; }
+.stages { position: absolute; inset: 0; }
+.stage {
+  position: absolute; top: 0; bottom: 0; padding: 0.2rem 0.5rem; font-size: 0.78rem; color: $muted;
+  border-right: 1px dashed #CFC3D8; background: #F7F3FA; overflow: hidden; white-space: nowrap;
+  &:nth-child(2) { background: #fff; }
+}
+.read {
+  position: relative; background: $utr; color: #1E1424; font-size: 0.8rem;
+  padding: 2px 8px; border-radius: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.read-running { background: $primary; color: #fff; border-radius: 3px 0 0 3px; }
+.track-note { font-size: 0.85rem; color: $muted; margin: 0.75rem 0 0; }
+
+// Tools band
+.tool-chips { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+a.tool-chip {
+  font-family: $font-family-monospace; font-weight: 500; font-size: 0.95rem; color: $highlight;
+  background: #4A2A61; border-radius: 6px; padding: 0.5rem 0.85rem; text-decoration: none;
+  &:hover, &:focus-visible { background: #5A3575; color: #fff; }
+}
+
+.home-closing { display: flex; flex-wrap: wrap; gap: 1.5rem 2.5rem; align-items: center; }
+.home-about { flex: 1 1 420px; min-width: 0; }
+.home-closing .join-banner { flex: 1 1 320px; margin: 0; }
+
+// Home: the hero carries the page's h1, so Quarto's title block is not shown
+body.home #title-block-header { display: none; }
+
+@media (max-width: 600px) {
+  .cov-n { display: none; }
+  .cov-col:nth-child(even) .cov-year { visibility: hidden; }
+  .gb-hint { display: none; }
+}

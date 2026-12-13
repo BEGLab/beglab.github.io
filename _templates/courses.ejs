@@ -1,0 +1,15 @@
+<%
+// University courses, sorted by site (IBMCP, UNIMI, VT) then latest year
+// (scripts/prepare_data.py). Output is Markdown: no indentation.
+const SITES = {IBMCP: "IBMCP (CSIC-UPV) and UPV, Valencia", UNIMI: "University of Milan (UNIMI)", VT: "Virginia Tech (VT)"};
+let site = null;
+%>
+<% for (const c of items) { %>
+<% if (c.site !== site) { site = c.site; %>
+
+### <%= SITES[site] %> {.teaching-site}
+
+<% } %>
+- **<%- c.title %>**<% if (c.code) { %> (<%= c.code %>)<% } %> · <%= c.years_text %>  
+<% if (c.link) { %>[<%- c.programme %>](<%= c.link %>)<% } else { %><%- c.programme %><% } %><% if (c.credits) { %>, <%= c.credits %> credits<% } %><% if (c.cotaught) { %>; co-taught with <%- c.cotaught %><% } %>.<% if (c.note) { %> <%- c.note %><% } %><% if (c.material) { %> [<i class="bi bi-file-earmark-slides"></i> Course material](<%= c.material %>){.teaching-material}<% } %>
+<% } %>

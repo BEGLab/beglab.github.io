@@ -1,0 +1,19 @@
+<%
+// Items arrive public-only and sorted by name (scripts/prepare_data.py).
+// No indentation: Quarto passes this output through Markdown.
+const groups = [["lab", "Lab tools"], ["community", "Community tools"]];
+%>
+<% for (const [kind, heading] of groups) { const tools = items.filter(t => t.kind === kind); if (!tools.length) continue; %>
+<h2 class="software-group"><%= heading %></h2>
+<div class="grid software-grid">
+<% for (const t of tools) { %>
+<div class="g-col-12 g-col-md-6 card p-3 tool" <%= metadataAttrs(t) %>>
+<h3 class="tool-name"><a href="<%= t.repo %>"><%= t.name %></a></h3>
+<% if (t.authors && t.authors.length) { %><p class="tool-authors"><i class="bi bi-people"></i> <%= t.authors.join(", ") %></p><% } %>
+<% if (t.partners && t.partners.length) { %><p class="tool-partners">with <%= t.partners.join(", ") %></p><% } %>
+<p class="tool-description"><%= t.description %></p>
+<p class="tool-links"><a href="<%= t.repo %>"><i class="bi bi-github"></i> Code</a><% if (t.doi) { %> · <a href="https://doi.org/<%= t.doi %>"><i class="bi bi-link-45deg"></i> DOI <%= t.doi %></a><% } %><% if (t.paper) { %> · <a href="https://doi.org/<%= t.paper %>"><i class="bi bi-journal-text"></i> Paper</a><% } %></p>
+</div>
+<% } %>
+</div>
+<% } %>

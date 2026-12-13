@@ -1,0 +1,15 @@
+---
+title: "Data"
+description: "Genomes produced by the Bombarely Lab."
+listing:
+  id: genomes
+  contents: generated/genomes.yml
+  template: _templates/genomes.ejs
+  sort: false
+  page-size: 200
+---
+
+Genome assemblies and annotations produced by the lab, with links to the public repositories that hold them.
+
+::: {#genomes}
+:::

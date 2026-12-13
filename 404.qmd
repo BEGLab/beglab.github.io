@@ -1,0 +1,8 @@
+---
+title: "Page not found"
+---
+
+The page you were looking for is not here. It may have moved when we rebuilt
+the site in December 2026.
+
+[Go to the home page](/){.btn .btn-dark .me-2} [Read about our research](/research/index.html){.btn .btn-highlight}

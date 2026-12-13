@@ -1,0 +1,73 @@
+# University courses (degree programmes). From the PI's CV (2026-10-21) and
+# the PI (2026-12-12). site: IBMCP, UNIMI or VT. material: a page with the
+# course's slides on this site.
+- title: Plant Genomics
+  site: IBMCP
+  programme: "Master's Degree in Plant Molecular and Cellular Biotechnology (UPV, taught at the IBMCP)"
+  link: https://ibmcp.upv.es/master-universitario-en-biotecnologia-molecular-y-celular-de-plantas/
+  years: [2022, 2023, 2024, 2025, 2026]
+  note: "Genomics classes within the course, including variant calling."
+- title: Genomics and Transcriptomics
+  code: F4B-3
+  site: UNIMI
+  programme: "University of Milan"
+  credits: 12
+  years: [2020, 2021]
+  cotaught: "Giulio Pavesi and Federico Zambelli"
+  note: "The genomics and genome assembly block."
+  material: genomics-2020.qmd
+- title: Plant Evolution and Domestication
+  code: F91-33
+  site: UNIMI
+  programme: "University of Milan"
+  credits: 6
+  years: [2021]
+- title: Plant Development
+  code: F3B-2
+  site: UNIMI
+  programme: "University of Milan"
+  credits: 6
+  years: [2020, 2021]
+  cotaught: "Fabio Fornara"
+- title: Applied and Environmental Botany
+  code: F91-7
+  site: UNIMI
+  programme: "University of Milan (Botanica ambientale ed applicata)"
+  credits: 6
+  years: [2020]
+- title: Plant–Environment Interactions
+  code: F91-19
+  site: UNIMI
+  programme: "University of Milan (Sistemi integrati delle piante)"
+  credits: 6
+  years: [2019]
+  cotaught: "Fabio Fornara"
+  note: "Plants and abiotic stress; plants and domestication."
+- title: Plant Genomics
+  code: CSES 5844
+  site: VT
+  programme: "Translational Plant Sciences graduate programme, Virginia Tech"
+  credits: 4
+  years: [2016, 2018]
+  cotaught: "M.A. Saghai Maroof, David Haak and Song Li"
+- title: Introduction to Data Genomic Science
+  code: CSES/HORT/ALS 5224
+  site: VT
+  programme: "Virginia Tech"
+  credits: 4
+  years: [2018]
+  cotaught: "Song Li"
+- title: Introduction to Genomic Data Science
+  code: ALS 4984/5984
+  site: VT
+  programme: "Virginia Tech"
+  credits: 3
+  years: [2016]
+  cotaught: "Song Li"
+- title: Introduction to Applied Genomic Analysis
+  code: ALS 4984/5984
+  site: VT
+  programme: "Virginia Tech"
+  credits: 3
+  years: [2015]
+  cotaught: "David Haak and Song Li"

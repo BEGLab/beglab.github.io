@@ -1,0 +1,22 @@
+---
+title: "Introduction to Transcriptomic Analysis (I2TA 2020)"
+description: "Slides, exercises and videos of an online RNA-seq workshop for students of the Department of Biosciences, University of Milan (2020)."
+---
+
+An online workshop for students of the Department of Biosciences, University of Milan (2020), introducing the most widely used tools to analyse transcriptomic data from next-generation sequencing. See all [teaching](index.qmd).
+
+::: {.callout-note appearance="minimal"}
+Material by Aureliano Bombarely, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): you may reuse and adapt it with attribution. Third-party figures keep their own sources and licences; if a source is missing, please [tell us](../contact.qmd).
+:::
+
+0. **Introduction to the course.** [<i class="bi bi-file-earmark-pdf"></i> Slides](files/i2ta-2020/00_i2ta2020_introduction.pdf) · [<i class="bi bi-youtube"></i> Video](https://youtu.be/_OaM96VzI_s)
+1. **First steps in a Linux environment.** [<i class="bi bi-file-earmark-pdf"></i> Slides](files/i2ta-2020/01_i2ta2020_linux01_lecture.pdf) · [<i class="bi bi-youtube"></i> Video](https://youtu.be/h4JPC_px-rY)
+2. **The rise of NGS technologies.** [<i class="bi bi-file-earmark-pdf"></i> Slides](files/i2ta-2020/02_i2ta2020_ngs4transcriptomics_lecture.pdf) · [<i class="bi bi-youtube"></i> Video](https://youtu.be/7zE9vehPnvU)
+3. **Practice: basic Linux commands.** [<i class="bi bi-file-earmark-pdf"></i> Exercises](files/i2ta-2020/03_i2ta2020_linux02_practice-1.pdf)
+4. **Experimental design for RNA-seq.** [<i class="bi bi-file-earmark-pdf"></i> Slides](files/i2ta-2020/04_i2ta2020_rnaseq_experimentaldesign.pdf) · [<i class="bi bi-youtube"></i> Video, part 1](https://youtu.be/oYl-SlEkJUA) · [<i class="bi bi-youtube"></i> Video, part 2](https://youtu.be/g-dLqfkznBE)
+5. **Manipulating sequence data.** [<i class="bi bi-file-earmark-pdf"></i> Slides](files/i2ta-2020/05_i2ta2020_seqmanipulation01_practice.pdf) · [<i class="bi bi-youtube"></i> Video, part 1](https://youtu.be/5zSUeRfoQcs) · [<i class="bi bi-file-earmark-pdf"></i> Exercises](files/i2ta-2020/06_i2ta2020_seqmanipulation02_practice.pdf) · [<i class="bi bi-youtube"></i> Video, part 2](https://youtu.be/3fFw5p2sDEQ)
+6. **Read mapping.** [<i class="bi bi-file-earmark-pdf"></i> Slides](files/i2ta-2020/07_i2ta2020_seqmapping.pdf) · [<i class="bi bi-youtube"></i> Lecture video](https://youtu.be/PfdsKGfbw58) · [<i class="bi bi-file-earmark-pdf"></i> Exercises](files/i2ta-2020/08_i2ta2020_seqmappingpractice.pdf) · [<i class="bi bi-youtube"></i> Exercises video](https://youtu.be/S3HXjFRzSg0)
+7. **Quantifying gene expression.** [<i class="bi bi-file-earmark-pdf"></i> Slides](files/i2ta-2020/09_i2ta2020_geneexpressionquantification.pdf) · [<i class="bi bi-youtube"></i> Lecture video](https://youtu.be/zjRQwkNVtJ8) · [<i class="bi bi-file-earmark-pdf"></i> Exercises](files/i2ta-2020/10_i2ta2020_geneexpressionpractice.pdf) · [<i class="bi bi-youtube"></i> Exercises video](https://youtu.be/3TtelUo711s)
+8. **Differential gene expression.** [<i class="bi bi-file-earmark-pdf"></i> Slides](files/i2ta-2020/11_i2ta2020_diffgeneexpression.pdf) · [<i class="bi bi-youtube"></i> Lecture video](https://youtu.be/KTk-BfdV3cA) · [<i class="bi bi-file-earmark-pdf"></i> Exercises](files/i2ta-2020/12_i2ta2020_diffgeneexpressionpractice.pdf) · [<i class="bi bi-youtube"></i> Exercises video, part 1](https://youtu.be/xFKb-St-UZU) · [<i class="bi bi-youtube"></i> Exercises video, part 2](https://youtu.be/APFbaKcLjQU)
+9. **Gene expression clustering.** [<i class="bi bi-file-earmark-pdf"></i> Slides](files/i2ta-2020/13_i2ta2020_clustering.pdf) · [<i class="bi bi-youtube"></i> Lecture video](https://youtu.be/D2Efax7g0F0) · [<i class="bi bi-file-earmark-pdf"></i> Exercises](files/i2ta-2020/14_i2ta2020_clusteringpractice.pdf) · [<i class="bi bi-youtube"></i> Exercises video, part 1](https://youtu.be/tzJDNMBeFug) · [<i class="bi bi-youtube"></i> Exercises video, part 2](https://youtu.be/pyu1JFaaNZY)
+10. **Gene Ontology terms.** [<i class="bi bi-file-earmark-pdf"></i> Slides](files/i2ta-2020/15_i2ta2020_goterms.pdf) · [<i class="bi bi-youtube"></i> Video](https://youtu.be/eIfHPC_QrKo)

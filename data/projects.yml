@@ -1,0 +1,106 @@
+# Funded projects shown on projects.qmd. Only AWARDED projects
+# (status: active or finished); never anything submitted or under evaluation.
+# Required: id, title, funder, call, reference, start, end, role, summary, status.
+# Required too: funder_type, one of AEI, EU, USDA, other.
+# Optional: acronym, coordinator, links [{text, href}], publicity.
+# funder_type AEI or EU needs publicity.sentence and publicity.logo (an
+# existing file under assets/), taken
+# from the funder's official rules (AEI: "Guía recopilatoria de obligaciones
+# de comunicación y publicidad", v09 2026-02-05; OSCARS: Communication Kit
+# for funded projects, 2026-04). The id is the page anchor: projects.html#<id>.
+
+- id: fairfun4biodiversity
+  acronym: FAIRFUN4Biodiversity
+  title: FAIR AI models for functional annotation of biodiversity genomics resources
+  funder: European Commission, Horizon Europe (OSCARS cascading grant)
+  funder_type: EU
+  call: OSCARS 1st Open Call
+  reference: OSCARS 01-229
+  start: 2025-02-01
+  end: 2027-01-31
+  role: Partner
+  coordinator: Institute of Evolutionary Biology (IBE, CSIC-UPF)
+  summary: >-
+    AI models for the functional annotation of genomes from biodiversity
+    projects, built and shared following the FAIR principles. With the
+    IBE (CSIC-UPF) and the CABD (CSIC-UPO-JA).
+  status: active
+  links:
+    - text: OSCARS
+      href: https://oscars-project.eu/
+  publicity:
+    logo: assets/logos/funders/oscars_eu.png
+    sentence: >-
+      FAIRFUN4Biodiversity is funded through the OSCARS Open Call. OSCARS has
+      received funding from the European Commission's Horizon Europe Research
+      and Innovation programme under grant agreement No. 101129751.
+
+- id: katulu
+  acronym: KATULU
+  title: >-
+    Desarrollo de un paquete de herramientas de análisis de k-mers para la
+    evaluación y mejora de la anotación de genomas de especies cultivadas
+  funder: Agencia Estatal de Investigación (AEI)
+  funder_type: AEI
+  call: Proyectos de Generación de Conocimiento 2022
+  reference: PID2022-142508NB-I00
+  start: 2023-09-01
+  end: 2027-02-28
+  role: PI
+  summary: >-
+    A toolkit based on k-mer analysis to evaluate and improve the genome
+    annotation of crop species.
+  status: active
+  publicity:
+    logo: assets/logos/funders/miciu_cofinanciado_aei.jpg
+    sentence: >-
+      Proyecto PID2022-142508NB-I00 financiado por
+      MICIU/AEI/10.13039/501100011033 y por FEDER, UE.
+
+- id: cbp
+  title: A taxo-genomic survey of Mediterranean biodiversity and its ecological interactions
+  funder: Institut d'Estudis Catalans (IEC), Biogenoma-IEC programme
+  funder_type: other
+  call: Biogenoma-IEC, 2nd call
+  reference: IEC-BG2-2023-1
+  start: 2024-01-01
+  end: 2025-06-30
+  role: PI
+  summary: >-
+    Reference genomes of Mediterranean species and their ecological
+    interactions, within the Catalan initiative for the Earth BioGenome
+    Project.
+  status: finished
+  links:
+    - text: Catalan initiative for the Earth BioGenome Project
+      href: https://www.biogenoma.cat/en/home/
+  publicity:
+    sentence: >-
+      Funded by the Biogenoma-IEC programme of the Institut d'Estudis
+      Catalans.
+
+- id: usda-avocado
+  title: >-
+    Reducing avocado losses to major challenges by improving resistance
+    selection and disease management using next generation technologies
+  funder: U.S. Department of Agriculture, National Institute of Food and Agriculture (USDA NIFA)
+  funder_type: USDA
+  call: Specialty Crop Research Initiative 2020
+  reference: 2020-51181-32198
+  start: 2020-09-01
+  end: 2025-08-31
+  role: Subaward PI (University of Milan, then CSIC-IBMCP)
+  coordinator: University of California, Riverside (PI Patricia Manosalva)
+  summary: >-
+    Genomics to fight avocado root rot. The lab analysed the genome
+    resequencing of *Phytophthora cinnamomi* isolates and built avocado
+    genomic resources for marker-assisted breeding of resistant rootstocks.
+  status: finished
+  publicity:
+    sentence: >-
+      This work is supported by the Specialty Crop Research Initiative,
+      project award no. 2020-51181-32198, from the U.S. Department of
+      Agriculture's National Institute of Food and Agriculture. Any opinions,
+      findings, conclusions, or recommendations expressed in this publication
+      are those of the author(s) and should not be construed to represent any
+      official USDA or U.S. Government determination or policy.

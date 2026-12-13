@@ -1,0 +1,16 @@
+---
+title: "People"
+listing:
+  id: people
+  contents: generated/people.yml
+  template: _templates/people.ejs
+  sort: false
+  page-size: 200
+---
+
+::: {#people}
+:::
+
+The lab has been running since 2014: see the [lab history](about.qmd).
+
+Interested in working with us? See [Join us](join.qmd).

@@ -1,0 +1,25 @@
+# collection url — teaching PDFs on the old WordPress site (bombarelylab.com, 2020)
+genomics-2020 https://bombarelylab.com/wp-content/uploads/2020/05/01_genomicsclass_linux01.pdf
+genomics-2020 https://bombarelylab.com/wp-content/uploads/2020/05/02_genomicsclass_linux02.pdf
+genomics-2020 https://bombarelylab.com/wp-content/uploads/2020/05/03_genomicsclass_ngs1.pdf
+genomics-2020 https://bombarelylab.com/wp-content/uploads/2020/05/04_genomicsclass_linux03.pdf
+genomics-2020 https://bombarelylab.com/wp-content/uploads/2020/05/05_genomicsclass_seqassembly.pdf
+genomics-2020 https://bombarelylab.com/wp-content/uploads/2020/05/06_genomicsclass_seqannotation.pdf
+genomics-2020 https://bombarelylab.com/wp-content/uploads/2020/05/07_genomicsclass_seqmapping.pdf
+genomics-2020 https://bombarelylab.com/wp-content/uploads/2020/05/08_genomicsclass_variantcalling.pdf
+i2ta-2020 https://bombarelylab.com/wp-content/uploads/2020/08/00_i2ta2020_introduction.pdf
+i2ta-2020 https://bombarelylab.com/wp-content/uploads/2020/08/01_i2ta2020_linux01_lecture.pdf
+i2ta-2020 https://bombarelylab.com/wp-content/uploads/2020/08/02_i2ta2020_ngs4transcriptomics_lecture.pdf
+i2ta-2020 https://bombarelylab.com/wp-content/uploads/2020/08/03_i2ta2020_linux02_practice-1.pdf
+i2ta-2020 https://bombarelylab.com/wp-content/uploads/2020/08/04_i2ta2020_rnaseq_experimentaldesign.pdf
+i2ta-2020 https://bombarelylab.com/wp-content/uploads/2020/08/05_i2ta2020_seqmanipulation01_practice.pdf
+i2ta-2020 https://bombarelylab.com/wp-content/uploads/2020/08/06_i2ta2020_seqmanipulation02_practice.pdf
+i2ta-2020 https://bombarelylab.com/wp-content/uploads/2020/08/07_i2ta2020_seqmapping.pdf
+i2ta-2020 https://bombarelylab.com/wp-content/uploads/2020/08/08_i2ta2020_seqmappingpractice.pdf
+i2ta-2020 https://bombarelylab.com/wp-content/uploads/2020/08/09_i2ta2020_geneexpressionquantification.pdf
+i2ta-2020 https://bombarelylab.com/wp-content/uploads/2020/08/10_i2ta2020_geneexpressionpractice.pdf
+i2ta-2020 https://bombarelylab.com/wp-content/uploads/2020/08/11_i2ta2020_diffgeneexpression.pdf
+i2ta-2020 https://bombarelylab.com/wp-content/uploads/2020/08/12_i2ta2020_diffgeneexpressionpractice.pdf
+i2ta-2020 https://bombarelylab.com/wp-content/uploads/2020/08/13_i2ta2020_clustering.pdf
+i2ta-2020 https://bombarelylab.com/wp-content/uploads/2020/08/14_i2ta2020_clusteringpractice.pdf
+i2ta-2020 https://bombarelylab.com/wp-content/uploads/2020/08/15_i2ta2020_goterms.pdf

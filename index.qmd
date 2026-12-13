@@ -1,0 +1,99 @@
+---
+title: "Bombarely Lab"
+pagetitle: "Bombarely Lab · plant genome evolution and AI-based annotation"
+description: "How do genomes change, and how do we read them? Plant genome evolution and open AI-based annotation tools at the IBMCP (CSIC-UPV), Valencia."
+page-layout: full
+title-block-style: none
+body-classes: home
+listing:
+  - id: home-track
+    contents: generated/home_track.yml
+    template: _templates/raw.ejs
+  - id: home-tools
+    contents: generated/home_tools.yml
+    template: _templates/raw.ejs
+---
+
+::: {.hero}
+::: {.hero-text}
+[IBMCP (CSIC-UPV) · Valencia, Spain]{.hero-kicker}
+
+# How do genomes change, and how do we read them? {.hero-title}
+
+We study how plant genomes evolve, through polyploidy, gene birth and death,
+and transposable elements, and we build the tools to read them: open,
+AI-based methods for genome annotation and its quality control.
+
+[Explore our research](research/index.qmd){.btn .btn-dark .me-2 .mb-2}
+[Open positions](join.qmd){.btn .btn-highlight .mb-2}
+:::
+
+```{=html}
+<div class="genome-browser">
+<div class="gb-bar"><span class="gb-chr">chr03</span><span>:1,204,000–1,236,000</span><span class="gb-hint">click a track</span></div>
+<div class="gb-body">
+<div class="gb-ruler" aria-hidden="true"><span>1.204 Mb</span><span>1.212</span><span>1.220</span><span>1.228</span><span>1.236</span></div>
+<a class="track" href="research/biodiversity-genomics.html">
+<span class="track-label">Sequence</span>
+<span class="track-lane gb-seq" aria-hidden="true">ATGGCTTCAAGTTTAGGGTTTAGGGCAATCGGTAACCTTGAGATCCGA</span></a>
+<a class="track" href="research/annotation.html">
+<span class="track-label">Genes</span>
+<span class="track-lane" aria-hidden="true"><i class="gm-intron" style="left:4%;right:46%"></i><i class="gm-utr" style="left:4%;width:5%"></i><i class="gm-cds" style="left:9%;width:9%"></i><i class="gm-cds" style="left:26%;width:7%"></i><i class="gm-cds" style="left:41%;width:6%"></i><i class="gm-utr" style="left:47%;width:5%"></i><i class="gm-arrow" style="left:52%"></i><i class="gm-intron" style="left:66%;right:6%"></i><i class="gm-cds" style="left:66%;width:8%"></i><i class="gm-cds" style="left:82%;width:12%"></i></span></a>
+<a class="track" href="research/genome-evolution.html">
+<span class="track-label">Transposons</span>
+<span class="track-lane" aria-hidden="true"><i class="te" style="left:20%;width:5%"></i><i class="te" style="left:55%;width:9%"></i><i class="te te-rev" style="left:95%;width:4%"></i></span></a>
+<a class="track" href="research/annotation.html">
+<span class="track-label">AI prediction</span>
+<span class="track-lane" aria-hidden="true"><i class="ai" style="left:9%;width:9%"></i><i class="ai" style="left:26%;width:7%"></i><i class="ai" style="left:41%;width:6%"></i><i class="ai" style="left:66%;width:8%"></i><i class="ai" style="left:82%;width:12%"></i></span></a>
+<a class="track" href="research/genome-evolution.html">
+<span class="track-label">Homeologs</span>
+<span class="track-lane" aria-hidden="true"><i class="hom" style="left:4%;right:46%"></i><i class="hom" style="left:62%;right:4%"></i></span></a>
+</div>
+<p class="gb-caption">Illustration: each track opens one of our research lines.</p>
+</div><!-- /genome-browser -->
+```
+:::
+
+::: {.column-screen .band .band-tint}
+::: {.band-inner}
+## Research {.band-title}
+
+[We build the tools that read genomes, and we use them to ask how genomes evolve.]{.band-lead}
+
+{{< include _research_groups.qmd >}}
+:::
+:::
+
+::: {.band-inner .band-plain}
+## Our lab, read as a genome track {.band-title}
+
+[Papers per year as a coverage track, and our PhD students as reads aligned to
+the lab’s three stages.]{.band-lead}
+
+:::{#home-track}
+:::
+:::
+
+::: {.column-screen .band .band-dark}
+::: {.band-inner}
+:::{#home-tools}
+:::
+:::
+:::
+
+::: {.band-inner .band-plain .home-closing}
+::: {.home-about}
+We are part of the
+[Instituto de Biología Molecular y Celular de Plantas (IBMCP)](https://www.ibmcp.upv.es),
+a joint institute of CSIC and the Universitat Politècnica de València and a
+Severo Ochoa Centre of Excellence. Our work reaches beyond plants through the
+European Reference Genome Atlas (ERGA), the Catalan Biogenome Project and the
+Earth BioGenome Project. The lab started at Virginia Tech in 2014 and moved
+through Milan before settling in Valencia: see our [history](about.qmd).
+:::
+
+::: {.callout-tip appearance="simple" .join-banner}
+**Join us.** We are looking for motivated students and postdocs in genomics,
+bioinformatics and machine learning. [See open positions →](join.qmd)
+:::
+:::

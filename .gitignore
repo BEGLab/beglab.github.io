@@ -1,0 +1,21 @@
+_site/
+generated/
+.quarto/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.superpowers/
+.DS_Store
+/.claude/
+
+/.quarto/
+**/*.quarto_ipynb
+
+# Claude Code bookkeeping
+.claude/
+
+# update_publications.py run directory (review, then copy the YAML to data/)
+publications_run/
+
+# Original team photos (any size, any member); processed copies go in assets/people/
+assets/team/

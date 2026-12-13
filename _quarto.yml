@@ -1,0 +1,76 @@
+project:
+  type: website
+  output-dir: _site
+  pre-render: scripts/prepare_data.py
+  resources:
+    - CNAME
+    - assets/logos/
+    - assets/flags/
+    - assets/fonts/
+    - assets/people/
+    - assets/social/
+    - teaching/files/**/*.pdf
+
+website:
+  title: "Bombarely Lab"
+  site-url: "https://bombarelylab.com"
+  description: "Plant genome evolution and annotation — IBMCP (CSIC-UPV), Valencia"
+  favicon: assets/logos/lab_badge.png
+  image: /assets/social/card-default.png
+  image-alt: "Share card: How do genomes change, and how do we read them? Bombarely Lab, plant genome evolution and AI-based annotation, IBMCP (CSIC-UPV)."
+  open-graph:
+    site-name: "Bombarely Lab · IBMCP (CSIC-UPV)"
+    locale: en_GB
+  twitter-card:
+    card-style: summary_large_image
+  navbar:
+    logo: assets/logos/lab_badge.png
+    logo-alt: "Bombarely Lab logo"
+    left:
+      - text: About
+        menu:
+          - href: about.qmd
+            text: About us
+          - href: people.qmd
+            text: People
+      - text: Research
+        menu:
+          - href: research/index.qmd
+            text: Research lines
+          - href: projects.qmd
+            text: Funded projects
+      - href: software.qmd
+        text: Software
+      - text: Publications
+        menu:
+          - href: publications.qmd
+            text: Publications
+          - href: news/index.qmd
+            text: News
+      - href: teaching/index.qmd
+        text: Teaching
+    right:
+      - href: join.qmd
+        text: Join us
+        aria-label: "Join us: open positions"
+  page-footer:
+    border: true
+    left: |
+      ```{=html}
+      <a href="https://www.ibmcp.upv.es"><img src="/assets/logos/ibmcp_so.png" class="footer-logo footer-logo-ibmcp" alt="Instituto de Biología Molecular y Celular de Plantas — Centro de Excelencia Severo Ochoa"></a>
+      ```
+    center: |
+      [[Contact](/contact.qmd) · UPV · Ciudad Politécnica de la Innovación · Ingeniero Fausto Elio, s/n · 46022 Valencia]{.footer-address}
+    right: |
+      ```{=html}
+      <a href="https://www.csic.es"><img src="/assets/logos/csic.png" class="footer-logo" alt="CSIC"></a>
+      <a href="https://www.upv.es"><img src="/assets/logos/upv.png" class="footer-logo" alt="Universitat Politècnica de València"></a>
+      ```
+
+format:
+  html:
+    theme:
+      - cosmo
+      - styles.scss
+    toc: false
+    html-math-method: plain   # privacy: no MathJax from a CDN

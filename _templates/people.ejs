@@ -1,0 +1,41 @@
+<%
+// Items arrive sorted by group (current, former, mentoring, visiting), site
+// (IBMCP, UNIMI, VT), position and name (scripts/prepare_data.py).
+// No indentation below: Quarto passes this output through Markdown, where
+// lines indented by 4+ spaces become code blocks.
+let group = null, site = null, open = false;
+const GROUPS = {current: "Current members", former: "Former members", mentoring: "Mentoring", visiting: "Visiting scholars"};
+const GROUP_NOTES = {mentoring: "Graduate and master's students we supervised or co-supervised."};
+const SITES = {IBMCP: "IBMCP (CSIC-UPV)", UNIMI: "University of Milan (UNIMI)", VT: "Virginia Tech (VT)"};
+const PROFILES = [
+["orcid", "bi-person-badge", "ORCID", v => "https://orcid.org/" + v],
+["scholar", "bi-mortarboard", "Google Scholar", v => v],
+["linkedin", "bi-linkedin", "LinkedIn", v => v],
+["github", "bi-github", "GitHub", v => v],
+["researchgate", "bi-journal-richtext", "ResearchGate", v => v],
+["bluesky", "bi-at", "Bluesky", v => v],
+["website", "bi-globe", "Website", v => v]];
+const initials = n => n.split(/\s+/).filter(Boolean).map(w => w[0]).slice(0, 2).join("");
+const dates = p => p.joined && p.left ? `${p.joined} – ${p.left}` : (p.joined ? `Since ${p.joined}` : (p.left ? `Until ${p.left}` : ""));
+%>
+<% for (const p of items) { const compact = p.group !== "current"; %>
+<% if (p.group !== group || (compact && p.site !== site)) { if (open) { %></div><% } %>
+<% if (p.group !== group) { group = p.group; site = null; %><h2 class="people-section"><%= GROUPS[group] %></h2>
+<% if (GROUP_NOTES[group]) { %><p class="people-note"><%= GROUP_NOTES[group] %></p><% } %>
+<% } %>
+<% if (compact) { site = p.site; %><h3 class="people-site"><%= SITES[site] %></h3>
+<% } %>
+<div class="grid people-grid<%= compact ? " people-grid-compact" : "" %>">
+<% open = true; } %>
+<div class="<%= compact ? "g-col-12 g-col-md-6 g-col-lg-3 card p-2 person person-compact" : "g-col-12 g-col-md-6 g-col-lg-4 card p-3 person" %>" <%= metadataAttrs(p) %>>
+<% if (!compact) { %><% if (p.photo) { %><img src="<%= p.photo %>" alt="<%= p.name %>" class="person-photo"><% } else { %><div class="person-photo person-initials" aria-hidden="true"><%= initials(p.name) %></div><% } %><% } %>
+<h3 class="person-name"><%= p.name %></h3>
+<p class="person-role"><span class="badge"><%= p.role %></span></p>
+<% if (dates(p)) { %><p class="person-period"><i class="bi bi-calendar3"></i> <%= dates(p) %></p><% } %>
+<% if (p.description) { %><p class="person-description"><%= p.description %></p><% } %>
+<% if (p.now) { %><p class="person-now">Now: <%= p.now %></p><% } %>
+<% const prof = p.profiles || {}; const shown = PROFILES.filter(([k]) => prof[k]); if (shown.length) { %><p class="person-profiles"><% for (const [k, icon, label, url] of shown) { %><a href="<%= url(prof[k]) %>" title="<%= label %>" aria-label="<%= label %>: <%= p.name %>"><i class="bi <%= icon %>"></i></a> <% } %></p><% } %>
+<% if (p.links && p.links.length) { %><p class="person-links"><% for (const l of p.links) { %><a class="person-link" href="<%= l.href %>"><%= l.text %></a> <% } %></p><% } %>
+</div>
+<% } %>
+<% if (open) { %></div><% } %>

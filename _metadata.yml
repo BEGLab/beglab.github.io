@@ -1,0 +1,4 @@
+# Share card for every page (Open Graph / Twitter); news posts set their own.
+# Without this, Quarto uses the first picture on a page (e.g. a portrait).
+image: /assets/social/card-default.png
+image-alt: "Share card: How do genomes change, and how do we read them? Bombarely Lab, plant genome evolution and AI-based annotation, IBMCP (CSIC-UPV)."

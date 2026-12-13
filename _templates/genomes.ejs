@@ -1,0 +1,13 @@
+<%
+// Items arrive public-only and sorted by species (scripts/prepare_data.py).
+// No indentation: Quarto passes this output through Markdown.
+%>
+<div class="grid genome-grid">
+<% for (const g of items) { %>
+<div class="g-col-12 g-col-md-6 card p-3 genome" <%= metadataAttrs(g) %>>
+<h3 class="genome-species"><em><%= g.species %></em><% if (g.common_name) { %> <span class="genome-common">(<%= g.common_name %>)</span><% } %></h3>
+<p class="genome-description"><%= g.description %></p>
+<p class="genome-links"><a href="<%= g.link %>"><i class="bi bi-database"></i> <%= g.accession || "Data" %></a><% if (g.paper) { %> · <a href="https://doi.org/<%= g.paper %>"><i class="bi bi-journal-text"></i> Paper</a><% } %></p>
+</div>
+<% } %>
+</div>

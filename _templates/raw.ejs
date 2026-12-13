@@ -1,0 +1,6 @@
+<%
+// Writes each item's `html` field as is. Used by the home page for blocks that
+// scripts/prepare_data.py builds (and escapes) from data/ at pre-render.
+%>
+<% for (const item of items) { %><%= item.html %>
+<% } %>

@@ -1,0 +1,15 @@
+<%
+// Items arrive sorted by year desc, then title (scripts/update_publications.py).
+// Output is Markdown on purpose (headings for the table of contents,
+// *italics* in titles); no indentation, or lines become code blocks.
+let year = null;
+%>
+<% for (const p of items) { %>
+<% if (p.year !== year) { year = p.year; %>
+
+## <%= year %>
+
+<% } %>
+<% if (p.preprint) { %>[Preprint]{.pub-preprint} <% } %><%- p.authors %> (<%= p.year %>) '<%- p.title %>', *<%- p.journal %>*<% if (p.volume) { %>, <%= p.volume %><% } %><% if (p.pages) { %>, <%= p.pages %><% } %>. [doi:<%= p.doi %>](https://doi.org/<%= p.doi %>){.pub-doi}
+
+<% } %>

@@ -1,0 +1,13 @@
+---
+title: "Crops, trees and their genomes"
+---
+
+We assemble and annotate genomes of crops and woody species, often in
+collaboration with breeders and plant biologists who know the traits that
+matter.
+
+Our work covers the Solanaceae, including tobacco and its relatives, as well
+as fruit and forest trees. Long-read sequencing now gives us
+chromosome-level and haplotype-resolved assemblies, which let us follow
+genes, transposable elements and structural variants between varieties and
+species.

@@ -1,0 +1,19 @@
+---
+title: "Genomics (2020): course material"
+description: "Slides from the genomics block of Genomics and Transcriptomics, University of Milan, 2020."
+---
+
+Slides from the genomics block of *Genomics and Transcriptomics* (F4B-3), University of Milan, 2020. See all [teaching](index.qmd).
+
+::: {.callout-note appearance="minimal"}
+Material by Aureliano Bombarely, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): you may reuse and adapt it with attribution. Third-party figures keep their own sources and licences; if a source is missing, please [tell us](../contact.qmd).
+:::
+
+1. **Basic Linux I.** [<i class="bi bi-file-earmark-pdf"></i> Slides](files/genomics-2020/01_genomicsclass_linux01.pdf)
+2. **Basic Linux II.** [<i class="bi bi-file-earmark-pdf"></i> Slides](files/genomics-2020/02_genomicsclass_linux02.pdf)
+3. **Next-generation sequencing.** [<i class="bi bi-file-earmark-pdf"></i> Slides](files/genomics-2020/03_genomicsclass_ngs1.pdf)
+4. **Basic Linux III.** [<i class="bi bi-file-earmark-pdf"></i> Slides](files/genomics-2020/04_genomicsclass_linux03.pdf)
+5. **Basics of sequence assembly.** [<i class="bi bi-file-earmark-pdf"></i> Slides](files/genomics-2020/05_genomicsclass_seqassembly.pdf)
+6. **Sequence annotation.** [<i class="bi bi-file-earmark-pdf"></i> Slides](files/genomics-2020/06_genomicsclass_seqannotation.pdf)
+7. **Read mapping.** [<i class="bi bi-file-earmark-pdf"></i> Slides](files/genomics-2020/07_genomicsclass_seqmapping.pdf)
+8. **Variant calling.** [<i class="bi bi-file-earmark-pdf"></i> Slides](files/genomics-2020/08_genomicsclass_variantcalling.pdf)

@@ -1,0 +1,14 @@
+---
+title: "Repeatable evolution"
+---
+
+Domestication is evolution under human selection, and it often repeats what
+natural selection has done in the wild: larger fruits and seeds, changes in
+flowering time, loss of seed dispersal, new stress tolerances.
+
+We compare the genomes of wild species with those of crops to ask whether
+these parallel changes follow the same genomic routes: the same genes, the
+same gene families, the same kinds of mutation, or the same contributions of
+polyploidy and transposable elements. Each crop then becomes a replicated
+experiment in evolution, and wild relatives show which outcomes are
+possible.

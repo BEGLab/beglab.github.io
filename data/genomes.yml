@@ -1,0 +1,5 @@
+# Genomes listed on data.qmd. Only released data: set public: true once the
+# assembly is in a public repository (ENA/NCBI/Zenodo) or published.
+# Required: species, description, link. Optional: common_name, accession,
+# paper (DOI, checked in Crossref).
+[]

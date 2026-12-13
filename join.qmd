@@ -1,0 +1,42 @@
+---
+title: "Join us"
+---
+
+We welcome motivated people who want to work on plant genome evolution,
+genome annotation and machine learning, at every career stage.
+
+We are a computational group at the [IBMCP](https://www.ibmcp.upv.es)
+(CSIC-UPV), a Severo Ochoa Centre of Excellence in Valencia. Members work
+with large-memory servers and GPUs, collaborate with plant biologists and
+breeders, and take part in international consortia such as ERGA and the
+Earth BioGenome Project.
+
+**How to get in touch:** write to the PI (see [Contact](contact.qmd)) with a
+short CV, a few lines on what you would like to work on and why, and the call
+you plan to apply to. We are happy to help prepare applications, so please
+write well before the deadline.
+
+## Postdoctoral researchers
+
+We host and support postdoctoral fellowship applications:
+
+- **European:** [Marie Skłodowska-Curie Postdoctoral Fellowships](https://marie-sklodowska-curie-actions.ec.europa.eu/actions/postdoctoral-fellowships)
+  (European and Global).
+- **National (Spain):** Juan de la Cierva, from the
+  [Agencia Estatal de Investigación](https://www.aei.gob.es/convocatorias/buscador-convocatorias).
+
+## PhD students
+
+- **National (Spain):** FPU contracts from the
+  [Ministerio de Ciencia, Innovación y Universidades](https://www.ciencia.gob.es/Convocatorias.html).
+- **Regional (Valencia):** [ACIF predoctoral contracts](https://www.gva.es/en/inicio/procedimientos?id_proc=G104724)
+  of the Generalitat Valenciana.
+
+## Undergraduate and master's students
+
+- **Final projects (TFG/TFM)** in bioinformatics, genomics and machine
+  learning, for students of the UPV and other universities.
+- **CSIC JAE Intro** research introduction grants, for students in the last
+  years of their degree or doing a master's.
+
+Open positions will be announced on this page and under [News](news/index.qmd).

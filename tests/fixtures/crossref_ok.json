@@ -1,0 +1,18 @@
+{
+  "10.1000/good.2024": {"title": ["A good paper on genomes."], "container-title": ["Journal of Genomes"],
+    "volume": "12", "page": "1-10", "issued": {"date-parts": [[2024, 3, 1]]},
+    "author": [{"given": "Ana María", "family": "López"}, {"given": "Aureliano", "family": "Bombarely"}]},
+  "10.1000/good.2022": {"title": ["An older paper"], "container-title": ["Plant Reviews"],
+    "volume": "3", "article-number": "e42", "issued": {"date-parts": [[2022]]},
+    "author": [{"given": "Aureliano", "family": "Bombarely"}]},
+  "10.1000/wrongtitle": {"title": ["Something unrelated about fish"], "container-title": ["Fish"],
+    "issued": {"date-parts": [[2023]]}, "author": [{"given": "X", "family": "Y"}]},
+  "10.1101/2023.01.01.000001": {"title": ["A good paper on genomes"], "container-title": [],
+    "issued": {"date-parts": [[2023]]}, "author": [{"given": "Aureliano", "family": "Bombarely"}],
+    "relation": {"is-preprint-of": [{"id": "10.1000/good.2024", "id-type": "doi"}]}},
+  "10.1101/2025.05.05.000002": {"title": ["A standalone preprint"], "container-title": [],
+    "institution": [{"name": "bioRxiv"}], "issued": {"date-parts": [[2025]]},
+    "author": [{"given": "Aureliano", "family": "Bombarely"}]},
+  "10.1000/another.2024": {"title": ["Another 2024 paper"], "container-title": ["Journal of Genomes"],
+    "issued": {"date-parts": [[2024]]}, "author": [{"given": "Aureliano", "family": "Bombarely"}]}
+}

@@ -1,0 +1,13 @@
+---
+title: "Research"
+---
+
+Our research has two sides that feed each other: we build and test tools for
+reading genomes, and we use them to answer questions about how genomes
+evolve. Both draw on the same toolbox: long-read genome assembly,
+comparative genomics and machine learning.
+
+{{< include ../_research_groups.qmd >}}
+
+Our papers are listed under [Publications](../publications.qmd) and our open
+tools under [Software](../software.qmd).

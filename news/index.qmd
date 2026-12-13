@@ -1,0 +1,12 @@
+---
+title: "News"
+listing:
+  contents: "20*.qmd"
+  sort: "date desc"
+  type: default
+  categories: false
+  feed: true
+  fields: [date, title, description]
+---
+
+Open positions, papers and lab news. Subscribe with the [RSS feed](index.xml).

@@ -1,0 +1,21 @@
+---
+title: "AI-based genome annotation"
+---
+
+A genome sequence is only as useful as its annotation. New genomes now
+arrive faster than curators can annotate them, and the quality of the gene
+models decides what every later study can find.
+
+We develop and test methods that bring machine learning into annotation:
+
+- **Gene prediction** with deep-learning predictors, and careful benchmarking
+  of how they compare with evidence-based pipelines across plant genomes.
+- **Functional annotation** with protein language models: embeddings let us
+  transfer function between proteins whose sequences have diverged beyond
+  what alignment can detect.
+- **Quality control**: metrics and tools to judge an annotation before it is
+  used, and to compare annotations of the same genome.
+- **Non-coding and regulatory features**: UTRs, lncRNAs, tRNAs, rDNA and
+  telomeres.
+
+Our tools are open source and listed under [Software](../software.qmd).

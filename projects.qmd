@@ -1,0 +1,27 @@
+---
+title: "Projects"
+description: "Funded research projects of the Bombarely Lab."
+listing:
+  - id: projects-active
+    contents: generated/projects_active.yml
+    template: _templates/projects.ejs
+    sort: false
+    page-size: 100
+  - id: projects-finished
+    contents: generated/projects_finished.yml
+    template: _templates/projects.ejs
+    sort: false
+    page-size: 100
+---
+
+Only awarded projects are listed here, with the acknowledgement each funder requires.
+
+## Current projects
+
+::: {#projects-active}
+:::
+
+## Past projects
+
+::: {#projects-finished}
+:::

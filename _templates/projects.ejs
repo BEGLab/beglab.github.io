@@ -1,0 +1,21 @@
+<%
+// Items arrive validated and sorted by start date, newest first
+// (scripts/prepare_data.py). No indentation: Quarto passes this output
+// through Markdown, where lines indented by 4+ spaces become code blocks.
+%>
+<div class="projects-list">
+<% for (const p of items) { %>
+<div class="card p-3 mb-3 project" id="<%= p.id %>" <%= metadataAttrs(p) %>>
+<h3 class="project-title"><% if (p.acronym) { %><span class="project-acronym"><%= p.acronym %></span> · <% } %><%= p.title %></h3>
+<p class="project-meta"><i class="bi bi-bank"></i> <%= p.funder %> · <%= p.call %><br>
+<i class="bi bi-hash"></i> <%= p.reference %> · <i class="bi bi-calendar3"></i> <%= String(p.start).slice(0, 7) %> to <%= String(p.end).slice(0, 7) %><br>
+<i class="bi bi-person"></i> Role: <%= p.role %><% if (p.coordinator) { %> · Coordinator: <%= p.coordinator %><% } %></p>
+<p class="project-summary"><%= p.summary %></p>
+<% if (p.links && p.links.length) { %><p class="project-links"><% for (const l of p.links) { %><a href="<%= l.href %>"><%= l.text %></a> <% } %></p><% } %>
+<% if (p.publicity) { %><div class="project-publicity">
+<% if (p.publicity.logo) { %><img src="<%= p.publicity.logo %>" alt="Funder logos" class="funder-logo"><% } %>
+<% if (p.publicity.sentence) { %><p class="publicity-sentence"><%= p.publicity.sentence %></p><% } %>
+</div><% } %>
+</div>
+<% } %>
+</div>

@@ -1,0 +1,15 @@
+name: bombarelylab-website
+channels:
+  - conda-forge
+dependencies:
+  - quarto>=1.5
+  - python>=3.10
+  - pyyaml
+  - requests
+  - pytest
+  - codecarbon          # optional; used by scripts/update_publications.py
+  - pip
+  - pip:
+      # scripts/make_cards.py (share cards); from pip because conda-forge's
+      # pillow 12 builds need macOS >= 11 as conda sees it (old conda reports 10.16)
+      - pillow==12.2.0

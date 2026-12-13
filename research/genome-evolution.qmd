@@ -1,0 +1,17 @@
+---
+title: "Genome evolution"
+---
+
+Plant genomes are shaped by repeated whole-genome duplications. Many crops
+are recent polyploids, and every flowering plant carries the traces of older
+ones.
+
+We ask what happens to genes after duplication:
+
+- **Polyploidy and homeologs**: how the two (or more) subgenomes of an
+  allopolyploid diverge in sequence, expression and methylation.
+- **Gene families**: how families expand, contract and acquire new functions,
+  traced with comparative genomics and protein embeddings.
+- **Transposable elements**: how TEs move, how they shape genome size and
+  structure, and how they create new genes and regulatory sequences.
+- **Gene birth and death**: from new genes and retrogenes to pseudogenes.

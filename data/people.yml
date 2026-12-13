@@ -1,0 +1,347 @@
+# Lab members. An entry is published only when `consent` is an ISO date
+# (YYYY-MM-DD) on or before the build date: the day the person agreed to be
+# listed. The consent field itself is never published.
+#
+# THIS REPOSITORY IS PUBLIC: add a person here only AFTER they have agreed.
+# Never commit someone "hidden until they consent" (a test fails on any entry
+# without a valid past consent date); keep such drafts outside the repo.
+#
+# Optional fields:
+#   section      members (default), mentoring (students we supervised or
+#                co-supervised who were not lab members) or visiting
+#   site         IBMCP, UNIMI or VT: the lab's stage. Required for former
+#                members (anyone in `members` with a `left` date), mentoring
+#                and visiting scholars, who are listed by stage
+#   photo        processed square image in assets/people/ (e.g. assets/people/jane_doe.jpg,
+#                400x400 JPEG); originals go in assets/team/, which is neither
+#                committed nor published. Current members only: the other
+#                sections use small cards without a picture; without one a
+#                current member's card shows their initials
+#   description  what they do / did in the lab
+#   joined, left year or year-month, quoted (e.g. '2021-09'); the card shows
+#                "Since 2021-09" or "2019 – 2022"
+#   now          current position (former members)
+#   profiles     orcid (the iD only), scholar, linkedin, github, researchgate,
+#                bluesky, website (full URLs)
+#   links        list of {text, href}; e.g. their project:
+#                {text: KATULU, href: projects.html#katulu}
+#   pub_names    how their name appears in author lists, to bold it on the
+#                Publications page (default: "Family, I." from the name)
+# Roles (positions, in sort order): PI, Associate Professor, Postdoctoral Researcher,
+# PhD student, Research Assistant, Technician, Master's student, Undergraduate student
+- name: Aureliano Bombarely
+  role: PI
+  joined: '2014'
+  photo: assets/people/aureliano_bombarely.jpg
+  profiles:
+    linkedin: https://www.linkedin.com/in/aureliano-bombarely-gomez-90209a40/
+    orcid: 0000-0001-6257-8914
+    github: https://github.com/aubombarely
+  links:
+    - text: IBMCP
+      href: https://www.ibmcp.upv.es
+  pub_names: ["Bombarely, A.", "Bombarely Gomez, A.", "Bombarely Gómez, A.", "Gomez, A.B."]
+  consent: 2026-12-11
+
+# Lab members added 2026-12-12. PhD students: dates and projects from the PI's
+# CV (2026-10-21); they agreed to be listed when the first versions of the site
+# were made. Carolina Cozzi, Iñigo De Martin Agirre, Cristina Selma, Lucio
+# D'Andrea and Noé Fernández-Pozo: listed on the PI's instruction of 2026-12-12.
+- name: Victor García-Carpintero Burgos
+  role: PhD student
+  description: "PhD in Biotechnology (UPV): k-mer tools to evaluate and improve the genome annotation of crops."
+  joined: '2024'
+  profiles:
+    orcid: 0000-0001-9353-9846
+    github: https://github.com/victorgcb1987
+  pub_names: ["Garcia-Carpintero, V.", "Garcia-Carpintero Burgos, V.",
+              "García-Carpintero, V.", "García-Carpintero Burgos, V.",
+              "García‐Carpintero, V."]
+  consent: 2026-12-12
+- name: Alberto Sánchez Soto
+  role: PhD student
+  description: "PhD in Computer Science (UPV): evaluating and improving plant genome annotation with artificial intelligence."
+  joined: '2024'
+  profiles:
+    orcid: 0009-0001-4039-9453
+  pub_names: ["Sánchez Soto, A.", "Sánchez-Soto, A.", "Sanchez Soto, A.", "Sanchez-Soto, A."]
+  consent: 2026-12-12
+- name: Carolina Cozzi
+  role: Postdoctoral Researcher
+  profiles:
+    orcid: 0000-0002-8978-3333
+  pub_names: ["Cozzi, C."]
+  consent: 2026-12-12
+- name: Iñigo De Martin Agirre
+  role: Research Assistant
+  profiles:
+    orcid: 0009-0006-0374-6504
+  pub_names: ["de Martín-Agirre, I.", "De Martin Agirre, I.", "de Martin-Agirre, I.", "De-Martin-Aguirre, I."]
+  consent: 2026-12-12
+- name: Cristina Selma
+  role: Technician
+  profiles:
+    orcid: 0009-0005-6962-9936
+  pub_names: ["Selma, C.", "Selma-Lázaro, C.", "Selma‐Lázaro, C."]
+  consent: 2026-12-12
+- name: Lucio D'Andrea
+  role: Postdoctoral Researcher
+  site: UNIMI
+  description: "Postdoc in Milan; moved with the lab to the IBMCP in 2021."
+  left: '2021'
+  profiles:
+    orcid: 0000-0003-2542-7580
+    linkedin: https://www.linkedin.com/in/lucio-d-andrea-phd-a3a5761a
+  pub_names: ["D’Andrea, L.", "D'Andrea, L."]
+  consent: 2026-12-12
+- name: Noé Fernández-Pozo
+  role: Postdoctoral Researcher
+  site: UNIMI
+  left: '2021'
+  profiles:
+    orcid: 0000-0002-6489-5566
+    linkedin: https://www.linkedin.com/in/no%C3%A9-fern%C3%A1ndez-pozo-57114145/
+  pub_names: ["Fernandez-Pozo, N.", "Fernandez‐Pozo, N.", "Fernández‐Pozo, N.", "Fernández-Pozo, N."]
+  consent: 2026-12-12
+- name: Tomas Hasing
+  role: PhD student
+  site: VT
+  description: "PhD in Molecular Plant Science (Virginia Tech): genomics of the domestication of the florist's gloxinia, *Sinningia speciosa*."
+  joined: '2015'
+  left: '2019'
+  profiles:
+    linkedin: https://www.linkedin.com/in/tomas-hasing-44354799/
+    orcid: 0000-0003-4747-6834
+  pub_names: ["Hasing, T.", "Hasing, T.N."]
+  consent: 2026-12-12
+- name: Haidong Yan
+  role: PhD student
+  site: VT
+  description: "PhD in Molecular Plant Science (Virginia Tech): phenotypic diversity driven by repetitive element dynamics."
+  joined: '2017'
+  left: '2020'
+  profiles:
+    linkedin: https://www.linkedin.com/in/haidong-yan-55b8ba178/
+    orcid: 0000-0002-9903-2672
+  pub_names: ["Yan, H."]
+  consent: 2026-12-12
+- name: James Friel
+  role: PhD student
+  site: UNIMI
+  description: "PhD in Molecular and Cellular Biology (University of Milan): genetics of the expansion of the subtropical genus *Asimina* (pawpaw) to cold climates."
+  joined: '2019'
+  left: '2023'
+  profiles:
+    linkedin: https://www.linkedin.com/in/james-friel-b39730164/
+    orcid: 0000-0002-1683-9527
+  pub_names: ["Friel, J."]
+  consent: 2026-12-12
+
+# Mentoring, from the PI's CV (2026-10-21). Consent: they agreed to be listed on the old
+# lab site; the PI confirmed it on 2026-12-12.
+- name: Martin Moret Sánchez
+  profiles:
+    orcid: 0000-0002-7809-9800
+  consent: 2026-12-12
+  role: PhD student
+  section: mentoring
+  site: IBMCP
+  description: "PhD in Biotechnology (University of Jaén), co-supervised: high-fidelity reference genome and pangenome of olive varieties to find markers for agronomic traits."
+  joined: '2024'
+  pub_names: ["Moret, M.", "Moret Sánchez, M."]
+- name: Maximiliano Esteban Díaz León
+  profiles:
+    orcid: 0009-0008-3142-8970
+  consent: 2026-12-12
+  role: PhD student
+  section: mentoring
+  site: IBMCP
+  description: "PhD in Biotechnology (UPV), co-supervised: long-distance signalling, flowering duration and tomato yield under environmental conditions."
+  joined: '2023'
+  pub_names: ["Díaz León, M.E.", "Díaz-León, M.E.", "Diaz Leon, M.E."]
+- name: Yujie Zhu
+  consent: 2026-12-12
+  role: Master's student
+  section: mentoring
+  site: IBMCP
+  description: "MSc in Plant Molecular and Cellular Biotechnology (UPV): evolution of the transposable element space in plant genomes."
+  joined: '2022'
+  left: '2024'
+- name: Carlos Sauco Carballo
+  profiles:
+    orcid: 0000-0002-4428-3917
+    linkedin: https://www.linkedin.com/in/carlos-sa%C3%BAco-carballo/
+  pub_names: ["Sauco, C.", "Saúco, C.", "Sauco Carballo, C."]
+  consent: 2026-12-12
+  role: Master's student
+  section: mentoring
+  site: IBMCP
+  description: "MSc in Bioinformatics, Computational Biology and Precision Medicine (UPV), co-supervised: DELLA proteins and the mutation rate under drought stress."
+  joined: '2021'
+  left: '2023'
+- name: Azam Soltani
+  consent: 2026-12-12
+  role: Master's student
+  section: mentoring
+  site: UNIMI
+  description: "MSc in Molecular Biotechnology and Bioinformatics (University of Milan), co-supervised: evaluation of genome assembly tools for the maize chloroplast and mitochondrial genomes."
+  joined: '2020'
+  left: '2022'
+- name: Venkataramana Kopalli
+  profiles:
+    orcid: 0009-0000-1614-623X
+  consent: 2026-12-12
+  role: Master's student
+  section: mentoring
+  site: UNIMI
+  description: "MSc in Molecular Biotechnology and Bioinformatics (University of Milan), co-supervised: origin of the Italian tomato varieties 'Costoluto Romagnolo' and 'Riccio di Parma'."
+  joined: '2020'
+  left: '2022'
+- name: Lorenzo Camerini
+  consent: 2026-12-12
+  role: Master's student
+  section: mentoring
+  site: UNIMI
+  description: "MSc in Plant Science (University of Milan), co-supervised: plastomes as a source of phylogenetic information across the Solanaceae."
+  joined: '2019'
+  left: '2021'
+- name: Larissa De Paola
+  profiles:
+    orcid: 0009-0004-5214-170X
+  consent: 2026-12-12
+  role: Master's student
+  section: mentoring
+  site: UNIMI
+  description: "MSc in Plant Science (University of Milan): genetic basis of flower colour patterning in *Sinningia speciosa*."
+  joined: '2019'
+  left: '2021'
+- name: Mario Fenech-Torres
+  profiles:
+    orcid: 0000-0001-9879-3456
+    linkedin: https://www.linkedin.com/in/mario-fenech-torres-795b76a3/
+  pub_names: ["Fenech, M.", "Fenech-Torres, M."]
+  consent: 2026-12-12
+  role: Master's student
+  section: mentoring
+  site: VT
+  description: "MSc in Biotechnology (University of Málaga), co-supervised: evolution of vitamin C biosynthesis in plants."
+  joined: '2014'
+  photo: assets/people/aureliano_bombarely.jpg
+  left: '2015'
+
+# Hosted visiting scholars, from the PI's CV (2026-10-21). Listed on the PI's
+# instruction of 2026-12-12 (consent date below).
+- name: Luana Sousa Soares
+  role: PhD student
+  section: visiting
+  profiles:
+    orcid: 0000-0002-1893-3576
+  pub_names: ["Soares, L.S.", "Sousa Soares, L."]
+  consent: 2026-12-12
+  site: IBMCP
+  description: "Universidade Federal do Rio Grande do Sul (Porto Alegre, Brazil): evolution and diversification of *Petunia* populations."
+  joined: '2023-06'
+  left: '2023-12'
+- name: Caroline Turchetto
+  role: Associate Professor
+  section: visiting
+  profiles:
+    orcid: 0000-0003-4672-1244
+    linkedin: https://www.linkedin.com/in/caroline-turchetto-75a30047/
+  consent: 2026-12-12
+  site: IBMCP
+  description: "Universidade Federal do Rio Grande do Sul (Porto Alegre, Brazil): genomic analysis of *Nicotiana* populations."
+  joined: '2023-06'
+  left: '2023-08'
+- name: Alicia Flick
+  role: Postdoctoral Researcher
+  section: visiting
+  consent: 2026-12-12
+  site: IBMCP
+  description: "University of Pretoria (South Africa): genomic analysis of avocado populations."
+  joined: '2023-09'
+  left: '2023-09'
+- name: Robert Backer
+  role: Postdoctoral Researcher
+  section: visiting
+  profiles:
+    orcid: 0000-0002-0386-0570
+  consent: 2026-12-12
+  site: IBMCP
+  description: "University of Pretoria (South Africa): genomic analysis of avocado populations."
+  joined: '2023-09'
+  left: '2023-09'
+- name: Jose Miguel Pérez-Tejeiro
+  role: PhD student
+  section: visiting
+  profiles:
+    orcid: 0000-0001-8978-5382
+  pub_names: ["Pérez-Tejeiro, J.M.", "Perez-Tejeiro, J.M."]
+  consent: 2026-12-12
+  site: IBMCP
+  description: "University of Málaga (Spain): transcriptomics of bone development in the mouse, *Mus musculus*."
+  joined: '2022-11'
+  left: '2022-12'
+- name: Salvador Torres
+  role: PhD student
+  section: visiting
+  profiles:
+    orcid: 0000-0001-9691-0786
+  pub_names: ["Torres-Montilla, S.", "Torres‐Montilla, S."]
+  consent: 2026-12-12
+  site: UNIMI
+  description: "CRAG (Barcelona, Spain): RNA-seq analysis of chromoplast generation in *Nicotiana benthamiana*."
+  joined: '2020-09'
+  left: '2020-12'
+- name: Lucia Campos
+  role: PhD student
+  section: visiting
+  profiles:
+    orcid: 0000-0002-8998-3394
+  pub_names: ["Campos-Dominguez, L.", "Campos-Domínguez, L."]
+  consent: 2026-12-12
+  site: UNIMI
+  description: "University of Edinburgh / Royal Botanic Garden Edinburgh (UK): genome evolution in the genus *Begonia*."
+  joined: '2019-06'
+  left: '2019-07'
+- name: Deirdre Lynch
+  role: Master's student
+  section: visiting
+  consent: 2026-12-12
+  site: VT
+  description: "National University of Ireland Galway: RNA-seq analysis of the wheat endosperm."
+  joined: '2017-09'
+  left: '2018-12'
+- name: Antonio J. Manzaneda Ávila
+  role: Associate Professor
+  section: visiting
+  profiles:
+    orcid: 0000-0001-9384-7910
+    linkedin: https://www.linkedin.com/in/antonio-manzaneda-14510443/
+  pub_names: ["Manzaneda, A.J.", "Manzaneda Ávila, A.J."]
+  consent: 2026-12-12
+  site: VT
+  description: "University of Jaén (Spain): population structure of *Sinapis alba* in southern Spain."
+  joined: '2017-09'
+  left: '2017-12'
+- name: Silvia Manrique Urpi
+  role: Postdoctoral Researcher
+  section: visiting
+  profiles:
+    orcid: 0000-0001-6241-4143
+  pub_names: ["Manrique, S."]
+  consent: 2026-12-12
+  site: VT
+  description: "University of Milan (Italy): interaction between MADS-box proteins and epigenetic regulators in *Arabidopsis thaliana*."
+  joined: '2017-04'
+  left: '2017-12'
+- name: Lisa Rotasperti
+  role: PhD student
+  section: visiting
+  profiles:
+    orcid: 0000-0001-9595-9828
+  consent: 2026-12-12
+  site: VT
+  description: "University of Milan (Italy): fruit development in *Arabidopsis thaliana* from RNA-seq data."
+  joined: '2017-06'
+  left: '2017-08'

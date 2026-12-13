@@ -1,0 +1,17 @@
+---
+title: "Biodiversity genomics"
+---
+
+Reference genomes are becoming the basic infrastructure for studying and
+protecting biodiversity. We take part in three coordinated efforts:
+
+- **[ERGA](https://www.erga-biodiversity.eu)**, the European Reference Genome
+  Atlas, where Aureliano Bombarely is Vice-Chair.
+- **The Catalan Biogenome Project (CBP)**: reference genomes for the
+  biodiversity of the Catalan-speaking territories, where we contribute
+  plant and fungal genomes and their annotation.
+- **The [Earth BioGenome Project](https://www.earthbiogenome.org)**
+  (EBP), the global network that ERGA and the CBP belong to.
+
+Our contribution centres on genome annotation: making new reference genomes
+usable through consistent, open and quality-checked gene models.

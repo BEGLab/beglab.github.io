@@ -1,0 +1,12 @@
+---
+title: "Protein language models for annotating chestnut genes"
+date: 2026-12-04
+description: "New paper in Frontiers in Bioinformatics on functional annotation in Castanea sativa."
+categories: [papers]
+image: /assets/social/news-2026-12-04-castanea-plm-paper.png
+image-alt: "Share card: Paper. Protein language models for annotating chestnut genes. 2026-12-04, Bombarely Lab news."
+---
+
+Our new paper combines protein language models with homology-based methods to annotate gene function in the chestnut tree, *Castanea sativa*, a non-model forest species.
+
+Postigo-Luque, R., de Martín-Agirre, I., Castro, P., Martín, M.Á., Bombarely, A. and Die, J.V. (2026) 'Integrating protein language models and homology-based methods for functional annotation in non-model forest trees: a case study in *Castanea sativa* Mill.', *Frontiers in Bioinformatics*, 6, 1993406. <https://doi.org/10.3389/fbinf.2026.1993406>

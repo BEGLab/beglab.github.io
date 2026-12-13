@@ -1,0 +1,8 @@
+<%
+// Workshops, newest first (scripts/prepare_data.py). Output is Markdown:
+// no indentation.
+%>
+<% for (const w of items) { %>
+- **<% if (w.link) { %>[<%- w.title %>](<%= w.link %>)<% } else { %><%- w.title %><% } %>** · <%= w.when %>  
+<%- w.host %>.<% if (w.role) { %> <%- w.role %>.<% } %><% if (w.note) { %> <%- w.note %><% } %><% if (w.material) { %> [<i class="bi bi-file-earmark-slides"></i> Workshop material](<%= w.material %>){.teaching-material}<% } %>
+<% } %>

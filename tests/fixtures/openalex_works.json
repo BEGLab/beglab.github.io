@@ -1,0 +1,20 @@
+[
+  {"id": "W1", "doi": "https://doi.org/10.1000/good.2024", "title": "A Good Paper on Genomes",
+   "publication_year": 2024, "type": "article"},
+  {"id": "W2", "doi": "https://doi.org/10.1000/good.2022", "title": "An older paper",
+   "publication_year": 2022, "type": "review"},
+  {"id": "W3", "doi": null, "title": "Conference abstract without DOI",
+   "publication_year": 2023, "type": "article"},
+  {"id": "W4", "doi": "https://doi.org/10.1000/ghost", "title": "A paper Crossref does not know",
+   "publication_year": 2023, "type": "article"},
+  {"id": "W5", "doi": "https://doi.org/10.1000/wrongtitle", "title": "Completely different title here",
+   "publication_year": 2023, "type": "article"},
+  {"id": "W6", "doi": "https://doi.org/10.1101/2023.01.01.000001", "title": "A good paper on genomes",
+   "publication_year": 2023, "type": "preprint"},
+  {"id": "W7", "doi": "https://doi.org/10.1101/2025.05.05.000002", "title": "A standalone preprint",
+   "publication_year": 2025, "type": "preprint"},
+  {"id": "W8", "doi": "https://doi.org/10.5281/zenodo.1", "title": "A dataset",
+   "publication_year": 2024, "type": "dataset"},
+  {"id": "W9", "doi": "https://doi.org/10.1000/AnOther.2024", "title": "Another 2024 paper",
+   "publication_year": 2024, "type": "article"}
+]

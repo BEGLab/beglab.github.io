@@ -1,0 +1,31 @@
+---
+title: "Teaching"
+description: "University courses and workshops taught by the Bombarely Lab, from Virginia Tech to the IBMCP."
+listing:
+  - id: courses
+    contents: ../generated/courses.yml
+    template: ../_templates/courses.ejs
+    sort: false
+    page-size: 200
+  - id: workshops
+    contents: ../generated/workshops.yml
+    template: ../_templates/workshops.ejs
+    sort: false
+    page-size: 200
+---
+
+We teach genomics and bioinformatics in degree programmes and in hands-on workshops. Slides and exercises from past courses are free to reuse under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+## University courses
+
+Courses in graduate, master's and degree programmes.
+
+::: {#courses}
+:::
+
+## Workshops
+
+Short hands-on courses, schools and microcredentials.
+
+::: {#workshops}
+:::

@@ -1,0 +1,17 @@
+---
+title: "Publications"
+description: "Peer-reviewed papers, book chapters and preprints from the Bombarely Lab."
+toc: true
+toc-depth: 2
+listing:
+  id: publications
+  contents: generated/publications.yml
+  template: _templates/publications.ejs
+  sort: false
+  page-size: 1000
+---
+
+Built from [Aureliano Bombarely's ORCID record](https://orcid.org/0000-0001-6257-8914) through OpenAlex, with every DOI checked in Crossref. Preprints are listed only when no journal version exists, and are marked [Preprint]{.pub-preprint}: they have not yet been peer reviewed. Names of lab members, past and present, are in **bold**.
+
+::: {#publications}
+:::

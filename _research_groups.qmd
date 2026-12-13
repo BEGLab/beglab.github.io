@@ -1,0 +1,38 @@
+<!-- Shared by index.qmd and research/index.qmd; links are site-root-relative. -->
+
+::::: {.grid}
+:::: {.g-col-12 .g-col-lg-6 .research-group}
+### Development and benchmarking of new tools
+
+::: {.card .p-3 .mb-3}
+#### <i class="bi bi-cpu"></i> [AI-based genome annotation](/research/annotation.qmd)
+Gene prediction, functional annotation and benchmarking with deep learning and protein language models.
+:::
+
+::: {.card .p-3 .mb-3}
+#### <i class="bi bi-globe-europe-africa"></i> [Biodiversity genomics](/research/biodiversity-genomics.qmd)
+Reference genomes and their annotation at scale, with ERGA, the CBP and the EBP.
+:::
+::::
+<!--/group-->
+
+:::: {.g-col-12 .g-col-lg-6 .research-group}
+### Answering biological questions about genome evolution
+
+::: {.card .p-3 .mb-3}
+#### <i class="bi bi-diagram-3"></i> [Genome evolution](/research/genome-evolution.qmd)
+Polyploidy, whole-genome duplication, gene families and transposable elements.
+:::
+
+::: {.card .p-3 .mb-3}
+#### <i class="bi bi-arrow-repeat"></i> [Repeatable evolution](/research/repeatable-evolution.qmd)
+Do wild species and domesticated crops follow the same genomic routes?
+:::
+
+::: {.card .p-3 .mb-3}
+#### <i class="bi bi-tree"></i> [Crops, trees and their genomes](/research/crops-and-trees.qmd)
+Genome assemblies and annotations of crops and woody species.
+:::
+::::
+<!--/group-->
+:::::

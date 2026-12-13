@@ -1,0 +1,56 @@
+# Workshops and short courses. From the PI's CV (2026-10-21) and the PI
+# (2026-12-12). date: YYYY, YYYY-MM or YYYY-MM-DD (start); when: shown as is.
+- title: "AI, Claude & Science"
+  host: "IBMCP (CSIC-UPV), Valencia"
+  date: 2026-11
+  when: "2026"
+  note: "Four-session course for researchers on using Claude responsibly in research."
+- title: "Genome Assembly, Annotation and Analysis for the Study of Biodiversity (CSIC Microcredential GENOP01)"
+  host: "Conexión BCB (CSIC), with the UPV and the Spanish Genetics Society (SEG); online"
+  date: 2025-11-03
+  when: "November 2025 – February 2026"
+  role: Coordinator
+  note: "6 ECTS: sequencing and assembly, annotation, and comparative genomics."
+  link: https://conexion-bcb.csic.es/microcredencial-csic-biomomentum-genop01/
+- title: "3rd EMBO Workshop: Hands-on course in genome sequencing, assembly, and downstream analyses"
+  host: "Florence, Italy"
+  date: 2025-09-08
+  when: "8–12 September 2025"
+- title: "AGCTually Annotating Genomes"
+  host: "Institute of Evolutionary Biology (IBE), Barcelona, Spain"
+  date: 2025-05-05
+  when: "5–9 May 2025"
+- title: "1st National Practical Course in Genomics"
+  host: "Miraflores de la Sierra, Spain"
+  date: 2024-06-02
+  when: "2–7 June 2024"
+- title: "2nd EMBO Workshop: Hands-on course in genome sequencing, assembly, and downstream analyses"
+  host: "Valencia, Spain"
+  date: 2024-01-28
+  when: "28 January – 3 February 2024"
+- title: "EMBO Workshop: Hands-on course in genome sequencing, assembly, and downstream analyses"
+  host: "Brussels, Belgium"
+  date: 2022-09-04
+  when: "4–10 September 2022"
+- title: "Introduction to Transcriptomic Analysis (I2TA)"
+  host: "Online, for students of the Department of Biosciences, University of Milan"
+  date: 2020-08
+  when: "2020"
+  material: i2ta-2020.qmd
+- title: "Genomic Data Analysis"
+  host: "Postgraduate programme in Genetics and Molecular Biology, Universidade Federal do Rio Grande do Sul, Porto Alegre, Brazil"
+  date: 2017-10-24
+  when: "24–26 October 2017"
+- title: "Genome Assembly and Annotation"
+  host: "Universidad Nacional del Litoral, Esperanza, Argentina"
+  date: 2017-09-20
+  when: "20–26 September 2017"
+- title: "Plant Bioinformatics: Genomic and Transcriptomic Analysis (CUSO)"
+  host: "University of Bern, Switzerland"
+  date: 2016-09-05
+  when: "5–7 September 2016"
+- title: "1st Latham Bioinformatics Course"
+  host: "Virginia Tech, Blacksburg, USA"
+  date: 2014-11-03
+  when: "2014"
+  role: "Organiser, with David Haak and Song Li"
