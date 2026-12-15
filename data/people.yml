@@ -232,6 +232,13 @@
   left: '2015'
 
 # Current visiting scholars: both agreed to be listed (PI, 2026-12-15).
+- name: Marco Gobbetto
+  role: Master's student
+  section: visiting
+  site: IBMCP
+  description: "University of Milan (Italy): Erasmus+ traineeship."
+  joined: '2026-09'
+  consent: 2026-12-15
 - name: Xiaqing Yu
   role: Professor
   section: visiting

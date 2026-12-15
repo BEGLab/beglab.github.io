@@ -469,7 +469,7 @@ def test_people_sections_full_page(site_dir):
     unimi = [n.replace("’", "'") for n in by["Former members / University of Milan (UNIMI)"]]
     assert unimi == ["Lucio D'Andrea", "Noé Fernández-Pozo", "James Friel"]
     assert list(by)[1] == "Current visiting scholars"
-    assert by["Current visiting scholars"] == ["Xiaqing Yu", "Davide Visintainer"]
+    assert by["Current visiting scholars"] == ["Xiaqing Yu", "Davide Visintainer", "Marco Gobbetto"]
     assert 'href="https://orcid.org/0000-0003-4681-4643"' in html
     assert 'href="https://scholar.google.com/citations?user=72GSV2wAAAAJ"' in html
     assert list(by)[-1].startswith("Former visiting scholars")
