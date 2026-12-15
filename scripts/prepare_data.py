@@ -109,23 +109,28 @@ def _check_section_and_site(item: dict) -> None:
                          f"are listed by the lab's stage")
 
 
-def _sort_key(p: dict) -> tuple:
-    site = SITES.index(p["site"]) if p.get("site") else -1
-    return (GROUP_ORDER.index(p["group"]), site,
-            ROLE_ORDER.index(p["role"]), p["name"])
+def _sort_key(item: dict) -> tuple:
+    """Group, site, position; students we supervised before those we
+    co-supervised, then newest start first; then name."""
+    group = _group(item)
+    site = SITES.index(item["site"]) if item.get("site") else -1
+    student = "student" in item["role"]
+    cosup = bool(item.get("cosupervised")) if student else False
+    newest = -_year(item["joined"]) if student and item.get("joined") else 0
+    return (GROUP_ORDER.index(group), site, ROLE_ORDER.index(item["role"]),
+            cosup, newest, item["name"])
 
 
 def select_people(items: list[dict], today: date) -> list[dict]:
     """Public fields of consented people plus their `group`, sorted by
     group, site and position; photos only for current members."""
     kept = []
-    for item in _consented(items, today):
+    for item in sorted(_consented(items, today), key=_sort_key):
         group = _group(item)
         person = {k: item[k] for k in PEOPLE_PUBLIC_FIELDS if k in item
                   and not (k == "photo" and group != "current")}
         person["group"] = group
         kept.append(person)
-    kept.sort(key=_sort_key)
     return kept
 
 

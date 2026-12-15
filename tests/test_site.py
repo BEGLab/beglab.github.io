@@ -465,7 +465,7 @@ def test_people_sections_full_page(site_dir):
     by = _names_by_heading(html[html.index("<main"):])
     assert by["Current members"] == ["Aureliano Bombarely", "Carolina Cozzi", "Alberto Sánchez Soto",
                                      "Victor García-Carpintero Burgos", "Iñigo De Martin Agirre",
-                                     "Cristina Selma"]
+                                     "Cristina Selma", "Pablo López Aparicio", "Iñaki Molla Valls"]
     unimi = [n.replace("’", "'") for n in by["Former members / University of Milan (UNIMI)"]]
     assert unimi == ["Lucio D'Andrea", "Noé Fernández-Pozo", "James Friel"]
     assert list(by)[1] == "Current visiting scholars"

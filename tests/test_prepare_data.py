@@ -72,6 +72,22 @@ def test_visitors_without_end_date_follow_current_members():
                    ("former", "Former"), ("visiting", "Old")]
 
 
+def test_students_supervised_first_then_newest():
+    c = "2026-01-01"
+    m = {"section": "mentoring", "site": "IBMCP", "consent": c}
+    items = [
+        _p("CoNew", "Master's student", joined="2023", cosupervised=True, **m),
+        _p("SupOld", "Master's student", joined="2019", left="2021", **m),
+        _p("SupNew", "Master's student", joined="2022", left="2024", **m),
+        _p("CoOld", "Master's student", joined="2020", cosupervised=True, **m),
+        _p("PhdCo", "PhD student", joined="2023", cosupervised=True, **m),
+        _p("PhdSup", "PhD student", joined="2020", **m),
+    ]
+    assert [p["name"] for p in select_people(items, TODAY)] == [
+        "PhdSup", "PhdCo", "SupNew", "SupOld", "CoNew", "CoOld"]
+    assert all("cosupervised" not in p for p in select_people(items, TODAY))
+
+
 def test_research_assistant_after_phd_students():
     c = "2026-01-01"
     items = [_p("T", "Technician", consent=c), _p("R", "Research Assistant", consent=c),

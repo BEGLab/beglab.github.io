@@ -27,6 +27,8 @@
 #                bluesky, website (full URLs)
 #   links        list of {text, href}; e.g. their project:
 #                {text: KATULU, href: projects.html#katulu}
+#   cosupervised true for students we co-supervised; students we supervised
+#                are listed first, then newest start first
 #   pub_names    how their name appears in author lists, to bold it on the
 #                Publications page (default: "Family, I." from the name)
 # Roles (positions, in sort order): PI, Professor, Associate Professor, Postdoctoral Researcher,
@@ -44,6 +46,17 @@
       href: https://www.ibmcp.upv.es
   pub_names: ["Bombarely, A.", "Bombarely Gomez, A.", "Bombarely Gómez, A.", "Gomez, A.B."]
   consent: 2026-12-11
+
+# Current master's students (consent confirmed by the PI, 2026-12-15).
+- name: Iñaki Molla Valls
+  role: Master's student
+  description: "Master's thesis (UPV) in the lab."
+  consent: 2026-12-15
+- name: Pablo López Aparicio
+  role: Master's student
+  description: "MSc in Plant Molecular and Cellular Biotechnology (UPV): Master's thesis in the lab."
+  joined: '2025'
+  consent: 2026-12-15
 
 # Lab members added 2026-12-12. PhD students: dates and projects from the PI's
 # CV (2026-10-21); they agreed to be listed when the first versions of the site
@@ -149,6 +162,7 @@
   section: mentoring
   site: IBMCP
   description: "PhD in Biotechnology (University of Jaén), co-supervised: high-fidelity reference genome and pangenome of olive varieties to find markers for agronomic traits."
+  cosupervised: true
   joined: '2024'
   pub_names: ["Moret, M.", "Moret Sánchez, M."]
 - name: Maximiliano Esteban Díaz León
@@ -159,6 +173,7 @@
   section: mentoring
   site: IBMCP
   description: "PhD in Biotechnology (UPV), co-supervised: long-distance signalling, flowering duration and tomato yield under environmental conditions."
+  cosupervised: true
   joined: '2023'
   pub_names: ["Díaz León, M.E.", "Díaz-León, M.E.", "Diaz Leon, M.E."]
 - name: Yujie Zhu
@@ -179,6 +194,7 @@
   section: mentoring
   site: IBMCP
   description: "MSc in Bioinformatics, Computational Biology and Precision Medicine (UPV), co-supervised: DELLA proteins and the mutation rate under drought stress."
+  cosupervised: true
   joined: '2021'
   left: '2023'
 - name: Azam Soltani
@@ -187,6 +203,7 @@
   section: mentoring
   site: UNIMI
   description: "MSc in Molecular Biotechnology and Bioinformatics (University of Milan), co-supervised: evaluation of genome assembly tools for the maize chloroplast and mitochondrial genomes."
+  cosupervised: true
   joined: '2020'
   left: '2022'
 - name: Venkataramana Kopalli
@@ -197,6 +214,7 @@
   section: mentoring
   site: UNIMI
   description: "MSc in Molecular Biotechnology and Bioinformatics (University of Milan), co-supervised: origin of the Italian tomato varieties 'Costoluto Romagnolo' and 'Riccio di Parma'."
+  cosupervised: true
   joined: '2020'
   left: '2022'
 - name: Lorenzo Camerini
@@ -205,6 +223,7 @@
   section: mentoring
   site: UNIMI
   description: "MSc in Plant Science (University of Milan), co-supervised: plastomes as a source of phylogenetic information across the Solanaceae."
+  cosupervised: true
   joined: '2019'
   left: '2021'
 - name: Larissa De Paola
@@ -227,6 +246,7 @@
   section: mentoring
   site: VT
   description: "MSc in Biotechnology (University of Málaga), co-supervised: evolution of vitamin C biosynthesis in plants."
+  cosupervised: true
   joined: '2014'
   photo: assets/people/aureliano_bombarely.jpg
   left: '2015'
