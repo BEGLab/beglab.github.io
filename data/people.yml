@@ -426,3 +426,14 @@
   joined: '2026-02'
   left: '2026-03'
   consent: 2026-12-15
+# Visiting scholars from IBMCP invitation letters. Basis (PI, 2026-12-15): they
+# applied officially for these short stays, and only name, position,
+# institution, dates and topic are published.
+- name: Geung-Joo Lee
+  role: Professor
+  section: visiting
+  site: IBMCP
+  description: "Chungnam National University (South Korea): plant genomics and bioinformatics."
+  joined: '2026-04'
+  left: '2026-08'
+  consent: 2026-12-15
