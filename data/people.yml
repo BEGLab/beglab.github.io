@@ -441,7 +441,15 @@
   role: PhD student
   section: visiting
   site: IBMCP
-  description: "BioBam Bioinformatics (Valencia, Spain): secondment of the LongTrec Doctoral Network."
+  description: "BioBam Bioinformatics (Valencia, Spain): secondment of the LongTREC Doctoral Network."
   joined: '2026-05'
   left: '2026-05'
+  consent: 2026-12-15
+- name: Sebastián Guzmán Rodríguez
+  role: PhD student
+  section: visiting
+  site: IBMCP
+  description: "Universidade Federal do Rio Grande do Sul (Porto Alegre, Brazil): evolutionary patterns in *Petunia* from whole-genome assemblies."
+  joined: '2025-07'
+  left: '2026-01'
   consent: 2026-12-15
