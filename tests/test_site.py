@@ -149,7 +149,7 @@ def test_people_page_lists_only_consented(tmp_path):
     assert re.search(r'<img[^>]*lab_badge\.png[^>]*class="person-photo"', current)
     assert "person-photo" not in former, "no picture or initials for former members"
     heads = [h.strip() for h in re.findall(r'<h2 class="people-section[^"]*"[^>]*>([^<]+)', html)]
-    assert heads == ["Current members", "Former members", "Mentoring", "Visiting scholars"], heads
+    assert heads == ["Current members", "Former members", "Mentoring", "Former visiting scholars"], heads
     subs = [h.strip() for h in re.findall(r'<h3 class="people-site[^"]*"[^>]*>([^<]+)', html)]
     assert subs == ["Virginia Tech (VT)", "University of Milan (UNIMI)", "IBMCP (CSIC-UPV)"], subs
     for n in ("Former Person", "Mentored Person", "Visiting Person"):
@@ -468,8 +468,10 @@ def test_people_sections_full_page(site_dir):
                                      "Cristina Selma"]
     unimi = [n.replace("’", "'") for n in by["Former members / University of Milan (UNIMI)"]]
     assert unimi == ["Lucio D'Andrea", "Noé Fernández-Pozo", "James Friel"]
-    assert list(by)[-1].startswith("Visiting scholars")
-    assert sum(len(v) for k, v in by.items() if k.startswith("Visiting")) == 11
+    assert list(by)[1] == "Current visiting scholars"
+    assert by["Current visiting scholars"] == ["Xiaqing Yu", "Davide Visintainer"]
+    assert list(by)[-1].startswith("Former visiting scholars")
+    assert sum(len(v) for k, v in by.items() if k.startswith("Former visiting")) == 11
     assert sum(v.count("James Friel") for v in by.values()) == 1
     for oid in ("0000-0003-4672-1244", "0009-0008-3142-8970", "0000-0002-6489-5566", "0009-0005-6962-9936"):
         assert f'href="https://orcid.org/{oid}"' in html, oid

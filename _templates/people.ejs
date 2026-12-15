@@ -1,10 +1,13 @@
 <%
-// Items arrive sorted by group (current, former, mentoring, visiting), site
+// Items arrive sorted by group (current, current-visiting, former, mentoring,
+// visiting), site
 // (IBMCP, UNIMI, VT), position and name (scripts/prepare_data.py).
 // No indentation below: Quarto passes this output through Markdown, where
 // lines indented by 4+ spaces become code blocks.
 let group = null, site = null, open = false;
-const GROUPS = {current: "Current members", former: "Former members", mentoring: "Mentoring", visiting: "Visiting scholars"};
+const GROUPS = {current: "Current members", "current-visiting": "Current visiting scholars", former: "Former members", mentoring: "Mentoring", visiting: "Former visiting scholars"};
+// Groups whose cards are not split under a heading per lab stage.
+const NO_SITE = ["current", "current-visiting"];
 const GROUP_NOTES = {mentoring: "Graduate and master's students we supervised or co-supervised."};
 const SITES = {IBMCP: "IBMCP (CSIC-UPV)", UNIMI: "University of Milan (UNIMI)", VT: "Virginia Tech (VT)"};
 const PROFILES = [
@@ -18,12 +21,12 @@ const PROFILES = [
 const initials = n => n.split(/\s+/).filter(Boolean).map(w => w[0]).slice(0, 2).join("");
 const dates = p => p.joined && p.left ? `${p.joined} – ${p.left}` : (p.joined ? `Since ${p.joined}` : (p.left ? `Until ${p.left}` : ""));
 %>
-<% for (const p of items) { const compact = p.group !== "current"; %>
-<% if (p.group !== group || (compact && p.site !== site)) { if (open) { %></div><% } %>
+<% for (const p of items) { const compact = p.group !== "current"; const bySite = !NO_SITE.includes(p.group); %>
+<% if (p.group !== group || (bySite && p.site !== site)) { if (open) { %></div><% } %>
 <% if (p.group !== group) { group = p.group; site = null; %><h2 class="people-section"><%= GROUPS[group] %></h2>
 <% if (GROUP_NOTES[group]) { %><p class="people-note"><%= GROUP_NOTES[group] %></p><% } %>
 <% } %>
-<% if (compact) { site = p.site; %><h3 class="people-site"><%= SITES[site] %></h3>
+<% if (bySite) { site = p.site; %><h3 class="people-site"><%= SITES[site] %></h3>
 <% } %>
 <div class="grid people-grid<%= compact ? " people-grid-compact" : "" %>">
 <% open = true; } %>

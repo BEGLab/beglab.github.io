@@ -38,7 +38,7 @@ def test_people_without_valid_consent_dropped():
 def test_people_grouped_by_section_site_and_position():
     c = "2026-01-01"
     items = [
-        _p("Vis", "PhD student", section="visiting", site="VT", consent=c),
+        _p("Vis", "PhD student", section="visiting", site="VT", left="2018", consent=c),
         _p("MenU", "Master's student", section="mentoring", site="UNIMI", consent=c),
         _p("MenI", "PhD student", section="mentoring", site="IBMCP", consent=c),
         _p("FormVT", "PhD student", site="VT", left="2019", consent=c),
@@ -55,6 +55,21 @@ def test_people_grouped_by_section_site_and_position():
                    ("former", "FormIP"), ("former", "FormI"), ("former", "FormVT"),
                    ("mentoring", "MenI"), ("mentoring", "MenU"),
                    ("visiting", "Vis")]
+
+
+def test_visitors_without_end_date_follow_current_members():
+    c = "2026-01-01"
+    items = [
+        _p("Old", "PhD student", section="visiting", site="IBMCP", left="2023", consent=c),
+        _p("Former", "PhD student", site="IBMCP", left="2024", consent=c),
+        _p("Post", "Postdoctoral Researcher", section="visiting", site="IBMCP", consent=c),
+        _p("Prof", "Professor", section="visiting", site="IBMCP", consent=c),
+        _p("Aurel", "PI", consent=c),
+    ]
+    out = [(p["group"], p["name"]) for p in select_people(items, TODAY)]
+    assert out == [("current", "Aurel"),
+                   ("current-visiting", "Prof"), ("current-visiting", "Post"),
+                   ("former", "Former"), ("visiting", "Old")]
 
 
 def test_research_assistant_after_phd_students():
@@ -78,8 +93,8 @@ def test_unknown_section_or_site_rejected():
 
 
 def test_unknown_role_rejected():
-    with pytest.raises(ValueError, match="Professor"):
-        select_people([_p("X", "Professor", consent="2026-01-01")], TODAY)
+    with pytest.raises(ValueError, match="Emeritus"):
+        select_people([_p("X", "Emeritus", consent="2026-01-01")], TODAY)
 
 
 def test_consent_not_published(tmp_path):

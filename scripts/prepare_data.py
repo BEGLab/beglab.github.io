@@ -18,13 +18,13 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
-ROLE_ORDER = ["PI", "Associate Professor", "Postdoctoral Researcher",
+ROLE_ORDER = ["PI", "Professor", "Associate Professor", "Postdoctoral Researcher",
               "PhD student", "Research Assistant", "Technician",
               "Master's student",
               "Undergraduate student"]
 SECTIONS = ("members", "mentoring", "visiting")   # people.yml `section`
 SITES = ("IBMCP", "UNIMI", "VT")                  # the lab's three stages
-GROUP_ORDER = ("current", "former", "mentoring", "visiting")
+GROUP_ORDER = ("current", "current-visiting", "former", "mentoring", "visiting")
 PEOPLE_PUBLIC_FIELDS = ("name", "role", "site", "photo", "description",
                         "joined", "left", "now", "profiles", "links")
 PROFILE_KINDS = ("orcid", "scholar", "linkedin", "github", "researchgate",
@@ -83,10 +83,13 @@ def _consented(items: list[dict], today: date) -> list[dict]:
 
 
 def _group(item: dict) -> str:
-    """current / former members, mentoring or visiting."""
+    """current / former members, mentoring, or current / former visiting
+    scholars (a visitor without a `left` date is still here)."""
     section = item.get("section", "members")
     if section == "members":
         return "former" if item.get("left") else "current"
+    if section == "visiting" and not item.get("left"):
+        return "current-visiting"
     return section
 
 

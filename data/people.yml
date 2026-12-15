@@ -8,7 +8,9 @@
 #
 # Optional fields:
 #   section      members (default), mentoring (students we supervised or
-#                co-supervised who were not lab members) or visiting
+#                co-supervised who were not lab members) or visiting (shown
+#                under "Current visiting scholars" until they have a `left`
+#                date, then under "Former visiting scholars")
 #   site         IBMCP, UNIMI or VT: the lab's stage. Required for former
 #                members (anyone in `members` with a `left` date), mentoring
 #                and visiting scholars, who are listed by stage
@@ -27,7 +29,7 @@
 #                {text: KATULU, href: projects.html#katulu}
 #   pub_names    how their name appears in author lists, to bold it on the
 #                Publications page (default: "Family, I." from the name)
-# Roles (positions, in sort order): PI, Associate Professor, Postdoctoral Researcher,
+# Roles (positions, in sort order): PI, Professor, Associate Professor, Postdoctoral Researcher,
 # PhD student, Research Assistant, Technician, Master's student, Undergraduate student
 - name: Aureliano Bombarely
   role: PI
@@ -228,6 +230,21 @@
   joined: '2014'
   photo: assets/people/aureliano_bombarely.jpg
   left: '2015'
+
+# Current visiting scholars: listed on the PI's instruction of 2026-12-15.
+- name: Xiaqing Yu
+  role: Professor
+  section: visiting
+  site: IBMCP
+  description: "Polyploidy and subgenome evolution in *Cucumis*."
+  joined: '2026-10'
+  consent: 2026-12-15
+- name: Davide Visintainer
+  role: Postdoctoral Researcher
+  section: visiting
+  site: IBMCP
+  description: "DFF International Postdoctoral Fellow (University of Copenhagen, Denmark): genomics of *Chenopodium*."
+  consent: 2026-12-15
 
 # Hosted visiting scholars, from the PI's CV (2026-10-21). Listed on the PI's
 # instruction of 2026-12-12 (consent date below).
