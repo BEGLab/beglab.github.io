@@ -437,3 +437,11 @@
   joined: '2026-04'
   left: '2026-08'
   consent: 2026-12-15
+- name: Fabian Jetzinger
+  role: PhD student
+  section: visiting
+  site: IBMCP
+  description: "BioBam Bioinformatics (Valencia, Spain): secondment of the LongTrec Doctoral Network."
+  joined: '2026-05'
+  left: '2026-05'
+  consent: 2026-12-15
