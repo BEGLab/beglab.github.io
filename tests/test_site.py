@@ -470,6 +470,8 @@ def test_people_sections_full_page(site_dir):
     assert unimi == ["Lucio D'Andrea", "Noé Fernández-Pozo", "James Friel"]
     assert list(by)[1] == "Current visiting scholars"
     assert by["Current visiting scholars"] == ["Xiaqing Yu", "Davide Visintainer"]
+    assert 'href="https://orcid.org/0000-0003-4681-4643"' in html
+    assert 'href="https://scholar.google.com/citations?user=72GSV2wAAAAJ"' in html
     assert list(by)[-1].startswith("Former visiting scholars")
     assert sum(len(v) for k, v in by.items() if k.startswith("Former visiting")) == 11
     assert sum(v.count("James Friel") for v in by.values()) == 1

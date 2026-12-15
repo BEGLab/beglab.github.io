@@ -231,19 +231,24 @@
   photo: assets/people/aureliano_bombarely.jpg
   left: '2015'
 
-# Current visiting scholars: listed on the PI's instruction of 2026-12-15.
+# Current visiting scholars: both agreed to be listed (PI, 2026-12-15).
 - name: Xiaqing Yu
   role: Professor
   section: visiting
   site: IBMCP
-  description: "Polyploidy and subgenome evolution in *Cucumis*."
+  description: "Nanjing Agricultural University (China): polyploidy and subgenome evolution in *Cucumis*."
   joined: '2026-10'
+  profiles:
+    scholar: https://scholar.google.com/citations?user=72GSV2wAAAAJ
+    website: https://faculty.njau.edu.cn/yuxiaqing/zh_CN/zhym/149376/list/index.htm
   consent: 2026-12-15
 - name: Davide Visintainer
   role: Postdoctoral Researcher
   section: visiting
   site: IBMCP
-  description: "DFF International Postdoctoral Fellow (University of Copenhagen, Denmark): genomics of *Chenopodium*."
+  description: "University of Copenhagen (Denmark), DFF International Postdoctoral Fellow: genomics of *Chenopodium*."
+  profiles:
+    orcid: 0000-0003-4681-4643
   consent: 2026-12-15
 
 # Hosted visiting scholars, from the PI's CV (2026-10-21). Listed on the PI's
