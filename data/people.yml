@@ -453,3 +453,14 @@
   joined: '2025-07'
   left: '2026-01'
   consent: 2026-12-15
+- name: Rafael Postigo-Luque
+  role: PhD student
+  section: visiting
+  site: IBMCP
+  description: "University of Córdoba (Spain): functional annotation of the *Castanea sativa* genome by homology and protein language models."
+  joined: '2025-09'
+  left: '2025-10'
+  links:
+    - text: Paper (2026)
+      href: https://doi.org/10.3389/fbinf.2026.1993406
+  consent: 2026-12-15
