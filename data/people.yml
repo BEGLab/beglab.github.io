@@ -418,3 +418,11 @@
   joined: '2015-05'
   left: '2015-08'
   consent: 2026-12-15
+- name: Jordi Nonell Remedios
+  role: PhD student
+  section: visiting
+  site: IBMCP
+  description: "Institute of Evolutionary Biology (IBE, CSIC-UPF), Barcelona, Spain."
+  joined: '2026-02'
+  left: '2026-03'
+  consent: 2026-12-15
