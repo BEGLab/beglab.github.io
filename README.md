@@ -91,19 +91,19 @@ site), render, and deploy `_site/` to GitHub Pages.
 
 One-time setup:
 
-1. Create the GitHub organisation `bombarelylab` and a repository named
-   **`bombarelylab.github.io`**. The organisation site serves from the root,
+1. In the GitHub organisation `BEGLab`, create a public repository named
+   **`beglab.github.io`** (the organisation site). It serves from the root,
    so the site's root paths (`/assets/...`: fonts, logos, share cards) work
-   at `https://bombarelylab.github.io/` exactly as on the final domain.
+   at `https://beglab.github.io/` exactly as on the final domain.
 2. Push `main`. In the repository: Settings → Pages → Source: **GitHub
-   Actions**. Wait for the first run, then check `https://bombarelylab.github.io/`.
+   Actions**. Wait for the first run, then check `https://beglab.github.io/`.
 3. Organisation Settings → Pages → **Verify** `bombarelylab.com` (adds a TXT
    record at the DNS provider); this stops anyone else claiming the domain.
 4. Repository Settings → Pages → Custom domain: `bombarelylab.com` (the
    `CNAME` file in the site says the same).
 5. DNS at WordPress.com (Domains → bombarelylab.com → DNS records):
    four `A` records for `@`: 185.199.108.153, 185.199.109.153,
-   185.199.110.153, 185.199.111.153; `CNAME` `www` → `bombarelylab.github.io`.
+   185.199.110.153, 185.199.111.153; `CNAME` `www` → `beglab.github.io`.
    Leave MX (email) records untouched.
    Rollback: "Restore default A records".
 6. After DNS propagates (minutes to hours), tick **Enforce HTTPS**, then:
