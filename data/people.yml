@@ -50,7 +50,8 @@
 # Current master's students (consent confirmed by the PI, 2026-12-15).
 - name: Iñaki Molla Valls
   role: Master's student
-  description: "Master's thesis (UPV) in the lab."
+  description: "MSc in Plant Molecular and Cellular Biotechnology (UPV): Master's thesis in the lab."
+  joined: '2025'
   consent: 2026-12-15
 - name: Pablo López Aparicio
   role: Master's student
@@ -274,6 +275,7 @@
   section: visiting
   site: IBMCP
   description: "University of Copenhagen (Denmark), DFF International Postdoctoral Fellow: genomics of *Chenopodium*."
+  joined: '2026-12'
   profiles:
     orcid: 0000-0003-4681-4643
   consent: 2026-12-15
@@ -506,4 +508,14 @@
   description: "C3A, University of Trento (San Michele all'Adige, Italy): RNA-seq analysis of biofertilizers for sustainable production and resilience to climate change."
   joined: '2024-04'
   left: '2024-05'
+  consent: 2026-12-15
+- name: Paulo Aecyo Francisco da Silva
+  role: PhD student
+  section: visiting
+  site: IBMCP
+  description: "State University of Campinas (UNICAMP, Brazil): local adaptation of *Pitcairnia flammea* (Bromeliaceae) populations to an elevational gradient in the Brazilian Atlantic rainforest mountains."
+  joined: '2023-10'
+  left: '2024-09'
+  profiles:
+    orcid: 0000-0001-9254-5603
   consent: 2026-12-15
