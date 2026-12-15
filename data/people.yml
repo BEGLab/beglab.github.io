@@ -464,3 +464,19 @@
     - text: Paper (2026)
       href: https://doi.org/10.3389/fbinf.2026.1993406
   consent: 2026-12-15
+- name: Maria Alice Machado dos Santos Couto
+  role: PhD student
+  section: visiting
+  site: IBMCP
+  description: "Universidade Federal do Rio Grande do Sul (Porto Alegre, Brazil): hybridization in *Nicotiana* section *Alatae*."
+  joined: '2024-05'
+  left: '2024-10'
+  consent: 2026-12-15
+- name: Irma Milanese
+  role: PhD student
+  section: visiting
+  site: IBMCP
+  description: "C3A, University of Trento (San Michele all'Adige, Italy): RNA-seq analysis of biofertilizers for sustainable production and resilience to climate change."
+  joined: '2024-04'
+  left: '2024-05'
+  consent: 2026-12-15
