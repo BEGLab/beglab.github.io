@@ -473,7 +473,10 @@ def test_people_sections_full_page(site_dir):
     assert 'href="https://orcid.org/0000-0003-4681-4643"' in html
     assert 'href="https://scholar.google.com/citations?user=72GSV2wAAAAJ"' in html
     assert list(by)[-1].startswith("Former visiting scholars")
-    assert sum(len(v) for k, v in by.items() if k.startswith("Former visiting")) == 11
+    assert sum(len(v) for k, v in by.items() if k.startswith("Former visiting")) == 17
+    for n in ("Clara Bravo Jiménez", "Giovanna Giudicelli", "Alicia Talavera Juez",
+              "Pietro Gramazio", "Aboozar Soorni", "Luisa Martínez Martínez"):
+        assert any(n in v for k, v in by.items() if k.startswith("Former visiting")), n
     assert sum(v.count("James Friel") for v in by.values()) == 1
     for oid in ("0000-0003-4672-1244", "0009-0008-3142-8970", "0000-0002-6489-5566", "0009-0005-6962-9936"):
         assert f'href="https://orcid.org/{oid}"' in html, oid

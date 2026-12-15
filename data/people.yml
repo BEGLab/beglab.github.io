@@ -367,3 +367,54 @@
   description: "University of Milan (Italy): fruit development in *Arabidopsis thaliana* from RNA-seq data."
   joined: '2017-06'
   left: '2017-08'
+
+# Added 2026-12-15 (PI confirmed consent): Clara Bravo Jiménez from the
+# visiting-scholar files; the other five from the PI's CV (2026-10-21).
+- name: Clara Bravo Jiménez
+  role: PhD student
+  section: visiting
+  site: IBMCP
+  description: "Instituto Nacional de Investigación y Tecnología Agraria y Alimentaria (INIA-CSIC), Madrid, Spain."
+  joined: '2026-10'
+  left: '2026-11'
+  consent: 2026-12-15
+- name: Giovanna Giudicelli
+  role: PhD student
+  section: visiting
+  site: VT
+  description: "Universidade Federal do Rio Grande do Sul (Porto Alegre, Brazil): population structure of *Petunia axillaris*."
+  joined: '2017-05'
+  left: '2017-08'
+  consent: 2026-12-15
+- name: Alicia Talavera Juez
+  role: PhD student
+  section: visiting
+  site: VT
+  description: "IHSM La Mayora (Málaga, Spain): sequencing and assembly of the cherimoya genome (*Annona cherimola*)."
+  joined: '2017-05'
+  left: '2017-09'
+  consent: 2026-12-15
+- name: Pietro Gramazio
+  role: PhD student
+  section: visiting
+  site: VT
+  description: "COMAV (Valencia, Spain): genome resequencing of eggplant (*Solanum melongena*) and its wild relative *S. incanum*."
+  joined: '2016-09'
+  left: '2016-11'
+  consent: 2026-12-15
+- name: Aboozar Soorni
+  role: PhD student
+  section: visiting
+  site: VT
+  description: "University of Tehran (Iran): genetic structure of *Cannabis sativa* in Iran."
+  joined: '2016-02'
+  left: '2016-08'
+  consent: 2026-12-15
+- name: Luisa Martínez Martínez
+  role: PhD student
+  section: visiting
+  site: VT
+  description: "University of Jaén (Spain): transcriptomics of the allopolyploid *Brachypodium hybridum* under drought."
+  joined: '2015-05'
+  left: '2015-08'
+  consent: 2026-12-15
