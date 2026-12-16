@@ -60,7 +60,7 @@ website:
       <a href="https://www.ibmcp.upv.es"><img src="/assets/logos/ibmcp_so.png" class="footer-logo footer-logo-ibmcp" alt="Instituto de Biología Molecular y Celular de Plantas — Centro de Excelencia Severo Ochoa"></a>
       ```
     center: |
-      [[Contact](/contact.qmd) · UPV · Ciudad Politécnica de la Innovación · Ingeniero Fausto Elio, s/n · 46022 Valencia]{.footer-address}
+      [[Contact](/contact.qmd) · [How we use AI](/ai-use.qmd) · UPV · Ciudad Politécnica de la Innovación · Ingeniero Fausto Elio, s/n · 46022 Valencia]{.footer-address}
     right: |
       ```{=html}
       <a href="https://www.csic.es"><img src="/assets/logos/csic.png" class="footer-logo" alt="CSIC"></a>
