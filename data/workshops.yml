@@ -2,9 +2,10 @@
 # (2026-12-12). date: YYYY, YYYY-MM or YYYY-MM-DD (start); when: shown as is.
 - title: "AI, Claude & Science"
   host: "IBMCP (CSIC-UPV), Valencia"
-  date: 2026-11
-  when: "2026"
-  note: "Four-session course for researchers on using Claude responsibly in research."
+  date: 2026-12-21
+  when: "December 2026 – February 2027"
+  note: "Four-session course for everyone at the institute on using Claude well and responsibly."
+  material: ai-claude-science.qmd
 - title: "Genome Assembly, Annotation and Analysis for the Study of Biodiversity (CSIC Microcredential GENOP01)"
   host: "Conexión BCB (CSIC), with the UPV and the Spanish Genetics Society (SEG); online"
   date: 2025-11-03

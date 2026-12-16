@@ -65,6 +65,14 @@ slides were migrated from the old WordPress site with
 `python scripts/fetch_wp_teaching.py` (list in `teaching/files/urls.txt`,
 checksums in `teaching/files/MANIFEST.tsv`). Material is CC BY 4.0.
 
+**AI, Claude & Science** (`teaching/ai-claude-science.qmd`): syllabus, editions
+and Claudia's kit (`teaching/files/ai-claude-science/kit/`, copied from
+`docs/teaching/claude_course/session2/Claudia_kit/`; all fictional). Add each
+session's slides (current PDFs, EN + ES) and handout only **after** the
+session is taught: the check-ins have pre/post tasks that the slides answer.
+Check-in pages and anything from `Edition*/` (participants) never go here.
+Files under `teaching/files/` are copied as they are, not rendered.
+
 ## Share cards
 
 Every page carries Open Graph and Twitter tags, so a link posted on Bluesky,

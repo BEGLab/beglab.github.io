@@ -667,3 +667,47 @@ def test_about_students_follow_consent(tmp_path):
     about = (site / "about.html").read_text(encoding="utf-8")
     assert "Tomas Hasing" not in about
     assert re.search(r'class="stage-students".*Haidong Yan', about, re.S)
+
+
+CLAUDE_COURSE = "teaching/ai-claude-science.html"
+CLAUDE_KIT = ("claudia_master_cv_en.md", "claudia_preferences_en.md", "offer_1.docx",
+              "offer_2.docx", "offer_3.docx", "cv-tailor.zip", "meeting-minutes.zip",
+              "meeting_notes_sample.md")
+
+
+def test_claude_course_page_syllabus(site_dir):
+    html = html_of(CLAUDE_COURSE)
+    assert "AI, Claude &amp; Science" in html
+    for h in ("Who it is for", "What you will learn", "What you need", "Sessions",
+              "Claudia’s kit", "Editions"):
+        assert h in html, h
+    block = html[html.index('class="course-outcomes"'):]
+    block = block[:block.index("</ul>")]
+    assert block.count("<li>") == 8
+    for s in ("Session 1", "Session 2", "Session 3", "Session 4", "Claudia Ciència"):
+        assert s in html, s
+    for d in ("21 December 2026", "12 January 2027", "25 January 2027", "2 February 2027"):
+        assert d in html, d
+    assert 'href="https://creativecommons.org/licenses/by/4.0/"' in html
+    workshops = html_of("teaching/index.html")
+    workshops = workshops[workshops.index(">Workshops"):]
+    assert re.search(r'href="[^"]*ai-claude-science\.html"', workshops)
+
+
+def test_claude_course_kit_downloads(site_dir):
+    html = html_of(CLAUDE_COURSE)
+    assert 'id="kit"' in html
+    for name in CLAUDE_KIT:
+        href = f"files/ai-claude-science/kit/{name}"
+        assert f'href="{href}"' in html, name
+        assert (site_dir / "teaching" / href).stat().st_size > 0, name
+    for href in re.findall(r'href="(files/ai-claude-science/[^"]+)"', html):
+        assert (site_dir / "teaching" / href).exists(), href
+
+
+def test_claude_course_keeps_private_things_out(site_dir):
+    html = html_of(CLAUDE_COURSE)
+    for s in ("claude.ai/artifact", "drive.google.com", "Edition01_IBMCP", "@ibmcp", "PLANTED"):
+        assert s not in html, s
+    src = site_dir.parent / "teaching" / "files" / "ai-claude-science"
+    assert not any(p.suffix in (".csv", ".json", ".txt") for p in src.rglob("*")), "no participant data"

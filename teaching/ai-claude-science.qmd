@@ -1,0 +1,103 @@
+---
+title: "AI, Claude & Science"
+description: "A four-session course at the IBMCP on using Claude well and responsibly in research and administration: syllabus, slides, handouts and practice files."
+---
+
+A hands-on course for everyone at the [IBMCP](https://www.ibmcp.upv.es) who wants to use AI well, taught by Aureliano Bombarely. It uses Claude, but most of what it teaches (how these models work, how to check them, and which data you can give them) applies to any AI assistant. See all [teaching](index.qmd).
+
+::: {.callout-note appearance="minimal"}
+Material by Aureliano Bombarely, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): you may reuse and adapt it with attribution. Slides and handouts are in English and Spanish. Slides and handouts for each session are posted here after the session is taught.
+:::
+
+## Who it is for
+
+Researchers, predoctoral and postdoctoral staff, lab technicians and administrative staff. No programming needed.
+
+**Format:** four sessions of two hours, in person, with short explanations, live demonstrations and exercises in pairs. Each session opens and closes with a short check-in quiz, so you (and the instructor) can see what you learned. There is no exam.
+
+## What you will learn
+
+By the end of the course you should be able to:
+
+::: {.course-outcomes}
+- Explain in plain words how Claude produces an answer, and why it can be wrong.
+- Write clear prompts and check what comes back, including every fact and reference.
+- Decide which data can go into which kind of account, and protect unpublished and personal data.
+- Organise ongoing work with Projects, memory and Skills.
+- Connect Claude to your apps safely, and tell when agents help and when they don't.
+- Estimate what a task costs in tokens.
+- Use Claude for everyday administrative work, with a person in charge of anything that is sent.
+- Use Claude in a research workflow (literature, data, writing) and follow responsible AI-use rules, including declaring AI use.
+:::
+
+## What you need
+
+- A laptop.
+- A Claude account, created before Session 1. A free account is enough for Sessions 1–3; for Session 4 a Pro account is recommended.
+
+## How the course works
+
+Sessions 1 and 2 are the **toolbox**: what each tool is, how it works and what its risks are. Sessions 3 and 4 **apply** that toolbox to administrative work and to research. The break between them is practice time.
+
+The whole course follows one fictional scientist, **Claudia Ciència**, through her career: a Master's student in Session 1, a postdoc looking for her next job in Session 2, a project manager in Session 3 and a new group leader in Session 4. Every example and exercise is part of her story. All her materials are invented; no real person's data is used.
+
+## Sessions
+
+### Session 1: Basic use of Claude
+
+- What a large language model does: predicting the next word.
+- How it works, step by step: tokens, meaning, attention and the context window, and how the model was trained. Does Claude learn from you?
+- Writing good prompts: vague versus specific, iterating, and asking Claude to teach you.
+- Hands-on in pairs: a meeting agenda, summarising an abstract, and checking references (Claude can invent them).
+- Where AI fits in your work, and which model to choose.
+- Privacy: where your text goes, how free, paid, institutional and API accounts differ, and which data can go into which account.
+
+*Material:* slides and handout posted after the session.
+
+### Session 2: Advanced use of Claude
+
+- Context and memory: what fills Claude's working memory, why long chats get worse, Projects, and what the memory feature saves.
+- Skills: reusable procedures. Hands-on: build a Skill that tailors a CV to a job offer, and see why a Skill you haven't read can be risky.
+- Connectors: linking Claude to apps such as Google Drive, and the risk of hidden instructions inside documents.
+- Agents: Claude working through several steps with tools. Live demonstration: Claudia's job search, with a checking agent that catches invented merits.
+- The API and tokens: using Claude from your own scripts, and what a task costs.
+- The rule that ties it together: the more you delegate, the more you check.
+
+*Material:* slides and handout posted after the session. Practice files: [Claudia's kit](#kit).
+
+### Session 3: Claude as an administrative assistant
+
+- Everyday administrative work: emails, meeting minutes, reports, budgets and deadlines.
+- One Project per project or consortium; Skills for documents you write again and again.
+- Connecting mail, calendar and documents, and keeping a person in charge of anything that is sent.
+- Hands-on with agents where the account allows it.
+
+*Material:* slides and handout posted after the session.
+
+### Session 4: Claude as a scientific collaborator
+
+- Literature: finding, reading and summarising papers, and verifying every reference.
+- Data analysis and writing with Claude.
+- Claude Code: Claude working directly with your files and code, and what that means for the privacy of your data.
+- Responsible use in research: the CSIC guidelines on AI, a group's own AI-use rules, and declaring AI use in papers and proposals.
+
+*Material:* slides and handout posted after the session.
+
+## Claudia's kit {#kit}
+
+The practice files for Session 2. Everything is fictional: Claudia, her CV, the organisations and the job offers are invented.
+
+- [<i class="bi bi-file-earmark-text"></i> Claudia's master CV](files/ai-claude-science/kit/claudia_master_cv_en.md)
+- [<i class="bi bi-file-earmark-text"></i> Claudia's job-search notes](files/ai-claude-science/kit/claudia_preferences_en.md)
+- Three job offers: [<i class="bi bi-file-earmark-word"></i> Offer 1](files/ai-claude-science/kit/offer_1.docx) · [<i class="bi bi-file-earmark-word"></i> Offer 2](files/ai-claude-science/kit/offer_2.docx) · [<i class="bi bi-file-earmark-word"></i> Offer 3](files/ai-claude-science/kit/offer_3.docx)
+- [<i class="bi bi-file-earmark-zip"></i> cv-tailor Skill](files/ai-claude-science/kit/cv-tailor.zip): upload the ZIP to Claude as it is; don't unzip it.
+- [<i class="bi bi-file-earmark-zip"></i> meeting-minutes Skill](files/ai-claude-science/kit/meeting-minutes.zip), with [<i class="bi bi-file-earmark-text"></i> rough meeting notes](files/ai-claude-science/kit/meeting_notes_sample.md) to try it on.
+
+## Editions
+
+| Edition | Session 1 | Session 2 | Session 3 | Session 4 |
+|---|---|---|---|---|
+| 01 | 21 December 2026 | 22 December 2026 | 11 January 2027 | 12 January 2027 |
+| 02 | 25 January 2027 | 26 January 2027 | 1 February 2027 | 2 February 2027 |
+
+All sessions run from 11:00 to 13:00 at the IBMCP, Valencia. Places are limited; IBMCP staff apply when an edition is announced.
