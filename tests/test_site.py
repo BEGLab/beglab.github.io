@@ -1,7 +1,8 @@
 """Site-wide checks: render, branding, footer, privacy."""
+import html
 import re
 
-from conftest import ROOT, html_of, render_with_data
+from conftest import ROOT, content_pages, html_of, render_with_data
 
 TRACKERS = ("google-analytics", "gtag(", "plausible")
 
@@ -17,7 +18,7 @@ def test_render_ok(site_dir):
 
 
 def test_footer_logos_every_page(site_dir):
-    pages = sorted(site_dir.rglob("*.html"))
+    pages = content_pages(site_dir)
     assert pages
     for page in pages:
         footer = _footer(page.read_text(encoding="utf-8"))
@@ -41,8 +42,21 @@ def test_no_tracking(site_dir):
             assert t not in html, f"{page.name} contains {t}"
 
 
-RESEARCH_SLUGS = ("annotation", "genome-evolution", "biodiversity-genomics",
-                  "repeatable-evolution", "crops-and-trees")
+RESEARCH_SLUGS = ("annotation", "genome-evolution", "biodiversity-tools",
+                  "domestication", "genome-lyceum")
+BRIDGE_SLUG = "genome-lyceum"     # full-width card below both groups
+RESEARCH_TITLES = {   # PI, 2026-12-17: card heading / page title
+    "annotation": ("AI-based genome annotation", "fast, accurate and benchmarked"),
+    "biodiversity-tools": ("Tools for biodiversity genomics", "from data to knowledge"),
+    "genome-evolution": ("Genome evolution",
+                         "how changing genetic information drives species diversification"),
+    "domestication": ("Plant domestication",
+                      "do transposable elements drive the domestication syndrome?"),
+    "genome-lyceum": ("Genome lyceum", "where genomes are shared, studied and taught"),
+}
+RENAMED = {"biodiversity-genomics": "biodiversity-tools",
+           "repeatable-evolution": "domestication",
+           "crops-and-trees": "genome-lyceum"}
 
 
 GROUPS = ("Development and benchmarking of new tools",
@@ -87,7 +101,12 @@ def test_groups_in_two_columns_of_cards(site_dir):
         for col, group in zip(cols, GROUPS):
             assert group in col, f"{page}: {group!r} not in its column"
         n_cards = sum(len(re.findall(r'class="[^"]*\bcard\b', c)) for c in cols)
-        assert n_cards == len(RESEARCH_SLUGS), f"{page}: {n_cards} cards"
+        assert n_cards == len(RESEARCH_SLUGS) - 1, f"{page}: {n_cards} cards"
+        bridge = re.search(r'class="[^"]*research-bridge[^"]*".*?<!--/bridge-->', html, re.S)
+        assert bridge, f"{page}: no bridge card"
+        assert "Connecting both" in bridge.group(0)
+        assert f"{BRIDGE_SLUG}.html" in bridge.group(0)
+        assert html.index("<!--/group-->") < bridge.start(), "bridge after groups"
 
 
 PEOPLE_FIXTURE = """\
@@ -582,12 +601,12 @@ def test_navbar_six_items_join_button(site_dir):
 
 
 def test_contact_in_every_footer(site_dir):
-    for page in site_dir.rglob("*.html"):
+    for page in content_pages(site_dir):
         footer = _footer(page.read_text(encoding="utf-8"))
         assert re.search(r'href="[^"]*contact\.html"', footer), page.name
 
 
-HERO_TRACKS = {"Sequence": "biodiversity-genomics", "Genes": "annotation",
+HERO_TRACKS = {"Sequence": "biodiversity-tools", "Genes": "annotation",
                "Transposons": "genome-evolution", "AI prediction": "annotation",
                "Homeologs": "genome-evolution"}
 
@@ -711,3 +730,45 @@ def test_claude_course_keeps_private_things_out(site_dir):
         assert s not in html, s
     src = site_dir.parent / "teaching" / "files" / "ai-claude-science"
     assert not any(p.suffix in (".csv", ".json", ".txt") for p in src.rglob("*")), "no participant data"
+
+
+def test_research_titles_on_cards_and_pages(site_dir):
+    index = html_of("research/index.html")
+    for slug, (title, subtitle) in RESEARCH_TITLES.items():
+        assert title in index and subtitle.lower() in html.unescape(index).lower(), slug
+        page = html_of(f"research/{slug}.html")
+        assert f"{title}: {subtitle}" in html.unescape(page), slug
+
+
+def test_renamed_research_urls_redirect(site_dir):
+    for old, new in RENAMED.items():
+        page = site_dir / "research" / f"{old}.html"
+        assert page.exists(), old
+        assert f"{new}.html" in page.read_text(encoding="utf-8"), old
+
+
+def test_research_pages_have_story_sections(site_dir):
+    for slug in RESEARCH_SLUGS:
+        src = (ROOT / "research" / f"{slug}.qmd").read_text(encoding="utf-8")
+        page = html_of(f"research/{slug}.html")
+        assert "Why it matters" in page, slug
+        assert 'id="listing-line-evidence"' in page, slug
+        if "## The story so far" in src:
+            for heading in ("The story so far", "What&#8217;s next"):
+                assert heading in page or heading.replace("&#8217;", "’") in page, (slug, heading)
+            assert re.search(r'href="[^"]*join\.html"', page), slug
+
+
+def test_research_doi_links_are_verified():
+    import yaml
+    pubs = yaml.safe_load((ROOT / "data" / "publications.yml").read_text(encoding="utf-8"))
+    known = {str(p["doi"]).lower() for p in pubs if p.get("doi")}
+    texts = [f.read_text(encoding="utf-8") for f in (ROOT / "research").glob("*.qmd")]
+    texts.append((ROOT / "data" / "research_lines.yml").read_text(encoding="utf-8"))
+    cited = set()
+    for text in texts:
+        cited |= {d.rstrip(".,;").lower()
+                  for d in re.findall(r'doi\.org/(10\.[^\s)"\]>]+)', text)}
+    lines = yaml.safe_load((ROOT / "data" / "research_lines.yml").read_text(encoding="utf-8"))
+    cited |= {str(d).lower() for line in lines for d in (line.get("papers") or [])}
+    assert cited <= known, sorted(cited - known)

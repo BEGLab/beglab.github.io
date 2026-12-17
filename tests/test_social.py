@@ -7,7 +7,7 @@ from pathlib import Path
 
 import pytest
 
-from conftest import ROOT, html_of
+from conftest import content_pages, ROOT, html_of
 
 SITE_URL = "https://bombarelylab.com/"
 NEWS = sorted(p for p in (ROOT / "news").glob("20*.qmd"))
@@ -25,7 +25,7 @@ def _png_size(path: Path) -> tuple[int, int]:
 
 
 def test_every_page_has_share_card(site_dir):
-    for page in site_dir.rglob("*.html"):
+    for page in content_pages(site_dir):
         html = page.read_text(encoding="utf-8")
         name = page.relative_to(site_dir)
         img = _meta(html, "og:image")

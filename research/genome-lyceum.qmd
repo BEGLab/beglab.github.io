@@ -1,6 +1,14 @@
 ---
-title: "Crops, trees and their genomes"
+title: "Genome lyceum: where genomes are shared, studied and taught"
+aliases:
+  - crops-and-trees.html
+listing:
+  - id: line-evidence
+    contents: ../generated/line_genome-lyceum.yml
+    template: ../_templates/raw.ejs
 ---
+
+## Why it matters
 
 We assemble and annotate genomes of crops and woody species, often in
 collaboration with breeders and plant biologists who know the traits that
@@ -11,3 +19,6 @@ as fruit and forest trees. Long-read sequencing now gives us
 chromosome-level and haplotype-resolved assemblies, which let us follow
 genes, transposable elements and structural variants between varieties and
 species.
+
+::: {#line-evidence}
+:::

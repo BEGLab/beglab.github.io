@@ -20,6 +20,13 @@ def site_dir() -> Path:
     return SITE
 
 
+def content_pages(site_dir: Path) -> list[Path]:
+    """Rendered pages, without Quarto's alias redirect stubs (old URLs of
+    renamed pages), which carry no navbar, footer or metadata."""
+    return [p for p in sorted(site_dir.rglob("*.html"))
+            if "<title>Redirect</title>" not in p.read_text(encoding="utf-8")]
+
+
 def html_of(page: str) -> str:
     return (SITE / page).read_text(encoding="utf-8")
 

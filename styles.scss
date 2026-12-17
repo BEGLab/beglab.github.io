@@ -414,3 +414,22 @@ body.home #title-block-header { display: none; }
   .cov-col:nth-child(even) .cov-year { visibility: hidden; }
   .gb-hint { display: none; }
 }
+
+// Research lines: bridge card below the two groups, evidence lists on line pages
+.research-bridge {
+  border-top: 3px solid $primary;
+  h4 { margin-top: 0; }
+  .bi { color: $primary; margin-right: 0.35rem; }
+}
+.bridge-kicker {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: $primary;
+}
+.line-evidence {
+  margin-top: 2rem;
+  h3 { font-size: 1.1rem; color: $primary; margin-top: 1.5rem; }
+  ul { padding-left: 1.1rem; }
+  li { margin-bottom: 0.35rem; }
+}

@@ -1,6 +1,14 @@
 ---
-title: "Biodiversity genomics"
+title: "Tools for biodiversity genomics: from data to knowledge"
+aliases:
+  - biodiversity-genomics.html
+listing:
+  - id: line-evidence
+    contents: ../generated/line_biodiversity-tools.yml
+    template: ../_templates/raw.ejs
 ---
+
+## Why it matters
 
 Reference genomes are becoming the basic infrastructure for studying and
 protecting biodiversity. We take part in three coordinated efforts:
@@ -15,3 +23,6 @@ protecting biodiversity. We take part in three coordinated efforts:
 
 Our contribution centres on genome annotation: making new reference genomes
 usable through consistent, open and quality-checked gene models.
+
+::: {#line-evidence}
+:::

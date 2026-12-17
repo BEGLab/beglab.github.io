@@ -33,7 +33,7 @@ AI-based methods for genome annotation and its quality control.
 <div class="gb-bar"><span class="gb-chr">chr03</span><span>:1,204,000–1,236,000</span><span class="gb-hint">click a track</span></div>
 <div class="gb-body">
 <div class="gb-ruler" aria-hidden="true"><span>1.204 Mb</span><span>1.212</span><span>1.220</span><span>1.228</span><span>1.236</span></div>
-<a class="track" href="research/biodiversity-genomics.html">
+<a class="track" href="research/biodiversity-tools.html">
 <span class="track-label">Sequence</span>
 <span class="track-lane gb-seq" aria-hidden="true">ATGGCTTCAAGTTTAGGGTTTAGGGCAATCGGTAACCTTGAGATCCGA</span></a>
 <a class="track" href="research/annotation.html">

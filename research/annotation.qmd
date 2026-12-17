@@ -1,6 +1,12 @@
 ---
-title: "AI-based genome annotation"
+title: "AI-based genome annotation: fast, accurate and benchmarked"
+listing:
+  - id: line-evidence
+    contents: ../generated/line_annotation.yml
+    template: ../_templates/raw.ejs
 ---
+
+## Why it matters
 
 A genome sequence is only as useful as its annotation. New genomes now
 arrive faster than curators can annotate them, and the quality of the gene
@@ -19,3 +25,6 @@ We develop and test methods that bring machine learning into annotation:
   telomeres.
 
 Our tools are open source and listed under [Software](../software.qmd).
+
+::: {#line-evidence}
+:::

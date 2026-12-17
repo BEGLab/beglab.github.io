@@ -1,6 +1,14 @@
 ---
-title: "Repeatable evolution"
+title: "Plant domestication: do transposable elements drive the domestication syndrome?"
+aliases:
+  - repeatable-evolution.html
+listing:
+  - id: line-evidence
+    contents: ../generated/line_domestication.yml
+    template: ../_templates/raw.ejs
 ---
+
+## Why it matters
 
 Domestication is evolution under human selection, and it often repeats what
 natural selection has done in the wild: larger fruits and seeds, changes in
@@ -12,3 +20,6 @@ same gene families, the same kinds of mutation, or the same contributions of
 polyploidy and transposable elements. Each crop then becomes a replicated
 experiment in evolution, and wild relatives show which outcomes are
 possible.
+
+::: {#line-evidence}
+:::

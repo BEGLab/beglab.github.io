@@ -1,6 +1,12 @@
 ---
-title: "Genome evolution"
+title: "Genome evolution: how changing genetic information drives species diversification"
+listing:
+  - id: line-evidence
+    contents: ../generated/line_genome-evolution.yml
+    template: ../_templates/raw.ejs
 ---
+
+## Why it matters
 
 Plant genomes are shaped by repeated whole-genome duplications. Many crops
 are recent polyploids, and every flowering plant carries the traces of older
@@ -15,3 +21,6 @@ We ask what happens to genes after duplication:
 - **Transposable elements**: how TEs move, how they shape genome size and
   structure, and how they create new genes and regulatory sequences.
 - **Gene birth and death**: from new genes and retrogenes to pseudogenes.
+
+::: {#line-evidence}
+:::
