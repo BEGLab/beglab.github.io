@@ -43,6 +43,12 @@ def render_with_data(tmp_path: Path, files: dict[str, str]) -> Path:
     """
     copy = tmp_path / "site"
     shutil.copytree(ROOT, copy, ignore=IGNORE)
+    # The real research_lines.yml names real papers and people, which fixture
+    # data replaces; give such renders empty lines unless a test sets them.
+    files = {"data/research_lines.yml": "".join(
+        f"- id: {line_id}\n" for line_id in ("annotation", "biodiversity-tools",
+                                             "genome-evolution", "domestication",
+                                             "genome-lyceum")), **files}
     for rel, text in files.items():
         (copy / rel).write_text(text, encoding="utf-8")
     result = subprocess.run([shutil.which("quarto"), "render"], cwd=copy,

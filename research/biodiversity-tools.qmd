@@ -2,6 +2,9 @@
 title: "Tools for biodiversity genomics: from data to knowledge"
 aliases:
   - biodiversity-genomics.html
+# The figure below would otherwise become the share card.
+image: /assets/social/card-default.png
+image-alt: "Share card: How do genomes change, and how do we read them? Bombarely Lab, plant genome evolution and AI-based annotation, IBMCP (CSIC-UPV)."
 listing:
   - id: line-evidence
     contents: ../generated/line_biodiversity-tools.yml
@@ -11,18 +14,56 @@ listing:
 ## Why it matters
 
 Reference genomes are becoming the basic infrastructure for studying and
-protecting biodiversity. We take part in three coordinated efforts:
+protecting biodiversity, and international efforts now aim to sequence all
+of Earth's eukaryotic species. Sequencing is no longer the bottleneck: the
+hard part is turning raw reads into genomes that others can trust and use,
+and then into biological knowledge. That path, **from data to knowledge**,
+is where we build tools.
 
-- **[ERGA](https://www.erga-biodiversity.eu)**, the European Reference Genome
-  Atlas, where Aureliano Bombarely is Vice-Chair.
-- **The Catalan Biogenome Project (CBP)**: reference genomes for the
-  biodiversity of the Catalan-speaking territories, where we contribute
-  plant and fungal genomes and their annotation.
-- **The [Earth BioGenome Project](https://www.earthbiogenome.org)**
-  (EBP), the global network that ERGA and the CBP belong to.
+![YithCOMPASM compares assemblies: a dot plot of a HiFiasm assembly of
+yeast against the *Saccharomyces cerevisiae* reference, coloured by
+sequence identity. Each diagonal block is a shared region; breaks and
+inversions show where the assemblies differ. Example from the
+[YithCOMPASM repository](https://github.com/aubombarely/YithCOMPASM).](/assets/research/biodiversity_yithcompasm.jpg){fig-alt="Dot plot from YithCOMPASM comparing a HiFiasm yeast assembly with the Saccharomyces cerevisiae reference genome, coloured by percent identity." width="70%"}
 
-Our contribution centres on genome annotation: making new reference genomes
-usable through consistent, open and quality-checked gene models.
+## The story so far
+
+- **The long-read turn (2017–2019).** Organelle_PBA assembled chloroplast
+  and mitochondrial genomes from PacBio reads
+  ([Soorni et al., 2017](https://doi.org/10.1186/s12864-016-3412-9)), and we
+  reviewed the tools and strategies for long-read assembly of plant genomes
+  ([Jung et al., 2019](https://doi.org/10.1016/j.tplants.2019.05.003)).
+- **Genomes for conservation (2022–2023).** With colleagues from the
+  European Reference Genome Atlas we argued why reference genomes matter for
+  conservation
+  ([Formenti et al., 2022](https://doi.org/10.1016/j.tree.2021.11.008);
+  [Theissinger et al., 2023](https://doi.org/10.1016/j.tig.2023.01.005)).
+- **From producing to coordinating (2024–).** We produced reference genomes
+  of Mediterranean species for the Catalan Biogenome Project, within the
+  Earth BioGenome Project, and Aureliano Bombarely serves as Vice-Chair of
+  [ERGA](https://www.erga-biodiversity.eu).
+- **Tools for every step.** Our open tools clean assemblies (YuggASMoth),
+  annotate telomeres, rDNA and tRNAs (UbboTELORNA), compare assemblies
+  (YithCOMPASM), check assembly and annotation quality (annotseba) and manage
+  annotations in a web portal (Phytolaeno).
+- **Genomes in use.** Collaborators use them to study genome structure along
+  elevation gradients
+  ([Aecyo et al., 2026, preprint](https://doi.org/10.21203/rs.3.rs-11529366/v1))
+  and how the choice of reference genome affects population genetic
+  inference
+  ([Soares et al., 2026, preprint](https://doi.org/10.21203/rs.3.rs-11541798/v1)).
+
+## What's next
+
+- How do we keep annotation quality consistent when hundreds of genomes are
+  produced by different teams and pipelines?
+- Which minimal set of quality metrics should every reference genome be
+  released with?
+- Can complete assembly-to-annotation workflows run on modest computing
+  resources, so that any group can annotate its own genomes?
+- How do new reference genomes change conservation decisions in practice?
+
+If these questions excite you, [join us](/join.qmd).
 
 ::: {#line-evidence}
 :::

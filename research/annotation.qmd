@@ -1,5 +1,8 @@
 ---
 title: "AI-based genome annotation: fast, accurate and benchmarked"
+# The figure below would otherwise become the share card.
+image: /assets/social/card-default.png
+image-alt: "Share card: How do genomes change, and how do we read them? Bombarely Lab, plant genome evolution and AI-based annotation, IBMCP (CSIC-UPV)."
 listing:
   - id: line-evidence
     contents: ../generated/line_annotation.yml
@@ -8,23 +11,67 @@ listing:
 
 ## Why it matters
 
-A genome sequence is only as useful as its annotation. New genomes now
-arrive faster than curators can annotate them, and the quality of the gene
-models decides what every later study can find.
+A genome sequence is only as useful as its annotation: the gene models
+decide what every later study can find. New genomes now arrive far faster
+than curators can annotate them, and deep-learning gene predictors promise
+annotation in hours instead of months. But speed without measurement hides
+errors that then spread into every database and study that reuses the
+genome. Our line rests on three words: **fast** (machine learning),
+**accurate** (evidence and protein language models) and **benchmarked**
+(every method tested before we trust it).
 
-We develop and test methods that bring machine learning into annotation:
+![GAQET2 compares annotations on one plot: here, six annotations of
+*Arabidopsis thaliana* (dry seed and embryo stages) scored for completeness
+(BUSCO, OMArk), homology, functional domains, coding potential, gene-model
+errors, UTRs and transposons. Example from the
+[GAQET2 repository](https://github.com/victorgcb1987/GAQET2).](/assets/research/annotation_gaqet2.jpg){fig-alt="Circular GAQET2 plot comparing six Arabidopsis thaliana genome annotations across completeness, homology, domain, coding-potential, gene-model and UTR metrics." width="85%"}
 
-- **Gene prediction** with deep-learning predictors, and careful benchmarking
-  of how they compare with evidence-based pipelines across plant genomes.
-- **Functional annotation** with protein language models: embeddings let us
-  transfer function between proteins whose sequences have diverged beyond
-  what alignment can detect.
-- **Quality control**: metrics and tools to judge an annotation before it is
-  used, and to compare annotations of the same genome.
-- **Non-coding and regulatory features**: UTRs, lncRNAs, tRNAs, rDNA and
-  telomeres.
+## The story so far
 
-Our tools are open source and listed under [Software](../software.qmd).
+- **Community annotation (2009–2013).** At the Sol Genomics Network we
+  helped build a community model for curating genes, gene families and
+  networks across the Solanaceae
+  ([Pujar et al., 2013](https://doi.org/10.1093/database/bat028)).
+- **Deep learning and benchmarking meet repeats (2020).** DeepTE classifies
+  transposable elements with convolutional neural networks
+  ([Yan et al., 2020](https://doi.org/10.1093/bioinformatics/btaa519)), and a
+  side-by-side evaluation of popular TE tools became a guideline for TE
+  annotation
+  ([Yan et al., 2020](https://doi.org/10.20944/preprints202008.0275.v1)).
+  Testing every tool before using it has been our habit since.
+- **Measuring annotation quality (2023–2025).** The KATULU project (AEI)
+  funds k-mer based tools to evaluate and improve crop annotations. GAQET2
+  scores structural annotations with comparable metrics
+  ([García-Carpintero et al., 2025](https://doi.org/10.17504/protocols.io.8epv5k5rnv1b/v1)).
+- **Protein language models (2025–2026).** Embeddings transfer function
+  between proteins whose sequences diverged beyond what alignment detects.
+  Combined with homology, they annotate non-model forest trees
+  ([Postigo-Luque et al., 2026](https://doi.org/10.3389/fbinf.2026.1993406)),
+  and they open new ways to study molecular evolution
+  ([Fernández et al., 2026](https://doi.org/10.1016/j.tig.2026.05.014)).
+  With FAIRFUN4Biodiversity (OSCARS) we build FAIR AI models for the
+  functional annotation of biodiversity genomes.
+- **From prediction to the bench (2025–).** A predicted function is a
+  hypothesis. In the lab, Carolina Cozzi tests experimentally gene functions
+  predicted by AI with [FANTASIA](https://github.com/CBBIO/FANTASIA), the
+  embedding-based annotation tool developed by our FAIRFUN4Biodiversity
+  partners.
+- **Today.** PnakoGENES runs several deep-learning gene predictors on the
+  same genome and compares them, so that choosing a predictor becomes a
+  measurement rather than a guess.
+
+## What's next
+
+- When can a deep-learning gene prediction be trusted without transcript
+  evidence, and how do we detect where it fails systematically?
+- Can protein language models annotate the proteins that have no
+  detectable homologues at all?
+- Can annotation quality be scored without a reference, so that thousands
+  of new genomes each carry a confidence label?
+- How do non-coding features, from UTRs to lncRNAs, fit into AI-based
+  annotation?
+
+If these questions excite you, [join us](/join.qmd).
 
 ::: {#line-evidence}
 :::

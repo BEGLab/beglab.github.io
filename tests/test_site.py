@@ -772,3 +772,16 @@ def test_research_doi_links_are_verified():
     lines = yaml.safe_load((ROOT / "data" / "research_lines.yml").read_text(encoding="utf-8"))
     cited |= {str(d).lower() for line in lines for d in (line.get("papers") or [])}
     assert cited <= known, sorted(cited - known)
+
+
+RESEARCH_FIGURES = {"annotation": "annotation_gaqet2.jpg",
+                    "biodiversity-tools": "biodiversity_yithcompasm.jpg"}
+
+
+def test_research_figures_present_with_alt_text(site_dir):
+    for slug, fig in RESEARCH_FIGURES.items():
+        page = html_of(f"research/{slug}.html")
+        m = re.search(rf'<img[^>]+src="[^"]*assets/research/{re.escape(fig)}"[^>]*>', page)
+        assert m, f"{slug}: figure {fig} missing"
+        assert re.search(r'alt="[^"]{20,}"', m.group(0)), f"{slug}: alt text"
+        assert (site_dir / "assets" / "research" / fig).exists(), fig

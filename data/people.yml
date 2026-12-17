@@ -67,6 +67,9 @@
   role: PhD student
   description: "PhD in Biotechnology (UPV): k-mer tools to evaluate and improve the genome annotation of crops."
   joined: '2024'
+  links:
+    - text: "Research: AI-based genome annotation"
+      href: research/annotation.html
   profiles:
     orcid: 0000-0001-9353-9846
     github: https://github.com/victorgcb1987
@@ -78,18 +81,29 @@
   role: PhD student
   description: "PhD in Computer Science (UPV): evaluating and improving plant genome annotation with artificial intelligence."
   joined: '2024'
+  links:
+    - text: "Research: AI-based genome annotation"
+      href: research/annotation.html
   profiles:
     orcid: 0009-0001-4039-9453
   pub_names: ["Sánchez Soto, A.", "Sánchez-Soto, A.", "Sanchez Soto, A.", "Sanchez-Soto, A."]
   consent: 2026-12-12
 - name: Carolina Cozzi
   role: Postdoctoral Researcher
+  links:
+    - text: "Research: AI-based genome annotation"
+      href: research/annotation.html
   profiles:
     orcid: 0000-0002-8978-3333
   pub_names: ["Cozzi, C."]
   consent: 2026-12-12
 - name: Iñigo De Martin Agirre
   role: Research Assistant
+  links:
+    - text: "Research: AI-based genome annotation"
+      href: research/annotation.html
+    - text: "Research: tools for biodiversity genomics"
+      href: research/biodiversity-tools.html
   profiles:
     orcid: 0009-0006-0374-6504
   pub_names: ["de Martín-Agirre, I.", "De Martin Agirre, I.", "de Martin-Agirre, I.", "De-Martin-Aguirre, I."]

@@ -14,7 +14,31 @@
 # Kept apart from publications.yml because update_publications.py rewrites
 # that file from scratch.
 - id: annotation
+  papers:
+    - 10.3389/fbinf.2026.1993406
+    - 10.1016/j.tig.2026.05.014
+    - 10.17504/protocols.io.8epv5k5rnv1b/v1
+    - 10.1093/bioinformatics/btaa519
+    - 10.20944/preprints202008.0275.v1
+    - 10.1093/database/bat028
+  tools: [GAQET2, PnakoGENES, ShoggoTEh, ShubPhygurath]
+  projects: [katulu, fairfun4biodiversity]
+  people:
+    - Victor García-Carpintero Burgos
+    - Alberto Sánchez Soto
+    - Carolina Cozzi
+    - Iñigo De Martin Agirre
 - id: biodiversity-tools
+  papers:
+    - 10.21203/rs.3.rs-11529366/v1
+    - 10.21203/rs.3.rs-11541798/v1
+    - 10.1016/j.tig.2023.01.005
+    - 10.1016/j.tree.2021.11.008
+    - 10.1016/j.tplants.2019.05.003
+    - 10.1186/s12864-016-3412-9
+  tools: [YuggASMoth, UbboTELORNA, YithCOMPASM, annotseba, Phytolaeno]
+  projects: [cbp, fairfun4biodiversity]
+  people: [Aureliano Bombarely, Iñigo De Martin Agirre]
 - id: genome-evolution
 - id: domestication
 - id: genome-lyceum
