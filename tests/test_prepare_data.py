@@ -8,7 +8,8 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 from prepare_data import (bold_group_authors, group_author_names,  # noqa: E402
                           coverage, lab_track_html, phd_reads, stage_students_html,
-                          tools_band_html,
+                          tools_band_html, LINE_IDS, research_line_html,
+                          select_line,
                           load_yaml, select_courses, select_genomes,
                           select_people, select_workshops,
                           select_projects, select_software,
@@ -411,3 +412,110 @@ def test_every_committed_person_has_consent():
     kept = {p["name"] for p in select_people(people, _date.today())}
     missing = [p["name"] for p in people if p["name"] not in kept]
     assert not missing, f"people.yml entries without a valid past consent date: {missing}"
+
+
+# ---- research lines ---------------------------------------------------------
+
+def _pub(doi, year, title="A paper", **kw):
+    return {"doi": doi, "year": year, "title": title, "authors": "Doe, J.",
+            "journal": "J", **kw}
+
+
+TOOL = {"name": "GAQET2", "description": "d", "repo": "https://x/g", "kind": "lab",
+        "public": True}
+PRIVATE_TOOL = {"name": "Secret", "description": "d", "repo": "https://x/s",
+                "kind": "lab"}
+PROJECT = {"id": "katulu", "acronym": "KATULU", "title": "T", "funder": "AEI"}
+MEMBER = _p("Ana Uno", "PhD student", consent="2026-01-01")
+LEFT = _p("Bea Dos", "PhD student", consent="2026-01-01", left="2024",
+          site="IBMCP")
+NO_CONSENT = _p("Carla Tres", "PhD student")
+
+
+def _line(**kw):
+    return {"id": "annotation", **kw}
+
+
+def _select(line, pubs=(), people=(MEMBER, LEFT, NO_CONSENT)):
+    return select_line(line, list(pubs), select_software([TOOL, PRIVATE_TOOL]), [PROJECT],
+                       list(people), TODAY)
+
+
+def test_line_resolves_and_sorts_papers_newest_first():
+    sel = _select(_line(papers=["10.1/old", "10.1/new"], tools=["GAQET2"],
+                        projects=["katulu"], people=["Ana Uno"]),
+                  pubs=[_pub("10.1/old", 2019), _pub("10.1/new", 2024)])
+    assert [p["doi"] for p in sel["papers"]] == ["10.1/new", "10.1/old"]
+    assert [t["name"] for t in sel["tools"]] == ["GAQET2"]
+    assert [p["id"] for p in sel["projects"]] == ["katulu"]
+    assert [p["name"] for p in sel["people"]] == ["Ana Uno"]
+
+
+def test_line_doi_match_ignores_case():
+    sel = _select(_line(papers=["10.1/ABC"]), pubs=[_pub("10.1/abc", 2020)])
+    assert len(sel["papers"]) == 1
+
+
+def test_line_unknown_doi_fails():
+    with pytest.raises(ValueError, match=r"annotation.*10\.1/x"):
+        _select(_line(papers=["10.1/x"]))
+
+
+def test_line_more_than_six_papers_fails():
+    pubs = [_pub(f"10.1/{i}", 2020) for i in range(7)]
+    with pytest.raises(ValueError, match="at most 6"):
+        _select(_line(papers=[p["doi"] for p in pubs]), pubs=pubs)
+
+
+def test_line_private_tool_fails():
+    with pytest.raises(ValueError, match="Secret"):
+        _select(_line(tools=["Secret"]))
+
+
+def test_line_unknown_project_fails():
+    with pytest.raises(ValueError, match="nope"):
+        _select(_line(projects=["nope"]))
+
+
+def test_line_unconsented_person_fails():
+    with pytest.raises(ValueError, match="Carla Tres"):
+        _select(_line(people=["Carla Tres"]))
+
+
+def test_line_person_who_left_is_dropped():
+    sel = _select(_line(people=["Ana Uno", "Bea Dos"]))
+    assert [p["name"] for p in sel["people"]] == ["Ana Uno"]
+
+
+def test_line_unknown_id_fails():
+    with pytest.raises(ValueError, match="crops"):
+        _select({"id": "crops"})
+
+
+def test_line_html_omits_empty_sections_and_escapes():
+    sel = _select(_line(papers=["10.1/a"], projects=["katulu"], people=["Ana Uno"]),
+                  pubs=[_pub("10.1/a", 2021, title="*Nicotiana* & co",
+                             preprint=True)])
+    html = research_line_html(sel)
+    assert html.startswith("```{=html}")
+    assert ">Tools<" not in html
+    assert "<em>Nicotiana</em> &amp; co" in html
+    assert 'href="https://doi.org/10.1/a"' in html
+    assert 'href="/projects.html#katulu"' in html
+    assert "pub-preprint" in html
+    assert "Ana Uno" in html and "PhD student" in html
+
+
+def test_line_html_empty_line_is_empty():
+    assert research_line_html(_select(_line())) == ""
+
+
+def test_committed_research_lines_resolve():
+    root = Path(__file__).resolve().parent.parent / "data"
+    lines = load_yaml(root / "research_lines.yml")
+    assert {line["id"] for line in lines} == set(LINE_IDS)
+    for line in lines:
+        select_line(line, load_yaml(root / "publications.yml"),
+                    select_software(load_yaml(root / "software.yml")),
+                    load_yaml(root / "projects.yml"),
+                    load_yaml(root / "people.yml"), date.today())

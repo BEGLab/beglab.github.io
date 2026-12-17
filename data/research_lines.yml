@@ -1,0 +1,20 @@
+# Research line pages (research/<id>.qmd): what each page lists under its
+# hand-written story. prepare_data.py resolves every entry against the other
+# data files and fails the build on anything it cannot find or may not show.
+#
+#   id        one of: annotation, biodiversity-tools, genome-evolution,
+#             domestication, genome-lyceum
+#   papers    up to 6 key DOIs, each already in publications.yml (Crossref-
+#             checked); shown newest first
+#   tools     names of public tools in software.yml
+#   projects  ids in projects.yml
+#   people    names in people.yml (consented); only current members are
+#             shown, so someone who leaves drops off automatically
+#
+# Kept apart from publications.yml because update_publications.py rewrites
+# that file from scratch.
+- id: annotation
+- id: biodiversity-tools
+- id: genome-evolution
+- id: domestication
+- id: genome-lyceum

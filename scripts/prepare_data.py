@@ -40,6 +40,9 @@ GENOME_REQUIRED = ("species", "description", "link")
 COURSE_REQUIRED = ("title", "site", "programme", "years")
 WORKSHOP_REQUIRED = ("title", "host", "date")
 TRACK_START = 2014                               # the lab opened at Virginia Tech
+LINE_IDS = ("annotation", "biodiversity-tools", "genome-evolution",
+            "domestication", "genome-lyceum")   # = research/<id>.qmd
+MAX_KEY_PAPERS = 6
 STAGES = (("Virginia Tech, USA", 2014), ("Milan, Italy", 2019),
           ("IBMCP, Spain", 2021.4))              # the PI moved end of May 2021
 
@@ -345,6 +348,91 @@ def tools_band_html(tools: list[dict]) -> str:
             f'<div class="tool-chips">{chips}</div>\n```\n')
 
 
+def _pick(wanted: list, pool: dict, line_id: str, kind: str) -> list[dict]:
+    """Items of `pool` (keyed by their lookup key) named in `wanted`, in
+    order; a name missing from the pool fails the build."""
+    missing = [w for w in wanted if _key(w) not in pool]
+    if missing:
+        raise ValueError(f"research_lines.yml: line {line_id!r} names "
+                         f"unknown or unpublishable {kind} {missing}")
+    return [pool[_key(w)] for w in wanted]
+
+
+def _key(value) -> str:
+    return str(value).lower()
+
+
+def select_line(line: dict, pubs: list[dict], software: list[dict],
+                projects: list[dict], people: list[dict],
+                today: date) -> dict:
+    """Resolve one research_lines.yml entry against the data files.
+
+    software must already be select_software() output (public tools only).
+    Papers come newest first; people are consented current members (a
+    listed member who has left is dropped, an unknown or unconsented
+    name fails)."""
+    line_id = line.get("id")
+    if line_id not in LINE_IDS:
+        raise ValueError(f"research_lines.yml: unknown line {line_id!r}; "
+                         f"use one of {LINE_IDS}")
+    dois = line.get("papers") or []
+    if len(dois) > MAX_KEY_PAPERS:
+        raise ValueError(f"research_lines.yml: line {line_id!r} lists "
+                         f"{len(dois)} papers; at most {MAX_KEY_PAPERS}")
+    papers = _pick(dois, {_key(p["doi"]): p for p in pubs if p.get("doi")},
+                   line_id, "paper DOIs")
+    consented = {_key(p["name"]): p for p in select_people(people, today)}
+    members = _pick(line.get("people") or [], consented, line_id, "people")
+    return {
+        "id": line_id,
+        "papers": sorted(papers, key=lambda p: -int(p["year"])),
+        "tools": _pick(line.get("tools") or [],
+                       {_key(t["name"]): t for t in software}, line_id, "tools"),
+        "projects": _pick(line.get("projects") or [],
+                          {_key(p["id"]): p for p in projects}, line_id, "projects"),
+        "people": [m for m in members if m["group"] == "current"],
+    }
+
+
+def _md_title(title: str) -> str:
+    """Escape a title and turn markdown *italics* into <em>."""
+    return re.sub(r"\*(.+?)\*", r"<em>\1</em>", html.escape(title))
+
+
+def _paper_li(p: dict) -> str:
+    badge = '<span class="pub-preprint">Preprint</span> ' if p.get("preprint") else ""
+    doi = html.escape(str(p["doi"]), quote=True)
+    return (f'<li>{badge}{html.escape(p["authors"])} ({int(p["year"])}) '
+            f'<a href="https://doi.org/{doi}">{_md_title(p["title"])}</a>, '
+            f'<em>{_md_title(p["journal"])}</em>.</li>')
+
+
+def research_line_html(sel: dict) -> str:
+    """Evidence block for a research line page: key papers, tools, funded
+    projects and people, each section omitted when empty ("" if all are)."""
+    sections = []
+    if sel["papers"]:
+        sections.append(("Key papers", "".join(_paper_li(p) for p in sel["papers"])))
+    if sel["tools"]:
+        sections.append(("Tools", "".join(
+            f'<li><a href="{html.escape(t["repo"], quote=True)}">'
+            f'{html.escape(t["name"])}</a>: {html.escape(t["description"])}</li>'
+            for t in sel["tools"])))
+    if sel["projects"]:
+        sections.append(("Funded by", "".join(
+            f'<li><a href="/projects.html#{html.escape(p["id"], quote=True)}">'
+            f'{html.escape(p.get("acronym") or p["title"])}</a>: '
+            f'{html.escape(p["funder"])}</li>' for p in sel["projects"])))
+    if sel["people"]:
+        sections.append(("People on this line", "".join(
+            f'<li><a href="/people.html">{html.escape(m["name"])}</a>, '
+            f'{html.escape(m["role"])}</li>' for m in sel["people"])))
+    if not sections:
+        return ""
+    body = "".join(f'<h3>{h}</h3>\n<ul>{items}</ul>\n' for h, items in sections)
+    return f'```{{=html}}\n<div class="line-evidence">\n{body}</div>\n```\n'
+
+
 def write_generated(out_dir: Path, name: str, items: list[dict]) -> Path:
     out_dir.mkdir(parents=True, exist_ok=True)
     out = out_dir / f"{name}.yml"
@@ -375,6 +463,13 @@ def main() -> None:
                     select_genomes(load_yaml(data / "genomes.yml")))
     write_generated(gen, "courses",
                     select_courses(load_yaml(data / "courses.yml")))
+    lines = {line.get("id"): line for line in load_yaml(data / "research_lines.yml")}
+    projects = load_yaml(data / "projects.yml")
+    for line_id in LINE_IDS:
+        sel = select_line(lines.get(line_id, {"id": line_id}), pubs, software,
+                          projects, people, today)
+        html_ = research_line_html(sel)
+        write_generated(gen, f"line_{line_id}", [{"html": html_}] if html_ else [])
     write_generated(gen, "workshops",
                     select_workshops(load_yaml(data / "workshops.yml")))
 
