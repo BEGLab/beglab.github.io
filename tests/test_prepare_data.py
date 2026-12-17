@@ -519,3 +519,11 @@ def test_committed_research_lines_resolve():
                     select_software(load_yaml(root / "software.yml")),
                     load_yaml(root / "projects.yml"),
                     load_yaml(root / "people.yml"), date.today())
+
+
+def test_line_html_does_not_double_escape_stored_entities():
+    sel = _select(_line(papers=["10.1/a"]),
+                  pubs=[_pub("10.1/a", 2022, journal="Trends in Ecology &amp; Evolution")])
+    html = research_line_html(sel)
+    assert "Trends in Ecology &amp; Evolution" in html
+    assert "&amp;amp;" not in html

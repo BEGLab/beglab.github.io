@@ -395,8 +395,9 @@ def select_line(line: dict, pubs: list[dict], software: list[dict],
 
 
 def _md_title(title: str) -> str:
-    """Escape a title and turn markdown *italics* into <em>."""
-    return re.sub(r"\*(.+?)\*", r"<em>\1</em>", html.escape(title))
+    """Escape a title and turn markdown *italics* into <em>. Some stored
+    fields already hold HTML entities (e.g. "&amp;"), so unescape first."""
+    return re.sub(r"\*(.+?)\*", r"<em>\1</em>", html.escape(html.unescape(title)))
 
 
 def _paper_li(p: dict) -> str:
