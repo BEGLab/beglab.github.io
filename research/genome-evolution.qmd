@@ -1,5 +1,8 @@
 ---
 title: "Genome evolution: how changing genetic information drives species diversification"
+# The figure below would otherwise become the share card.
+image: /assets/social/card-default.png
+image-alt: "Share card: How do genomes change, and how do we read them? Bombarely Lab, plant genome evolution and AI-based annotation, IBMCP (CSIC-UPV)."
 listing:
   - id: line-evidence
     contents: ../generated/line_genome-evolution.yml
@@ -8,19 +11,65 @@ listing:
 
 ## Why it matters
 
-Plant genomes are shaped by repeated whole-genome duplications. Many crops
-are recent polyploids, and every flowering plant carries the traces of older
-ones.
+To diversify and adapt, the genetic information itself has to change:
+mutations, duplications, rearrangements, gains and losses. These changes
+produce new phenotypes, and new phenotypes can lead to populations better
+fitted to new conditions or to entirely new species. Polyploidy shows the
+whole process at once: a genome is duplicated, then part of its information
+is shuffled or removed, and a new species emerges. We study how these
+changes in genetic information drive species diversification.
 
-We ask what happens to genes after duplication:
+![The Suaveolentes evolutionary hypothesis: the polyploid section arose
+about 5 million years ago from two ancestral diploid lineages. A burst of
+LTR/Copia transposons (4–2 million years ago) coincides with its rapid
+diversification, and lineages lost duplicated genes at different speeds.
+From Aureliano Bombarely's talk at the International Botanical Congress,
+2024.](/assets/research/genome_evolution_suaveolentes.jpg){fig-alt="Diagram of the evolutionary hypothesis for Nicotiana section Suaveolentes: divergence dates of the parental diploid sections, polyploid origin, LTR/Copia transposon activation 4 to 2 million years ago, rapid diversification, and slow versus fast diploidization." width="90%"}
 
-- **Polyploidy and homeologs**: how the two (or more) subgenomes of an
-  allopolyploid diverge in sequence, expression and methylation.
-- **Gene families**: how families expand, contract and acquire new functions,
-  traced with comparative genomics and protein embeddings.
-- **Transposable elements**: how TEs move, how they shape genome size and
-  structure, and how they create new genes and regulatory sequences.
-- **Gene birth and death**: from new genes and retrogenes to pseudogenes.
+## The story so far
+
+- **Reading allopolyploid genomes (2012–2017).** We traced the parental
+  origins of allopolyploid tobacco and of the perennial soybean relatives
+  ([Bombarely et al., 2012](https://doi.org/10.1186/1471-2164-13-406);
+  [Bombarely et al., 2014](https://doi.org/10.7717/peerj.391)), showed that gene dosage
+  constrains expression in *Glycine* polyploids
+  ([Coate et al., 2016](https://doi.org/10.1111/nph.14090)), and contributed to the
+  tobacco reference genome, which resolves its homeologous loci
+  ([Edwards et al., 2017](https://doi.org/10.1186/s12864-017-3791-6)).
+- **Duplications at the root of lineages (2016–2017).** The genomes of the
+  parents of *Petunia hybrida* gave insight into the evolution of the
+  Solanaceae ([Bombarely et al., 2016](https://doi.org/10.1038/nplants.2016.74)), and the
+  zucchini genome revealed a whole-genome duplication associated with the
+  origin of *Cucurbita*
+  ([Montero-Pau et al., 2017](https://doi.org/10.1111/pbi.12860)).
+- **What duplication does to a plant (2018–2019).** In switchgrass,
+  autopolyploidization alters phenotype and flowering time through epigenetic
+  and transcriptional regulation
+  ([Yan et al., 2019](https://doi.org/10.1093/jxb/erz325)).
+- **From duplication to new species (2023–2026).** The polyploid *Nicotiana*
+  section *Suaveolentes* originated by hybridization of two ancestral clades
+  ([D'Andrea et al., 2023](https://doi.org/10.3389/fpls.2023.999887)), and
+  a burst of LTR/Copia transposons coincides with the section's rapid
+  diversification, linking this line to our
+  [domestication hypothesis](domestication.qmd). With colleagues in
+  South America we follow the rapid diversification of *Petunia* and its
+  relatives, where hybridization and gene flow shape new lineages
+  ([Pezzi et al., 2025](https://doi.org/10.1093/aob/mcaf329)).
+- **New lenses.** Protein language model embeddings let us follow how
+  duplicated genes diverge in function, not only in sequence
+  ([Fernández et al., 2026](https://doi.org/10.1016/j.tig.2026.05.014)).
+
+## What's next
+
+- After a genome duplicates, which genes are kept and which are lost, and
+  how predictable is that outcome?
+- How do the subgenomes of an allopolyploid diverge in expression and DNA
+  methylation, and which of these changes matter for the phenotype?
+- Can protein embeddings detect functional divergence between duplicated
+  genes that sequence identity misses?
+- How do transposable elements reshape a genome after it duplicates?
+
+If these questions excite you, [join us](/join.qmd).
 
 ::: {#line-evidence}
 :::

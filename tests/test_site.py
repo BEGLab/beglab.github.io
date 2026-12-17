@@ -753,10 +753,10 @@ def test_research_pages_have_story_sections(site_dir):
         page = html_of(f"research/{slug}.html")
         assert "Why it matters" in page, slug
         assert 'id="listing-line-evidence"' in page, slug
-        if "## The story so far" in src:
-            for heading in ("The story so far", "What&#8217;s next"):
-                assert heading in page or heading.replace("&#8217;", "’") in page, (slug, heading)
-            assert re.search(r'href="[^"]*join\.html"', page), slug
+        assert "## The story so far" in src, slug
+        for heading in ("The story so far", "What&#8217;s next"):
+            assert heading in page or heading.replace("&#8217;", "’") in page, (slug, heading)
+        assert re.search(r'href="[^"]*join\.html"', page), slug
 
 
 def test_research_doi_links_are_verified():
@@ -775,7 +775,9 @@ def test_research_doi_links_are_verified():
 
 
 RESEARCH_FIGURES = {"annotation": "annotation_gaqet2.jpg",
-                    "biodiversity-tools": "biodiversity_yithcompasm.jpg"}
+                    "biodiversity-tools": "biodiversity_yithcompasm.jpg",
+                    "genome-evolution": "genome_evolution_suaveolentes.jpg",
+                    "domestication": "domestication_sinningia.jpg"}
 
 
 def test_research_figures_present_with_alt_text(site_dir):

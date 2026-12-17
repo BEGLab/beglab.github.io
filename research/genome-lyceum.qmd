@@ -10,15 +10,49 @@ listing:
 
 ## Why it matters
 
-We assemble and annotate genomes of crops and woody species, often in
-collaboration with breeders and plant biologists who know the traits that
-matter.
+Every genome we assemble and annotate has three lives. Collaborators use it
+to tackle their own questions. We compare it with others to look for
+patterns, and patterns become new hypotheses. And it becomes teaching
+material, so that students learn genomics on real research data. *Genome*
+comes from the Greek *génos*, lineage; the Lyceum was where Aristotle and
+Theophrastus collected observations of nature, studied them and taught.
+The genome lyceum is that idea applied to genomes: shared, studied and
+taught.
 
-Our work covers the Solanaceae, including tobacco and its relatives, as well
-as fruit and forest trees. Long-read sequencing now gives us
-chromosome-level and haplotype-resolved assemblies, which let us follow
-genes, transposable elements and structural variants between varieties and
-species.
+## The story so far
+
+- **Community genome resources (2009–2013).** We helped build the Sol
+  Genomics Network ([Bombarely et al., 2010](https://doi.org/10.1093/nar/gkq866)), took
+  part in the tomato genome
+  ([The Tomato Genome Consortium, 2012](https://doi.org/10.1038/nature11119)) and released
+  a draft genome of *Nicotiana benthamiana*
+  ([Bombarely et al., 2012](https://doi.org/10.1094/mpmi-06-12-0148-ta)).
+- **Genomes of crops and trees (2016–2021).** *Petunia*, tobacco, zucchini,
+  orchardgrass and mango followed, among others
+  ([Bombarely et al., 2016](https://doi.org/10.1038/nplants.2016.74);
+  [Mango Genome Consortium et al., 2021](https://doi.org/10.1186/s12870-021-02858-1)).
+- **The long-read era (2023–2026).** A multi-omic *N. benthamiana* resource
+  ([Ranawaka et al., 2023](https://doi.org/10.1038/s41477-023-01489-8)),
+  haplotype-resolved genomes of the olive cultivar 'Picual'
+  ([Moret et al., 2026, preprint](https://doi.org/10.21203/rs.3.rs-10127517/v1)) and the
+  avocado pangenome
+  ([Backer et al., 2025, preprint](https://doi.org/10.1101/2025.10.28.684993)).
+- **From patterns to hypotheses.** Comparing genomes is how our questions
+  start: TE activation in cultivated olive is one of the observations behind
+  our [domestication hypothesis](domestication.qmd).
+- **From research to teaching.** The same genomes and tools are the
+  material of our courses and workshops, from the Plant Genomics course of
+  the IBMCP master's to international workshops. See
+  [Teaching](/teaching/index.qmd).
+
+## What's next
+
+- Which patterns only appear when dozens of genomes are compared, rather
+  than one at a time?
+- How do we make each genome easy to find, cite and reuse?
+- Can students contribute to research while they learn on the same data?
+
+If these questions excite you, [join us](/join.qmd).
 
 ::: {#line-evidence}
 :::

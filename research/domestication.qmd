@@ -2,6 +2,9 @@
 title: "Plant domestication: do transposable elements drive the domestication syndrome?"
 aliases:
   - repeatable-evolution.html
+# The figure below would otherwise become the share card.
+image: /assets/social/card-default.png
+image-alt: "Share card: How do genomes change, and how do we read them? Bombarely Lab, plant genome evolution and AI-based annotation, IBMCP (CSIC-UPV)."
 listing:
   - id: line-evidence
     contents: ../generated/line_domestication.yml
@@ -10,16 +13,66 @@ listing:
 
 ## Why it matters
 
-Domestication is evolution under human selection, and it often repeats what
-natural selection has done in the wild: larger fruits and seeds, changes in
-flowering time, loss of seed dispersal, new stress tolerances.
+Domestication is evolution under human selection. Across crops it produced a
+recognisable set of traits, the **domestication syndrome**: larger fruits and
+seeds, loss of seed dispersal, changes in flowering and plant architecture.
+These phenotypes are rare or absent in the wild, yet they make plants usable
+by humans. How do such new phenotypes arise in the first place?
 
-We compare the genomes of wild species with those of crops to ask whether
-these parallel changes follow the same genomic routes: the same genes, the
-same gene families, the same kinds of mutation, or the same contributions of
-polyploidy and transposable elements. Each crop then becomes a replicated
-experiment in evolution, and wild relatives show which outcomes are
-possible.
+## Our hypothesis
+
+We think transposable elements (TEs) are a major force behind it. Bursts of
+activity in specific TE families produce new alleles with reduced, lost or
+altered function compared with their ancestral form, and human selection then
+keeps the useful ones. Comparing crops with their wild relatives lets us test
+this: each crop is a replicated experiment in evolution, and wild relatives
+show which outcomes were possible.
+
+![Genetic variation in the florist's gloxinia, *Sinningia speciosa*: in a
+principal component analysis of genotyping data, cultivars (red) cluster
+apart from wild populations (blue), with semi-domesticated plants (green)
+in between. From Tomas Hasing's PhD work, presented at the University of
+Milan, 2021.](/assets/research/domestication_sinningia.jpg){fig-alt="Principal component plot of Sinningia speciosa genotypes with photos of cultivars such as Empress Red, Tigrina Red and Darth Vader; cultivars cluster apart from wild accessions." width="90%"}
+
+## The story so far
+
+- **Crops and their wild relatives (2014–2019).** We compared cultivated
+  tomato with close wild relatives
+  ([Strickler et al., 2015](https://doi.org/10.7717/peerj.793)) and resequenced eggplant
+  together with a wild relative
+  ([Gramazio et al., 2019](https://doi.org/10.3389/fpls.2019.01220)).
+- **Domestication rewires reproduction (2019–2025).** Pre-fertilization
+  mechanisms changed during plant domestication
+  ([Manrique et al., 2019](https://doi.org/10.1093/jxb/erz231)), and male
+  sterility-induced parthenocarpy arose during tomato domestication
+  ([Salazar-Sarasua et al., 2025](https://doi.org/10.1111/ppl.70182)).
+- **A domestication from a single founder (2015–2021).** In Tomas Hasing's
+  PhD, with Dave Zaitlin (University of Kentucky), the florist's gloxinia
+  *Sinningia speciosa* became our model of a single-species domestication.
+  Its cultivars derive from one wild population near Rio de Janeiro, and
+  two consecutive deletions in the *CYCLOIDEA* gene produce the peloric,
+  radially symmetric flowers. The total number of TEs fell during
+  domestication, yet some families were activated, and an LTR/Gypsy element
+  next to *CYCLOIDEA* points to the origin of those deletions: our
+  hypothesis in a single gene.
+- **TEs in a domesticated tree (2020–2023).** In olive, transposon activation
+  is a major driver of the genome evolution of cultivated trees
+  ([Jiménez-Ruiz et al., 2020](https://doi.org/10.1002/tpg2.20010);
+  [Bombarely et al., 2023](https://doi.org/10.1079/9781789247350.0005)).
+- **From hypothesis to markers (2022).** The hypothesis drove our work on
+  TE-based markers that identify allelic variants underlying agronomic traits
+  in rice ([Yan et al., 2022](https://doi.org/10.1016/j.xplc.2021.100270)).
+
+## What's next
+
+- Are TE insertions enriched in or near the genes behind domestication
+  traits?
+- Do TE bursts coincide in time with domestication?
+- Does the same pattern repeat in crops domesticated independently, and in
+  their wild relatives?
+- Which TE families take part, and why those?
+
+If these questions excite you, [join us](/join.qmd).
 
 ::: {#line-evidence}
 :::

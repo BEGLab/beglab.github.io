@@ -40,5 +40,33 @@
   projects: [cbp, fairfun4biodiversity]
   people: [Aureliano Bombarely, Iñigo De Martin Agirre]
 - id: genome-evolution
+  papers:
+    - 10.3389/fpls.2023.999887
+    - 10.1093/jxb/erz325
+    - 10.1186/s12864-017-3791-6
+    - 10.1111/pbi.12860
+    - 10.1038/nplants.2016.74
+    - 10.7717/peerj.391
+  tools: [VARnath, ShubPhygurath, ShoggoTEh]
+  people: [Aureliano Bombarely]
 - id: domestication
+  papers:
+    - 10.1111/ppl.70182
+    - 10.1079/9781789247350.0005
+    - 10.1016/j.xplc.2021.100270
+    - 10.1002/tpg2.20010
+    - 10.1093/jxb/erz231
+    - 10.7717/peerj.793
+  tools: [ShoggoTEh]
+  people: [Aureliano Bombarely]
 - id: genome-lyceum
+  papers:
+    - 10.21203/rs.3.rs-10127517/v1
+    - 10.1101/2025.10.28.684993
+    - 10.1038/s41477-023-01489-8
+    - 10.1186/s12870-021-02858-1
+    - 10.1038/nplants.2016.74
+    - 10.1094/mpmi-06-12-0148-ta
+  tools: [AzaKaryoth, GenoToolBoxPlus, NyaRNAthoDEG, Phytolaeno]
+  projects: [usda-avocado, cbp]
+  people: [Aureliano Bombarely]
