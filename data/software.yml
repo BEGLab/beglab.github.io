@@ -3,15 +3,18 @@
 # kind: lab (Mythos name) or community (built with other groups; needs
 # partners). Optional: authors (the repository's GitHub contributors, by
 # their GitHub display name),
-# doi (Zenodo), paper (DOI, checked in Crossref).
+# doi (Zenodo), paper (DOI, checked in Crossref), logo (the tool's own logo,
+# copied from its repository's assets/ to assets/tools/, comments removed).
 
 - name: annotseba
+  logo: assets/tools/annotseba.svg
   authors: [Aureliano Bombarely]
   description: Snakemake pipeline for genome assembly and annotation quality control.
   repo: https://github.com/aubombarely/annotseba
   kind: lab
   public: true
 - name: AzaKaryoth
+  logo: assets/tools/azakaryoth.svg
   authors: [Aureliano Bombarely]
   description: Circular and linear genome plots from a FASTA and plain GFF3/BED tracks; a simple-input alternative to Circos.
   repo: https://github.com/aubombarely/AzaKaryoth
@@ -31,66 +34,77 @@
   kind: lab
   public: true
 - name: InnsmUTR
+  logo: assets/tools/innsmutr.svg
   authors: [Aureliano Bombarely]
   description: Benchmarks UTR annotations against a reference and adds UTRs to gene models from transcript alignments.
   repo: https://github.com/aubombarely/InnsmUTR
   kind: lab
   public: true
 - name: NyaRNAthoDEG
+  logo: assets/tools/nyarnathodeg.svg
   authors: [Aureliano Bombarely]
   description: End-to-end RNA-seq pipeline, from read QC and alignment to differential expression and GO enrichment.
   repo: https://github.com/aubombarely/NyaRNAthoDEG
   kind: lab
   public: true
 - name: Phytolaeno
+  logo: assets/tools/phytolaeno.svg
   authors: [Aureliano Bombarely]
   description: Plant genome annotation management system with a web portal for assembly and annotation QC.
   repo: https://github.com/aubombarely/phytolaeno
   kind: lab
   public: true
 - name: PnakoGENES
+  logo: assets/tools/pnakogenes.svg
   authors: [Aureliano Bombarely]
   description: Runs several deep-learning gene predictors (Helixer, Tiberius, ANNEVO) on one genome and compares the annotations.
   repo: https://github.com/aubombarely/PnakoGENES
   kind: lab
   public: true
 - name: ShoggoTEh
+  logo: assets/tools/shoggoteh.svg
   authors: [Aureliano Bombarely]
   description: Deep-learning identification and classification of transposable elements in plant genomes.
   repo: https://github.com/aubombarely/ShoggoTEh
   kind: lab
   public: true
 - name: ShubPhygurath
+  logo: assets/tools/shubphygurath.svg
   authors: [Aureliano Bombarely]
   description: Compares phylogenetic trees built from protein language model embeddings with alignment-based trees.
   repo: https://github.com/aubombarely/ShubPhygurath
   kind: lab
   public: true
 - name: Tutela
+  logo: assets/tools/tutela.svg
   authors: [Aureliano Bombarely]
   description: Claude Code plugin that explains, sets up and audits the responsible and confidential use of AI in research.
   repo: https://github.com/aubombarely/Tutela
   kind: lab
   public: true
 - name: UbboTELORNA
+  logo: assets/tools/ubbotelorna.svg
   authors: [Aureliano Bombarely]
   description: Annotates telomeres, subtelomeric repeats, rRNA and tRNA genes and centromere candidates in genome assemblies.
   repo: https://github.com/aubombarely/UbboTELORNA
   kind: lab
   public: true
 - name: VARnath
+  logo: assets/tools/varnath.svg
   authors: [Aureliano Bombarely]
   description: PacBio HiFi variant calling for allopolyploid genomes, subgenome by subgenome.
   repo: https://github.com/aubombarely/VARnath
   kind: lab
   public: true
 - name: YithCOMPASM
+  logo: assets/tools/yithcompasm.svg
   authors: [Aureliano Bombarely]
   description: Genome assembly comparison toolkit with metrics, identity-coloured dot plots and unaligned-region reports.
   repo: https://github.com/aubombarely/YithCOMPASM
   kind: lab
   public: true
 - name: YuggASMoth
+  logo: assets/tools/yuggasmoth.svg
   authors: [Aureliano Bombarely]
   description: Cleans genome assemblies of rDNA and tRNA contaminants, cross-species contamination and near-duplicate sequences.
   repo: https://github.com/aubombarely/YuggASMoth

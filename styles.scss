@@ -433,3 +433,29 @@ body.home #title-block-header { display: none; }
   ul { padding-left: 1.1rem; }
   li { margin-bottom: 0.35rem; }
 }
+
+// PI 2026-12-17: research line cards share their column's height equally,
+// so all four cards have the same size (the grid already equalises columns)
+.research-group {
+  display: flex;
+  flex-direction: column;
+}
+.research-group .card {
+  flex: 1 1 0;
+}
+
+// Tool logos: Software page cards and Tools lists on research line pages
+.tool-card-logo {
+  height: 72px;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: left center;
+  margin-bottom: 0.5rem;
+}
+.line-evidence .tool-logo {
+  height: 1.6em;
+  width: 3.2em;
+  object-fit: contain;
+  vertical-align: middle;
+  margin-right: 0.4rem;
+}

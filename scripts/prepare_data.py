@@ -212,6 +212,8 @@ def select_software(items: list[dict]) -> list[dict]:
         if item.get("kind") not in SOFTWARE_KINDS:
             raise ValueError(f"software.yml: {name!r} has kind "
                              f"{item.get('kind')!r}; use one of {SOFTWARE_KINDS}")
+        if item.get("logo") and not (ROOT / item["logo"]).is_file():
+            raise ValueError(f"software.yml: {name!r} logo not found: {item['logo']}")
         if item["kind"] == "community" and not item.get("partners"):
             raise ValueError(f"software.yml: {name!r} is a community tool "
                              f"and needs partners")
@@ -408,6 +410,14 @@ def _paper_li(p: dict) -> str:
             f'<em>{_md_title(p["journal"])}</em>.</li>')
 
 
+def _logo_img(tool: dict) -> str:
+    """Decorative logo before a tool name (the name follows, so alt is empty)."""
+    if not tool.get("logo"):
+        return ""
+    src = html.escape("/" + tool["logo"].lstrip("/"), quote=True)
+    return f'<img class="tool-logo" src="{src}" alt="" loading="lazy"> '
+
+
 def research_line_html(sel: dict) -> str:
     """Evidence block for a research line page: key papers, tools, funded
     projects and people, each section omitted when empty ("" if all are)."""
@@ -416,7 +426,7 @@ def research_line_html(sel: dict) -> str:
         sections.append(("Key papers", "".join(_paper_li(p) for p in sel["papers"])))
     if sel["tools"]:
         sections.append(("Tools", "".join(
-            f'<li><a href="{html.escape(t["repo"], quote=True)}">'
+            f'<li>{_logo_img(t)}<a href="{html.escape(t["repo"], quote=True)}">'
             f'{html.escape(t["name"])}</a>: {html.escape(t["description"])}</li>'
             for t in sel["tools"])))
     if sel["projects"]:

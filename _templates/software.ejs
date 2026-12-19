@@ -8,6 +8,7 @@ const groups = [["lab", "Lab tools"], ["community", "Community tools"]];
 <div class="grid software-grid">
 <% for (const t of tools) { %>
 <div class="g-col-12 g-col-md-6 card p-3 tool" <%= metadataAttrs(t) %>>
+<% if (t.logo) { %><img class="tool-card-logo" src="/<%= t.logo %>" alt="<%= t.name %> logo" loading="lazy"><% } %>
 <h3 class="tool-name"><a href="<%= t.repo %>"><%= t.name %></a></h3>
 <% if (t.authors && t.authors.length) { %><p class="tool-authors"><i class="bi bi-people"></i> <%= t.authors.join(", ") %></p><% } %>
 <% if (t.partners && t.partners.length) { %><p class="tool-partners">with <%= t.partners.join(", ") %></p><% } %>

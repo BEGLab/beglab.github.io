@@ -1,4 +1,5 @@
 """Unit tests for scripts/prepare_data.py."""
+import re
 import sys
 from datetime import date
 from pathlib import Path
@@ -527,3 +528,17 @@ def test_line_html_does_not_double_escape_stored_entities():
     html = research_line_html(sel)
     assert "Trends in Ecology &amp; Evolution" in html
     assert "&amp;amp;" not in html
+
+
+def test_software_logo_must_exist():
+    tool = {"name": "Nologo", "description": "d", "repo": "https://x/n",
+            "kind": "lab", "public": True, "logo": "assets/tools/no_such.svg"}
+    with pytest.raises(ValueError, match="Nologo.*no_such.svg"):
+        select_software([tool])
+
+
+def test_line_html_shows_tool_logo():
+    tool = {**TOOL, "logo": "assets/tools/gaqet2.svg"}
+    sel = select_line(_line(tools=["GAQET2"]), [], [tool], [PROJECT], [], TODAY)
+    html = research_line_html(sel)
+    assert re.search(r'<img class="tool-logo" src="/assets/tools/gaqet2\.svg" alt=""', html)

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 260" width="260" height="260">
+  <defs>
+    <radialGradient id="bgGrad" cx="42%" cy="38%" r="65%">
+      <stop offset="0%" stop-color="#241a0d"/>
+      <stop offset="100%" stop-color="#080f1a"/>
+    </radialGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <circle cx="130" cy="130" r="128" fill="#080f1a"/>
+  <circle cx="130" cy="130" r="124" fill="url(#bgGrad)"/>
+  <path d="M 133.9 18.1 A 112 112 0 0 1 133.9 241.9"
+        stroke="#4C9BE8" stroke-width="14" fill="none"
+        stroke-linecap="round"/>
+  <path d="M 126.1 241.9 A 112 112 0 0 1 126.1 18.1"
+        stroke="#E8604C" stroke-width="14" fill="none"
+        stroke-linecap="round"/>
+  <circle cx="130" cy="18"  r="5" fill="#2dd4bf"/>
+  <circle cx="130" cy="242" r="5" fill="#2dd4bf"/>
+  <text x="196" y="134" text-anchor="middle"
+        font-family="'Courier New', monospace" font-size="7.5"
+        fill="#4C9BE8" font-weight="bold" transform="rotate(90, 196, 134)">SUBGENOME A</text>
+  <text x="64" y="134" text-anchor="middle"
+        font-family="'Courier New', monospace" font-size="7.5"
+        fill="#E8604C" font-weight="bold" transform="rotate(-90, 64, 134)">SUBGENOME B</text>
+  <circle cx="130" cy="130" r="96" fill="none"
+          stroke="#2a2010" stroke-width="1" opacity="0.6"/>
+  <line x1="60" y1="120" x2="200" y2="120" stroke="#5a4420" stroke-width="1" opacity="0.5"/>
+  <path d="M 68 120 L 68 96 L 76 88 L 84 96 L 84 120 Z"
+        fill="#8a6d3b" opacity="0.85" filter="url(#glow)"/>
+  <path d="M 178 120 L 178 100 L 186 93 L 194 100 L 194 120 Z"
+        fill="#7a5d2f" opacity="0.85" filter="url(#glow)"/>
+  <rect x="95"  y="102" width="70" height="18" fill="#a3822f" opacity="0.92"/>
+  <rect x="102" y="86"  width="56" height="16" fill="#93752c" opacity="0.92"/>
+  <rect x="109" y="72"  width="42" height="14" fill="#83682a" opacity="0.92"/>
+  <rect x="116" y="60"  width="28" height="12" fill="#725c26" opacity="0.92"/>
+  <g filter="url(#glow)" opacity="0.9">
+    <rect x="95"  y="102" width="70" height="18" fill="#b8942e"/>
+    <rect x="102" y="86"  width="56" height="16" fill="#a5822c"/>
+    <rect x="109" y="72"  width="42" height="14" fill="#927029"/>
+    <rect x="116" y="60"  width="28" height="12" fill="#7f6226"/>
+  </g>
+  <circle cx="130" cy="57" r="2.6" fill="#4ee8a8" filter="url(#glow)"/>
+  <circle cx="130" cy="128" r="4" fill="#F5A623" filter="url(#glow)" opacity="0.9"/>
+  <path d="M 92 195 Q 100 191 108 195 T 124 195 T 140 195 T 156 195 T 168 195"
+        stroke="#5a4420" stroke-width="1.4" fill="none" opacity="0.5"/>
+  <path d="M 96 202 Q 104 198 112 202 T 128 202 T 144 202 T 160 202"
+        stroke="#5a4420" stroke-width="1.2" fill="none" opacity="0.35"/>
+  <text x="130" y="45" text-anchor="middle"
+        font-family="'Courier New', monospace" font-size="9"
+        fill="#c9a24a" font-style="italic" opacity="0.85">Sarnath</text>
+  <text x="130" y="155" text-anchor="middle"
+        font-family="'Courier New', monospace" font-size="19"
+        fill="#e8c86a" font-weight="bold">VARnath</text>
+  <text x="130" y="175" text-anchor="middle"
+        font-family="'Courier New', monospace" font-size="8.5"
+        fill="#8a7a50">Allopolyploid HiFi Variant Calling</text>
+</svg>

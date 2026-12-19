@@ -110,6 +110,9 @@
   consent: 2026-12-12
 - name: Cristina Selma
   role: Technician
+  links:
+    - text: "Research: genome lyceum"
+      href: research/genome-lyceum.html
   profiles:
     orcid: 0009-0005-6962-9936
   pub_names: ["Selma, C.", "Selma-Lázaro, C.", "Selma‐Lázaro, C."]

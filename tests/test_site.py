@@ -787,3 +787,23 @@ def test_research_figures_present_with_alt_text(site_dir):
         assert m, f"{slug}: figure {fig} missing"
         assert re.search(r'alt="[^"]{20,}"', m.group(0)), f"{slug}: alt text"
         assert (site_dir / "assets" / "research" / fig).exists(), fig
+
+
+def test_software_page_shows_tool_logos(site_dir):
+    import yaml
+    tools = yaml.safe_load((ROOT / "data" / "software.yml").read_text(encoding="utf-8"))
+    page = html_of("software.html")
+    with_logo = [t for t in tools if t.get("public") and t.get("logo")]
+    assert len(with_logo) >= 10
+    for t in with_logo:
+        assert re.search(rf'<img[^>]+src="[^"]*{re.escape(t["logo"])}"[^>]*alt="{re.escape(t["name"])} logo"', page), t["name"]
+        assert (site_dir / t["logo"]).exists(), t["logo"]
+
+
+def test_research_cards_same_size():
+    """PI 2026-12-17: the four line cards have the same size — each column
+    is a flex column whose cards share its height equally."""
+    scss = (ROOT / "styles.scss").read_text(encoding="utf-8")
+    m = re.search(r"\.research-group\s*\{[^}]*display:\s*flex;[^}]*flex-direction:\s*column", scss)
+    assert m, "research-group must be a flex column"
+    assert re.search(r"\.research-group \.card\s*\{[^}]*flex:\s*1 1 0", scss)

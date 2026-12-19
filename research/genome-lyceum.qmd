@@ -2,6 +2,9 @@
 title: "Genome lyceum: where genomes are shared, studied and taught"
 aliases:
   - crops-and-trees.html
+# Tool logos below would otherwise become the share card.
+image: /assets/social/card-default.png
+image-alt: "Share card: How do genomes change, and how do we read them? Bombarely Lab, plant genome evolution and AI-based annotation, IBMCP (CSIC-UPV)."
 listing:
   - id: line-evidence
     contents: ../generated/line_genome-lyceum.yml
