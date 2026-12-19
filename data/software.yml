@@ -28,6 +28,7 @@
   public: true
   doi: 10.5281/zenodo.22255001
 - name: GenoToolBoxPlus
+  logo: assets/tools/genotoolboxplus.svg
   authors: [Aureliano Bombarely]
   description: Lightweight, dependency-free command-line utilities for FASTA, GFF and genome data downloads.
   repo: https://github.com/aubombarely/GenoToolBoxPlus
