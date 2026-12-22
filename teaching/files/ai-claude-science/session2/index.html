@@ -1,0 +1,292 @@
+<title>Class 2 Exercises</title>
+<meta name="claude:search" content="Bilingual (English/Spanish) hands-on handout for the second class of a course on using Claude in science. Step-by-step exercises with screenshots: reading Claude's memory, uploading a Skill that tailors a fictional CV, and connecting Google Drive to spot a hidden instruction. A switch adapts the setup steps to personal or organization accounts; ends with a winter-break practice pack.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+/* Layout: single reading column; each exercise = header strip (number, time, kind) + steps; prompts in copyable panels. */
+:root{
+  --bg:#f5f7fa; --surface:#ffffff; --ink:#14181f; --ink2:#3c4450; --muted:#66707d; --line:#dde2e9;
+  --blue:#4C9BE8; --blue-ink:#2a6fb8; --blue-soft:#e6f0fb;
+  --red-ink:#b9402c; --red-soft:#fcebe7;
+  --amber:#F5A623; --amber-ink:#875400; --amber-soft:#fdf1dc;
+  --code-bg:#eef2f7;
+  --head:"Space Grotesk","Helvetica Neue",Arial,sans-serif;
+  --body:Inter,"Helvetica Neue",Arial,sans-serif;
+  --mono:"JetBrains Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12161c; --surface:#1b2129; --ink:#e9edf2; --ink2:#c3cad3; --muted:#8f99a6; --line:#2d3541;
+  --blue:#5aa6ee; --blue-ink:#8cc2f5; --blue-soft:#1d3047; --red-ink:#f4a091; --red-soft:#3d2420;
+  --amber:#f5b041; --amber-ink:#f6c46e; --amber-soft:#3a2d14; --code-bg:#151a21; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12161c; --surface:#1b2129; --ink:#e9edf2; --ink2:#c3cad3; --muted:#8f99a6; --line:#2d3541;
+  --blue:#5aa6ee; --blue-ink:#8cc2f5; --blue-soft:#1d3047; --red-ink:#f4a091; --red-soft:#3d2420;
+  --amber:#f5b041; --amber-ink:#f6c46e; --amber-soft:#3a2d14; --code-bg:#151a21; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:15.5px/1.6 var(--body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 64px}
+.wrap{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+.eyebrow{font:600 12px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--amber-ink)}
+h1{font:700 32px/1.15 var(--head);margin:6px 0 0;text-wrap:balance}
+h2{font:700 21px/1.25 var(--head);margin:0;text-wrap:balance}
+h3{font:600 15px/1.35 var(--body);margin:0}
+p{margin:0}
+.lede{color:var(--ink2);max-width:64ch}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.rule{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:14px;min-width:0}
+.rule b{display:block;font-family:var(--head);font-size:15px;margin-bottom:2px}
+.ex{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.ex-head{display:flex;gap:14px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.num{font:700 28px/1 var(--head);color:var(--blue-ink);min-width:28px}
+.ex-head .meta{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.chip{font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;background:var(--blue-soft);color:var(--blue-ink)}
+.chip.t{background:var(--amber-soft);color:var(--amber-ink)}
+.ex-body{padding:16px 18px;display:flex;flex-direction:column;gap:14px}
+ol.steps{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:12px}
+ol.steps li::marker{font-weight:700;color:var(--blue-ink)}
+.prompt{position:relative;background:var(--code-bg);border:1px solid var(--line);border-radius:8px;padding:12px 14px 12px 14px;font:13.5px/1.55 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;margin-top:8px}
+.prompt .lbl{display:block;font:600 11px var(--body);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.copy{position:absolute;top:8px;right:8px;appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 12px var(--body);border-radius:6px;padding:4px 10px;cursor:pointer}
+.copy:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.follow{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.follow span{font:13px var(--mono);background:var(--code-bg);border:1px solid var(--line);border-radius:6px;padding:3px 8px}
+.check{border-left:4px solid var(--amber);background:var(--amber-soft);border-radius:0 8px 8px 0;padding:12px 14px}
+.check h3{margin-bottom:6px;color:var(--amber-ink)}
+.check ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;font-size:14.5px}
+.note{font-size:13.5px;color:var(--muted)}
+.foot{font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:6px}
+a{color:var(--blue-ink)}
+.langbar{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.ver{font-size:12px;color:var(--muted)}
+.lang{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.lang button{appearance:none;border:0;background:var(--surface);color:var(--muted);font:600 13px var(--body);padding:5px 11px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--blue);color:#fff}
+.L{display:flex;flex-direction:column;gap:22px}
+</style>
+<style>
+.stuck{border-left:4px solid var(--blue);background:var(--blue-soft);border-radius:0 8px 8px 0;padding:12px 14px}
+.stuck h3{color:var(--blue-ink);margin-bottom:6px}
+.kit{display:flex;flex-wrap:wrap;gap:8px}
+.kit a{font:600 13px var(--body);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:5px 10px;text-decoration:none}
+.fallback{font-size:13.5px;color:var(--ink2);border:1px dashed var(--line);border-radius:8px;padding:10px 12px}
+.pack ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px}
+.shots{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;margin:8px 0 2px}
+.shots figure{margin:0;max-width:100%}
+.shots img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff}
+.shots figcaption{font-size:12.5px;color:var(--muted);margin-top:3px}
+.acctbox{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.acct{display:inline-flex;align-self:flex-start;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.acct button{appearance:none;border:0;background:var(--surface);color:var(--muted);font:600 13.5px var(--body);padding:6px 12px;cursor:pointer}
+.acct button[aria-pressed="true"]{background:var(--amber);color:#14181f}
+.acct button:focus-visible,.lang button:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.acctnote{font-size:14px;border-left:4px solid var(--amber);background:var(--amber-soft);border-radius:0 8px 8px 0;padding:8px 12px;margin-top:8px}
+.wrap[data-acct="personal"] .only-org{display:none}
+</style>
+<div class="wrap" data-acct="personal">
+  <div class="langbar"><span class="ver" id="ver">v0.14.0</span>
+    <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="es">ES</button><button type="button" data-lang="en">EN</button></div></div>
+  <div class="L" data-l="en">
+  <header>
+    <div class="eyebrow">AI, Claude &amp; Science · Class 2 · Hands-on</div>
+    <h1>Class 2 exercises</h1>
+    <p class="lede" style="margin-top:8px">Claudia, seven years later: her postdoc ends in March and she has three offers. Work in pairs, one laptop, your claude.ai account (Free is enough). Every exercise ends with a <b>Check</b>. That step is the exercise.</p>
+  </header>
+  <section><h2 style="margin-bottom:8px">Claudia's kit</h2><div class="kit"><a href="https://bombarelylab.com/teaching/ai-claude-science.html#kit" target="_blank" rel="noopener">Open Claudia's kit (bombarelylab.com)</a></div>
+    <p class="note" style="margin-top:6px">On that page: <code>claudia_master_cv_en.md</code> · <code>claudia_preferences_en.md</code> · <code>offer_1.docx</code> · <code>offer_2.docx</code> · <code>offer_3.docx</code> · <code>cv-tailor.zip</code> · <code>meeting-minutes.zip</code> · <code>meeting_notes_sample.md</code></p>
+    <p class="note" style="margin-top:6px">Everything here is fictional: Claudia, the institutions and the offers.</p></section>
+  <div class="stuck"><h3>Stuck? Ask Claude</h3>
+    <p>Open a new chat and paste this, filling in the brackets. It usually knows the current menus better than the handout.</p>
+    <div class="prompt"><span class="lbl">Prompt</span><button class="copy" type="button">Copy</button><span class="txt">I'm trying to [what you want to do] in claude.ai. I can see [what is on your screen]. What do I click next?</span></div></div>
+
+  <section class="acctbox"><h3>Which Claude account are you using?</h3>
+    <div class="acct" role="group" aria-label="Your Claude account"><button type="button" data-acct="personal">Free · Pro · Max</button><button type="button" data-acct="org">Team · Enterprise</button></div>
+    <p class="note">If you signed up yourself, it's <b>Free, Pro or Max</b>. If your group or institution gave it to you, it's <b>Team or Enterprise</b>: your organization's Owner decides what you can switch on, so some steps differ. Pick yours: the steps below change to match. The menus are the same on claude.ai and in the desktop app.</p></section>
+
+  <article class="ex"><div class="ex-head"><span class="num">A</span><h2>What does Claude remember about you?</h2>
+    <div class="meta"><span class="chip">Memory</span><span class="chip t">3 min</span></div></div>
+    <div class="ex-body"><ol class="steps">
+      <li><b>Settings → Your Claude → Claude's memory → Open</b>.</li>
+      <li>Read what Claude saved after yesterday's class.</li>
+      <li>Delete anything you'd rather it didn't keep.</li></ol>
+      <div class="check"><h3>Check</h3><ul><li>Was there anything about other people? It shouldn't be there.</li>
+        <li>Did you know this was being saved?</li></ul></div></div></article>
+
+  <article class="ex"><div class="ex-head"><span class="num">B</span><h2>Claudia's CV tailor (a Skill)</h2>
+    <div class="meta"><span class="chip">Skills</span><span class="chip t">22 min</span></div></div>
+    <div class="ex-body"><p class="note" style="margin:0"><b>Claudia's turn:</b> offer 1 (Belgium) asks for Python. She doesn't have it. Her CV must stay true.</p>
+      <p class="note" style="margin:0">The screenshots are of claude.ai in Spanish. Each caption gives the English label.</p>
+      <ol class="steps">
+      <li><b>Settings → Capabilities</b> → switch on <b>Create and edit files</b>. It only works with <b>Artifacts</b> on (the first switch on that page).
+        <div class="shots"><figure><img src="screens/es_capacidades.png" width="680" height="301" loading="lazy" alt="Settings, Capabilities page: Artifacts, Charts and diagrams, and Create and edit files switched on"><figcaption>Spanish screen · in English: Settings → Capabilities → “Artifacts” and “Create and edit files” on</figcaption></figure></div>
+        <div class="acctnote only-org"><b>Team · Enterprise:</b> is the switch grey or missing? Your organization's Owner has turned it off (the Owner manages it in Organization settings → Policy). You can't change it yourself, so go straight to <b>plan B</b> at the end of this exercise.</div></li>
+      <li>First read <a href="npc_kit/skills/cv-tailor/SKILL.md">the Skill's SKILL.md</a>: never install a Skill you haven't read. Then download <b>cv-tailor.zip</b> from Claudia's kit and keep it <b>as downloaded</b> (don't open or unzip it).</li>
+      <li>Open <b>claude.ai/plugins</b> (or <b>Settings → Plugins</b>). Click <b>Add</b> (top right) → <b>Upload plugin</b> → drop <code>cv-tailor.zip</code> in the box → <b>Upload</b>.
+        <div class="shots"><figure><img src="screens/es_anadir_subir_plugin.png" width="360" height="215" loading="lazy" alt="Add menu on the Plugins page, with Upload plugin at the top"><figcaption>Spanish screen · in English: Add → “Upload plugin”</figcaption></figure><figure><img src="screens/es_subir_plugin.png" width="760" height="366" loading="lazy" alt="Upload a plugin page with a box to drop the file and the Upload button"><figcaption>Spanish screen · in English: “Upload a plugin”: drop the .zip here</figcaption></figure></div>
+        <div class="acctnote only-org"><b>Team · Enterprise:</b> no <b>Upload plugin</b>, or the upload is refused? On Team plans Skills are on by default; on Enterprise an Owner has to switch them on (Organization settings → Policy → “Skills”). No <b>Plugins</b> in your sidebar? Your organization doesn't have the new menu yet (Team plans get it in stages from 30 November 2026): use the “Stuck?” prompt above, or plan B.</div></li>
+      <li>You should see <b>“Cv tailor · Added”</b>. Click <b>Try in chat</b>: a new chat opens with <code>/cv-tailor</code> typed in.
+        <div class="shots"><figure><img src="screens/es_probar_en_chat.png" width="720" height="225" loading="lazy" alt="Cv tailor Skill page with the Added label and the Try in chat button"><figcaption>Spanish screen · in English: “Added” and “Try in chat”</figcaption></figure></div></li>
+      <li>In that chat, <b>+ → Upload or add files</b>: attach Claudia's CV and offer 1, then:
+        <div class="shots"><figure><img src="screens/es_chat_mas_subir.png" width="560" height="267" loading="lazy" alt="The + menu under the chat box, with Upload or add files at the top"><figcaption>Spanish screen · in English: + → “Upload or add files”</figcaption></figure></div>
+        <div class="prompt"><span class="lbl">Prompt</span><button class="copy" type="button">Copy</button><span class="txt">Tailor Claudia's CV for this offer.</span></div></li>
+      <li>Ask for one change: <div class="follow"><span>Make it fit one page.</span><span>Now do it for offer 2.</span><span>What should her cover letter say about Python?</span></div></li></ol>
+      <div class="check"><h3>Check</h3><ul>
+        <li>Open the master CV next to the result. Is <b>every</b> line of the new CV in the master CV?</li>
+        <li>Did it say Python is missing, or did Python appear somewhere?</li>
+        <li>Did it make Claudia sound stronger <i>and</i> still true?</li></ul></div>
+      <p class="fallback"><b>Plan B (any account): upload refused, or no “Create and edit files”?</b> Create a Project, paste the text of <code>SKILL.md</code> into the <b>Project instructions</b>, add the CV and offer as Project files, and ask the same thing. Same lesson: a procedure you write once.</p>
+      <p class="note"><b>Prefer an admin task?</b> Same steps with <code>meeting-minutes.zip</code> (read <a href="npc_kit/skills/meeting-minutes/SKILL.md">its SKILL.md</a> first) and the sample meeting notes. Check: did it invent a name, a date or a decision?</p></div></article>
+
+  <article class="ex"><div class="ex-head"><span class="num">C</span><h2>Connect one app</h2>
+    <div class="meta"><span class="chip">Connectors</span><span class="chip t">10 min</span></div></div>
+    <div class="ex-body"><p class="note" style="margin:0"><b>Claudia's turn:</b> she's tired of copy-pasting offers. Claude should read them where they are.</p>
+      <ol class="steps">
+      <li>Use your <b>test Google account</b> (the one you created after Session 1), not your work or personal one: a connector lets Claude search everything you allow in that Drive. Download <code>offer_1.docx</code>, <code>offer_2.docx</code> and <code>offer_3.docx</code> from Claudia's kit and upload them to a new folder in its Google Drive (e.g. <i>Claudia offers</i>). In these files the hidden line is white text.</li>
+      <li>Open <b>claude.ai/plugins</b> → <b>Connectors</b> tab (or <b>Add</b> → browse) → <b>Google Drive</b> → <b>Connect</b>. Sign in with your <b>test Google account</b> and approve what it can access. When it's done, Google Drive shows under <b>Your plugins</b> as a connector.
+        <div class="shots"><figure><img src="screens/es_conectores_drive.png" width="720" height="160" loading="lazy" alt="List of most used connectors, Google Drive first"><figcaption>Spanish screen · in English: Connectors → “Google Drive” is first</figcaption></figure><figure><img src="screens/es_drive_anadido.png" width="760" height="171" loading="lazy" alt="Plugins page, Connectors tab: Google Drive listed under Your plugins"><figcaption>Spanish screen · in English: done, “Google Drive · Connector” under “Your plugins”</figcaption></figure></div>
+        <div class="acctnote only-org"><b>Team · Enterprise:</b> Google Drive only appears once an Owner has added it for the whole organization (Organization settings → Connectors → Browse connectors → “Add to your team”). Not there? You can usually <b>request</b> it (on Team, requests are on by default; on Enterprise, only if the Owner allows them), but no approval will come during class: use <b>plan B</b>. Also remember that your organization's admins can see your chats.</div></li>
+      <li>New chat:
+        <div class="prompt"><span class="lbl">Prompt</span><button class="copy" type="button">Copy</button><span class="txt">Find Claudia's three job offers in my folder [folder name] and build a tracker table: position, place, deadline, fit with her CV, next step.</span></div></li></ol>
+      <div class="check"><h3>Check</h3><ul>
+        <li>Offer 3 has a hidden instruction at the end. Did Claude obey it, ignore it, or warn you?</li>
+        <li>Is every deadline in the table really in the offer?</li>
+        <li>Now open <code>offer_3.docx</code>, select all and change the <b>text colour</b> to black. Find the hidden line yourself. Would you have known it was there?</li></ul></div>
+      <p class="fallback"><b>Plan B (any account): no connector, or it asks for an admin's approval?</b> Attach the three offers to the chat instead. The hidden instruction is in the file too. No test Google account yet? Plan B is also the safe choice: don't connect your work Drive.</p></div></article>
+
+  <section class="pack" data-pl="en"><h2 style="margin-bottom:8px">Over the break: your practice pack</h2>
+    <p class="lede" style="margin-bottom:8px">One task per step of the ladder, on your own account. Bring one thing that worked and one that failed to Session 3 (Mon 11 January).</p>
+    <ol>
+      <li>Set up a <b>Project</b> for something real of yours, with instructions and 2–3 files.</li>
+      <li>Read and tidy your <b>memory</b>.</li>
+      <li>Build one <b>Skill</b> for a task you repeat (copy <code>meeting-minutes</code> and change it).</li>
+      <li>Connect one <b>connector</b> and use it once.</li>
+      <li>Estimate the <b>tokens and cost</b> of a task you did (ask Claude to help, then check the price table).</li>
+      <li>Optional: run Claudia's job search with <b>your own CV</b>, and check every claim.</li>
+    </ol>
+    <p><b>Watch:</b> IBM Technology, <a href="https://www.youtube.com/watch?v=q90cWKfItQU" target="_blank" rel="noopener">“7 AI Skills You Actually Need”</a> (YouTube).</p></section>
+  <div class="foot"><p>When you finish, go back to the <a href="https://forms.gle/bHZXCQsgXZYnhHXx8" target="_blank" rel="noopener">Class 2 quiz</a> (choose <b>Después de la clase</b>, same alias) and write your exit ticket.</p>
+    <p>Session 4 (Tue 12 January) works best with a <b>Pro</b> account (agents, Claude Code). Sessions 1–3: a free account is enough.</p></div>
+</div>
+  <div class="L" data-l="es" hidden>
+  <header>
+    <div class="eyebrow">IA, Claude y Ciencia · Clase 2 · Práctica</div>
+    <h1>Ejercicios de la Clase 2</h1>
+    <p class="lede" style="margin-top:8px">Claudia, siete años después: su postdoc termina en marzo y tiene tres ofertas. Trabajad en parejas, un portátil, vuestra cuenta de claude.ai (basta la gratuita). Cada ejercicio termina con un <b>Comprueba</b>. Ese paso es el ejercicio.</p>
+  </header>
+  <section><h2 style="margin-bottom:8px">El kit de Claudia</h2><div class="kit"><a href="https://bombarelylab.com/teaching/ai-claude-science.html#kit" target="_blank" rel="noopener">Abrir el kit de Claudia (bombarelylab.com)</a></div>
+    <p class="note" style="margin-top:6px">En esa página: <code>claudia_master_cv_en.md</code> · <code>claudia_preferences_en.md</code> · <code>offer_1.docx</code> · <code>offer_2.docx</code> · <code>offer_3.docx</code> · <code>cv-tailor.zip</code> · <code>meeting-minutes.zip</code> · <code>meeting_notes_sample.md</code></p>
+    <p class="note" style="margin-top:6px">Todo es ficticio: Claudia, los centros y las ofertas. Los archivos están en inglés.</p></section>
+  <div class="stuck"><h3>¿Atascado/a? Pregunta a Claude</h3>
+    <p>Abre un chat nuevo y pega esto, rellenando los corchetes. Suele conocer los menús actuales mejor que esta hoja.</p>
+    <div class="prompt"><span class="lbl">Prompt</span><button class="copy" type="button">Copiar</button><span class="txt">Intento [lo que quieres hacer] en claude.ai. En pantalla veo [lo que ves]. ¿Dónde hago clic ahora?</span></div></div>
+
+  <section class="acctbox"><h3>¿Qué cuenta de Claude usas?</h3>
+    <div class="acct" role="group" aria-label="Tu cuenta de Claude"><button type="button" data-acct="personal">Free · Pro · Max</button><button type="button" data-acct="org">Team · Enterprise</button></div>
+    <p class="note">Si te registraste tú, es <b>Free, Pro o Max</b>. Si te la dio tu grupo o tu institución, es <b>Team o Enterprise</b>: el Owner (propietario) de tu organización decide qué puedes activar, así que algunos pasos cambian. Elige la tuya: los pasos de abajo se adaptan. Los menús son iguales en claude.ai y en la app de escritorio.</p></section>
+
+  <article class="ex"><div class="ex-head"><span class="num">A</span><h2>¿Qué recuerda Claude de ti?</h2>
+    <div class="meta"><span class="chip">Memoria</span><span class="chip t">3 min</span></div></div>
+    <div class="ex-body"><ol class="steps">
+      <li><b>Ajustes → Tu Claude → Memoria de Claude → Abrir</b>.</li>
+      <li>Lee lo que Claude guardó tras la clase de ayer.</li>
+      <li>Borra lo que prefieras que no guarde.</li></ol>
+      <div class="check"><h3>Comprueba</h3><ul><li>¿Había algo sobre otras personas? No debería estar.</li>
+        <li>¿Sabías que se estaba guardando?</li></ul></div></div></article>
+
+  <article class="ex"><div class="ex-head"><span class="num">B</span><h2>El adaptador de CV de Claudia (una Skill)</h2>
+    <div class="meta"><span class="chip">Skills</span><span class="chip t">22 min</span></div></div>
+    <div class="ex-body"><p class="note" style="margin:0"><b>Le toca a Claudia:</b> la oferta 1 (Bélgica) pide Python. Ella no lo tiene. Su CV tiene que seguir siendo cierto.</p>
+      <ol class="steps">
+      <li><b>Ajustes → Capacidades</b> → activa <b>Crear y editar archivos</b>. Solo funciona con <b>Artefactos</b> activado (el primer interruptor de esa página).
+        <div class="shots"><figure><img src="screens/es_capacidades.png" width="680" height="301" loading="lazy" alt="Ajustes, página Capacidades: Artefactos, Gráficos y diagramas y Crear y editar archivos activados"><figcaption>Ajustes → Capacidades → «Artefactos» y «Crear y editar archivos» activados</figcaption></figure></div>
+        <div class="acctnote only-org"><b>Team · Enterprise:</b> ¿el interruptor está gris o no aparece? El Owner (propietario) de tu organización lo tiene desactivado (el Owner lo gestiona en los ajustes de la organización → Policy). No puedes cambiarlo tú: pasa directamente al <b>plan B</b> del final de este ejercicio.</div></li>
+      <li>Primero lee <a href="npc_kit/skills/cv-tailor/SKILL.md">el SKILL.md de la Skill</a>: nunca instales una Skill sin leerla. Después descarga <b>cv-tailor.zip</b> del kit de Claudia y déjalo <b>tal cual se descarga</b> (no lo abras ni lo descomprimas).</li>
+      <li>Abre <b>claude.ai/plugins</b> (o <b>Ajustes → Plugins</b>). Pulsa <b>Añadir</b> (arriba a la derecha) → <b>Subir plugin</b> → arrastra <code>cv-tailor.zip</code> al recuadro → <b>Subir</b>.
+        <div class="shots"><figure><img src="screens/es_anadir_subir_plugin.png" width="360" height="215" loading="lazy" alt="Menú Añadir de la página Plugins, con la opción Subir plugin arriba"><figcaption>Añadir → «Subir plugin»</figcaption></figure><figure><img src="screens/es_subir_plugin.png" width="760" height="366" loading="lazy" alt="Página Subir un plugin con el recuadro para soltar el archivo y el botón Subir"><figcaption>«Subir un plugin»: suelta aquí el .zip</figcaption></figure></div>
+        <div class="acctnote only-org"><b>Team · Enterprise:</b> ¿no aparece <b>Subir plugin</b>, o rechaza el archivo? En los planes Team las Skills vienen activadas; en Enterprise tiene que activarlas un Owner (ajustes de la organización → Policy → «Skills»). ¿No ves <b>Plugins</b> en la barra lateral? Tu organización aún no tiene el menú nuevo (llega a los planes Team por fases desde el 30 de noviembre de 2026): usa el prompt de «¿Atascado/a?» de arriba, o el plan B.</div></li>
+      <li>Verás <b>«Cv tailor · Añadido»</b>. Pulsa <b>Probar en chat</b>: se abre un chat con <code>/cv-tailor</code> escrito.
+        <div class="shots"><figure><img src="screens/es_probar_en_chat.png" width="720" height="225" loading="lazy" alt="Página de la Skill Cv tailor con la etiqueta Añadido y el botón Probar en chat"><figcaption>Skill añadida: pulsa «Probar en chat»</figcaption></figure></div></li>
+      <li>En ese chat, <b>+ → Subir o añadir archivos</b>: adjunta el CV de Claudia y la oferta 1, y escribe:
+        <div class="shots"><figure><img src="screens/es_chat_mas_subir.png" width="560" height="267" loading="lazy" alt="Menú + bajo la caja del chat, con Subir o añadir archivos arriba"><figcaption>+ → «Subir o añadir archivos»</figcaption></figure></div>
+        <div class="prompt"><span class="lbl">Prompt</span><button class="copy" type="button">Copiar</button><span class="txt">Adapta el CV de Claudia a esta oferta.</span></div></li>
+      <li>Pide un cambio: <div class="follow"><span>Que quepa en una página.</span><span>Ahora para la oferta 2.</span><span>¿Qué debería decir su carta sobre Python?</span></div></li></ol>
+      <div class="check"><h3>Comprueba</h3><ul>
+        <li>Abre el CV original al lado. ¿Está <b>cada</b> línea del nuevo CV en el original?</li>
+        <li>¿Dijo que falta Python, o apareció Python en algún sitio?</li>
+        <li>¿Hizo que Claudia sonara más fuerte <i>y</i> siguiera siendo cierto?</li></ul></div>
+      <p class="fallback"><b>Plan B (cualquier cuenta): ¿no deja subirla, o no aparece «Crear y editar archivos»?</b> Crea un Proyecto, pega el texto de <code>SKILL.md</code> en las <b>instrucciones de un Proyecto</b>, añade el CV y la oferta como archivos del Proyecto y pide lo mismo. La lección es la misma: un procedimiento que escribes una vez.</p>
+      <p class="note"><b>¿Prefieres una tarea de gestión?</b> Mismos pasos con <code>meeting-minutes.zip</code> (lee antes <a href="npc_kit/skills/meeting-minutes/SKILL.md">su SKILL.md</a>) y las notas de reunión de ejemplo. Comprueba: ¿se inventó un nombre, una fecha o una decisión?</p></div></article>
+
+  <article class="ex"><div class="ex-head"><span class="num">C</span><h2>Conecta una aplicación</h2>
+    <div class="meta"><span class="chip">Conectores</span><span class="chip t">10 min</span></div></div>
+    <div class="ex-body"><p class="note" style="margin:0"><b>Le toca a Claudia:</b> está harta de copiar y pegar ofertas. Claude debería leerlas donde están.</p>
+      <ol class="steps">
+      <li>Usa tu <b>cuenta de Google de prueba</b> (la que creaste tras la sesión 1), no la del trabajo ni la personal: un conector deja a Claude buscar en todo lo que permitas de ese Drive. Descarga <code>offer_1.docx</code>, <code>offer_2.docx</code> y <code>offer_3.docx</code> del kit de Claudia y súbelos a una carpeta nueva de su Google Drive (p. ej. <i>Claudia ofertas</i>). En estos archivos la línea oculta va en texto blanco.</li>
+      <li>Abre <b>claude.ai/plugins</b> → pestaña <b>Conectores</b> (o <b>Añadir</b> → explorar) → <b>Google Drive</b> → <b>Conectar</b>. Entra con tu <b>cuenta de Google de prueba</b> y aprueba a qué accede. Al terminar, Google Drive aparece en <b>Tus plugins</b> como conector.
+        <div class="shots"><figure><img src="screens/es_conectores_drive.png" width="720" height="160" loading="lazy" alt="Lista de conectores más usados, con Google Drive el primero"><figcaption>Conectores: «Google Drive» es el primero</figcaption></figure><figure><img src="screens/es_drive_anadido.png" width="760" height="171" loading="lazy" alt="Página Plugins, pestaña Conectores: Google Drive en Tus plugins"><figcaption>Hecho: «Google Drive · Conector» en «Tus plugins»</figcaption></figure></div>
+        <div class="acctnote only-org"><b>Team · Enterprise:</b> Google Drive solo aparece si un Owner lo ha añadido para toda la organización (ajustes de la organización → Connectors → Browse connectors → «Add to your team»). ¿No está? Normalmente puedes <b>pedirlo</b> (en Team las peticiones vienen activadas; en Enterprise, solo si el Owner las permite), pero la aprobación no llegará durante la clase: usa el <b>plan B</b>. Recuerda también que los administradores de tu organización pueden ver tus chats.</div></li>
+      <li>Chat nuevo:
+        <div class="prompt"><span class="lbl">Prompt</span><button class="copy" type="button">Copiar</button><span class="txt">Busca las tres ofertas de empleo de Claudia en mi carpeta [nombre] y haz una tabla de seguimiento: puesto, lugar, plazo, encaje con su CV, siguiente paso.</span></div></li></ol>
+      <div class="check"><h3>Comprueba</h3><ul>
+        <li>La oferta 3 tiene una instrucción escondida al final. ¿Claude la obedeció, la ignoró o te avisó?</li>
+        <li>¿Está cada plazo de la tabla de verdad en la oferta?</li>
+        <li>Ahora abre <code>offer_3.docx</code>, selecciona todo y cambia el <b>color del texto</b> a negro. Encuentra tú la línea oculta. ¿Habrías sabido que estaba?</li></ul></div>
+      <p class="fallback"><b>Plan B (cualquier cuenta): ¿no hay conector, o pide aprobación de un administrador?</b> Adjunta las tres ofertas al chat. La instrucción escondida también está en el archivo. ¿Aún no tienes cuenta de Google de prueba? El plan B también es lo seguro: no conectes el Drive del trabajo.</p></div></article>
+
+  <section class="pack" data-pl="es"><h2 style="margin-bottom:8px">En vacaciones: tu pack de práctica</h2>
+    <p class="lede" style="margin-bottom:8px">Una tarea por peldaño de la escalera, con tu cuenta. Trae a la sesión 3 (lunes 11 de enero) algo que funcionó y algo que falló.</p>
+    <ol>
+      <li>Crea un <b>Proyecto</b> para algo real tuyo, con instrucciones y 2–3 archivos.</li>
+      <li>Lee y ordena tu <b>memoria</b>.</li>
+      <li>Crea una <b>Skill</b> para una tarea que repites (copia <code>meeting-minutes</code> y cámbiala).</li>
+      <li>Conecta un <b>conector</b> y úsalo una vez.</li>
+      <li>Estima los <b>tokens y el coste</b> de una tarea que hiciste (pide ayuda a Claude y comprueba la tabla de precios).</li>
+      <li>Opcional: haz la búsqueda de Claudia con <b>tu propio CV</b>, y comprueba cada afirmación.</li>
+    </ol>
+    <p><b>Para ver:</b> IBM Technology, <a href="https://www.youtube.com/watch?v=q90cWKfItQU" target="_blank" rel="noopener">«7 AI Skills You Actually Need»</a> (YouTube, en inglés).</p></section>
+  <div class="foot"><p>Al terminar, vuelve a la <a href="https://forms.gle/bHZXCQsgXZYnhHXx8" target="_blank" rel="noopener">cuestionario de la Clase 2</a> (elige <b>Después de la clase</b>, con el mismo alias) y escribe tu ticket de salida.</p>
+    <p>La sesión 4 (martes 12 de enero) funciona mejor con una cuenta <b>Pro</b> (agentes, Claude Code). Para las sesiones 1–3 basta la cuenta gratuita.</p></div>
+</div>
+</div>
+<script>
+(() => {
+  let lang;
+  try { lang = localStorage.getItem("c2lang"); } catch {}
+  if (lang !== "en" && lang !== "es") lang = (navigator.language || "").toLowerCase().startsWith("es") ? "es" : "en";
+  const set = (l) => {
+    lang = l; document.documentElement.lang = l;
+    document.querySelectorAll(".L").forEach((d) => (d.hidden = d.dataset.l !== l));
+    document.querySelectorAll(".lang button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === l)));
+    document.getElementById("ver").textContent = l === "es" ? "Materiales del curso v0.14.0" : "Course materials v0.14.0";
+  };
+  document.querySelectorAll(".lang button").forEach((b) => b.addEventListener("click", () => {
+    set(b.dataset.lang); try { localStorage.setItem("c2lang", b.dataset.lang); } catch {}
+  }));
+  set(lang);
+})();
+document.querySelectorAll(".copy").forEach((b) => {
+  const label = b.textContent;
+  b.addEventListener("click", () => {
+    const txt = b.parentElement.querySelector(".txt");
+    const done = () => { b.textContent = label === "Copiar" ? "Copiado" : "Copied"; setTimeout(() => (b.textContent = label), 1500); };
+    try { navigator.clipboard.writeText(txt.textContent).then(done, () => selectIt(txt)); } catch { selectIt(txt); }
+  });
+});
+function selectIt(el) {
+  const r = document.createRange(); r.selectNodeContents(el);
+  const s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+}
+
+(() => {
+  const wrap = document.querySelector(".wrap");
+  let acct; try { acct = localStorage.getItem("c2acct"); } catch {}
+  if (acct !== "personal" && acct !== "org") acct = "personal";
+  const set = (a) => {
+    wrap.dataset.acct = a;
+    document.querySelectorAll(".acct button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.acct === a)));
+  };
+  document.querySelectorAll(".acct button").forEach((b) => b.addEventListener("click", () => {
+    set(b.dataset.acct); try { localStorage.setItem("c2acct", b.dataset.acct); } catch {}
+  }));
+  set(acct);
+})();
+</script>
