@@ -82,7 +82,7 @@ a{color:var(--blue-ink)}
 .wrap[data-acct="personal"] .only-org{display:none}
 </style>
 <div class="wrap" data-acct="personal">
-  <div class="langbar"><span class="ver" id="ver">v0.14.0</span>
+  <div class="langbar"><span class="ver" id="ver">v0.16.0</span>
     <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="es">ES</button><button type="button" data-lang="en">EN</button></div></div>
   <div class="L" data-l="en">
   <header>
@@ -255,7 +255,7 @@ a{color:var(--blue-ink)}
     lang = l; document.documentElement.lang = l;
     document.querySelectorAll(".L").forEach((d) => (d.hidden = d.dataset.l !== l));
     document.querySelectorAll(".lang button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === l)));
-    document.getElementById("ver").textContent = l === "es" ? "Materiales del curso v0.14.0" : "Course materials v0.14.0";
+    document.getElementById("ver").textContent = l === "es" ? "Materiales del curso v0.16.0" : "Course materials v0.16.0";
   };
   document.querySelectorAll(".lang button").forEach((b) => b.addEventListener("click", () => {
     set(b.dataset.lang); try { localStorage.setItem("c2lang", b.dataset.lang); } catch {}

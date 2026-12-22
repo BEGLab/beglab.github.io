@@ -52,7 +52,7 @@ The whole course follows one fictional scientist, **Claudia Ciència**, through 
 - Where AI fits in your work, and which model to choose.
 - Privacy: where your text goes, how free, paid, institutional and API accounts differ, and which data can go into which account.
 
-*Material:* slides and handout posted after the session.
+*Material:* [<i class="bi bi-journal-text"></i> Exercises handout](files/ai-claude-science/session1/index.html) (EN · ES) · [<i class="bi bi-ui-checks"></i> Quiz, before and after the session](https://forms.gle/o67HTDXaUoFR5pmZ9) (Google Forms, anonymous).
 
 ### Session 2: Advanced use of Claude
 
@@ -63,7 +63,7 @@ The whole course follows one fictional scientist, **Claudia Ciència**, through 
 - The API and tokens: using Claude from your own scripts, and what a task costs.
 - The rule that ties it together: the more you delegate, the more you check.
 
-*Material:* slides and handout posted after the session. Practice files: [Claudia's kit](#kit).
+*Material:* [<i class="bi bi-journal-text"></i> Exercises handout](files/ai-claude-science/session2/index.html) (EN · ES) · [<i class="bi bi-ui-checks"></i> Quiz, before and after the session](https://forms.gle/bHZXCQsgXZYnhHXx8) (Google Forms, anonymous) · Practice files: [Claudia's kit](#kit).
 
 ### Session 3: Claude as an administrative assistant
 
