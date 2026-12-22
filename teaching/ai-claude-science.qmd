@@ -6,7 +6,7 @@ description: "A four-session course at the IBMCP on using Claude well and respon
 A hands-on course for everyone at the [IBMCP](https://www.ibmcp.upv.es) who wants to use AI well, taught by Aureliano Bombarely. It uses Claude, but most of what it teaches (how these models work, how to check them, and which data you can give them) applies to any AI assistant. See all [teaching](index.qmd).
 
 ::: {.callout-note appearance="minimal"}
-Material by Aureliano Bombarely, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): you may reuse and adapt it with attribution. Slides and handouts are in English and Spanish. Slides and handouts for each session are posted here after the session is taught.
+Material by Aureliano Bombarely, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): you may reuse and adapt it with attribution. Slides and handouts are in English and Spanish. Slides and handouts for each session are posted here after the session is taught (Sessions 1 and 2: December 2026).
 :::
 
 ## Who it is for
@@ -52,7 +52,7 @@ The whole course follows one fictional scientist, **Claudia Ciència**, through 
 - Where AI fits in your work, and which model to choose.
 - Privacy: where your text goes, how free, paid, institutional and API accounts differ, and which data can go into which account.
 
-*Material:* [<i class="bi bi-journal-text"></i> Exercises handout](files/ai-claude-science/session1/index.html) (EN · ES) · [<i class="bi bi-ui-checks"></i> Quiz, before and after the session](https://forms.gle/o67HTDXaUoFR5pmZ9) (Google Forms, anonymous).
+*Material:* [<i class="bi bi-file-earmark-pdf"></i> Slides, English](files/ai-claude-science/slides/AI_Claude_Science_Class1_EN_v0.16.0.pdf) · [<i class="bi bi-file-earmark-pdf"></i> Diapositivas, español](files/ai-claude-science/slides/AI_Claude_Science_Class1_ES_v0.16.0.pdf) · [<i class="bi bi-journal-text"></i> Exercises handout](files/ai-claude-science/session1/index.html) (EN · ES) · [<i class="bi bi-ui-checks"></i> Quiz, before and after the session](https://forms.gle/o67HTDXaUoFR5pmZ9) (Google Forms, anonymous).
 
 ### Session 2: Advanced use of Claude
 
@@ -63,7 +63,7 @@ The whole course follows one fictional scientist, **Claudia Ciència**, through 
 - The API and tokens: using Claude from your own scripts, and what a task costs.
 - The rule that ties it together: the more you delegate, the more you check.
 
-*Material:* [<i class="bi bi-journal-text"></i> Exercises handout](files/ai-claude-science/session2/index.html) (EN · ES) · [<i class="bi bi-ui-checks"></i> Quiz, before and after the session](https://forms.gle/bHZXCQsgXZYnhHXx8) (Google Forms, anonymous) · Practice files: [Claudia's kit](#kit).
+*Material:* [<i class="bi bi-file-earmark-pdf"></i> Slides, English](files/ai-claude-science/slides/AI_Claude_Science_Class2_EN_v0.16.0.pdf) · [<i class="bi bi-file-earmark-pdf"></i> Diapositivas, español](files/ai-claude-science/slides/AI_Claude_Science_Class2_ES_v0.16.0.pdf) · [<i class="bi bi-journal-text"></i> Exercises handout](files/ai-claude-science/session2/index.html) (EN · ES) · [<i class="bi bi-ui-checks"></i> Quiz, before and after the session](https://forms.gle/bHZXCQsgXZYnhHXx8) (Google Forms, anonymous) · Practice files: [Claudia's kit](#kit).
 
 ### Session 3: Claude as an administrative assistant
 
