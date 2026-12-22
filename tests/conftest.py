@@ -22,9 +22,12 @@ def site_dir() -> Path:
 
 def content_pages(site_dir: Path) -> list[Path]:
     """Rendered pages, without Quarto's alias redirect stubs (old URLs of
-    renamed pages), which carry no navbar, footer or metadata."""
+    renamed pages) and without standalone handouts under teaching/files/;
+    neither carries the site's navbar, footer or metadata."""
+    files = site_dir / "teaching" / "files"   # standalone course handouts, copied as-is
     return [p for p in sorted(site_dir.rglob("*.html"))
-            if "<title>Redirect</title>" not in p.read_text(encoding="utf-8")]
+            if files not in p.parents
+            and "<title>Redirect</title>" not in p.read_text(encoding="utf-8")]
 
 
 def html_of(page: str) -> str:
