@@ -1,0 +1,304 @@
+<title>Class 1 Exercises</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: single reading column; each exercise = header strip (number, time, kind) + steps; prompts in copyable panels. */
+:root{
+  --bg:#f5f7fa; --surface:#ffffff; --ink:#14181f; --ink2:#3c4450; --muted:#66707d; --line:#dde2e9;
+  --blue:#4C9BE8; --blue-ink:#2a6fb8; --blue-soft:#e6f0fb;
+  --red-ink:#b9402c; --red-soft:#fcebe7;
+  --amber:#F5A623; --amber-ink:#875400; --amber-soft:#fdf1dc;
+  --code-bg:#eef2f7;
+  --head:"Space Grotesk","Helvetica Neue",Arial,sans-serif;
+  --body:Inter,"Helvetica Neue",Arial,sans-serif;
+  --mono:"JetBrains Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#12161c; --surface:#1b2129; --ink:#e9edf2; --ink2:#c3cad3; --muted:#8f99a6; --line:#2d3541;
+  --blue:#5aa6ee; --blue-ink:#8cc2f5; --blue-soft:#1d3047; --red-ink:#f4a091; --red-soft:#3d2420;
+  --amber:#f5b041; --amber-ink:#f6c46e; --amber-soft:#3a2d14; --code-bg:#151a21; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12161c; --surface:#1b2129; --ink:#e9edf2; --ink2:#c3cad3; --muted:#8f99a6; --line:#2d3541;
+  --blue:#5aa6ee; --blue-ink:#8cc2f5; --blue-soft:#1d3047; --red-ink:#f4a091; --red-soft:#3d2420;
+  --amber:#f5b041; --amber-ink:#f6c46e; --amber-soft:#3a2d14; --code-bg:#151a21; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:15.5px/1.6 var(--body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 64px}
+.wrap{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+.eyebrow{font:600 12px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--amber-ink)}
+h1{font:700 32px/1.15 var(--head);margin:6px 0 0;text-wrap:balance}
+h2{font:700 21px/1.25 var(--head);margin:0;text-wrap:balance}
+h3{font:600 15px/1.35 var(--body);margin:0}
+p{margin:0}
+.lede{color:var(--ink2);max-width:64ch}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.rule{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:14px;min-width:0}
+.rule b{display:block;font-family:var(--head);font-size:15px;margin-bottom:2px}
+.ex{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.ex-head{display:flex;gap:14px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.num{font:700 28px/1 var(--head);color:var(--blue-ink);min-width:28px}
+.ex-head .meta{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.chip{font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;background:var(--blue-soft);color:var(--blue-ink)}
+.chip.t{background:var(--amber-soft);color:var(--amber-ink)}
+.ex-body{padding:16px 18px;display:flex;flex-direction:column;gap:14px}
+ol.steps{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:12px}
+ol.steps li::marker{font-weight:700;color:var(--blue-ink)}
+.prompt{position:relative;background:var(--code-bg);border:1px solid var(--line);border-radius:8px;padding:12px 14px 12px 14px;font:13.5px/1.55 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;margin-top:8px}
+.prompt .lbl{display:block;font:600 11px var(--body);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.copy{position:absolute;top:8px;right:8px;appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 12px var(--body);border-radius:6px;padding:4px 10px;cursor:pointer}
+.copy:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.follow{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.follow span{font:13px var(--mono);background:var(--code-bg);border:1px solid var(--line);border-radius:6px;padding:3px 8px}
+.check{border-left:4px solid var(--amber);background:var(--amber-soft);border-radius:0 8px 8px 0;padding:12px 14px}
+.check h3{margin-bottom:6px;color:var(--amber-ink)}
+.check ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;font-size:14.5px}
+.note{font-size:13.5px;color:var(--muted)}
+.foot{font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:6px}
+a{color:var(--blue-ink)}
+.langbar{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.ver{font-size:12px;color:var(--muted)}
+.lang{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.lang button{appearance:none;border:0;background:var(--surface);color:var(--muted);font:600 13px var(--body);padding:5px 11px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--blue);color:#fff}
+.L{display:flex;flex-direction:column;gap:22px}
+</style>
+
+<div class="wrap">
+  <div class="langbar"><span class="ver" id="ver">v0.13.1</span>
+    <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="es">ES</button><button type="button" data-lang="en">EN</button></div></div>
+  <div class="L" data-l="en">
+  <header>
+    <div class="eyebrow">AI, Claude &amp; Science · Class 1 · Hands-on</div>
+    <h1>Class 1 exercises</h1>
+    <p class="lede" style="margin-top:8px">Work in pairs, one laptop with Claude open (claude.ai, free account is fine). Copy each prompt, run it, then do the <b>Check</b> step. That step is the exercise.</p>
+  </header>
+
+  <div class="rules">
+    <div class="rule"><b>Draft, not answer</b>Treat every first reply as a draft and ask for at least one revision.</div>
+    <div class="rule"><b>Note what you fixed</b>Write down what Claude got wrong, invented or left out. We share it at the end.</div>
+    <div class="rule"><b>Nothing private</b>Use the examples here, or your own work only if it's already public.</div>
+  </div>
+
+  <!-- 1 -->
+  <article class="ex">
+    <div class="ex-head"><span class="num">1</span><h2>Rough notes to a meeting agenda</h2>
+      <div class="meta"><span class="chip">Admin</span><span class="chip t">7 min</span></div></div>
+    <div class="ex-body">
+      <p class="note" style="margin:0 0 10px"><b>Claudia's turn:</b> her lab meets next week and nobody has written the agenda. She has only these rough notes.</p>
+      <ol class="steps">
+        <li>Paste the notes and ask for a proper agenda.
+          <div class="prompt"><span class="lbl">Prompt</span><button class="copy" type="button">Copy</button><span class="txt">Turn these rough notes into a clear agenda for a 1-hour lab meeting: numbered items, a time for each, and who leads each item where it's obvious. Keep it professional and short.
+
+meeting about lab budget
+need to talk about the equipment we need to buy
+also someone needs to check on the reagent order that didnt arrive
+and talk about who is going to the conference in november
+mabye 1 hour</span></div></li>
+        <li>Ask for one change. Pick any:
+          <div class="follow"><span>Make it shorter.</span><span>Add a final item for any other business.</span><span>Write it in Spanish.</span><span>Turn it into an email to the team.</span></div></li>
+      </ol>
+      <div class="check"><h3>Check</h3><ul>
+        <li>Did it invent names, dates, rooms or amounts that were not in your notes?</li>
+        <li>Do the times add up to 60 minutes?</li>
+        <li>What would you still have to fill in before sending it?</li></ul></div>
+    </div>
+  </article>
+
+  <!-- 2 -->
+  <article class="ex">
+    <div class="ex-head"><span class="num">2</span><h2>Summarise an abstract, then check it</h2>
+      <div class="meta"><span class="chip">Science</span><span class="chip t">7 min</span></div></div>
+    <div class="ex-body">
+      <p class="note" style="margin:0 0 10px"><b>Claudia's turn:</b> she needs this abstract for her TFM, but must explain it to someone outside plant science.</p>
+      <ol class="steps">
+        <li>Ask for a plain-language summary.
+          <div class="prompt"><span class="lbl">Prompt</span><button class="copy" type="button">Copy</button><span class="txt">Summarise this abstract in 3 bullet points for someone outside plant science (for example, the institute's administration). No jargon.
+
+Drought stress reduces yield in cultivated tomato (Solanum lycopersicum) primarily through impaired stomatal regulation and accelerated leaf senescence. Here we compared transcriptomic responses in a drought-tolerant landrace and a commercial cultivar under progressive water deficit. RNA-seq of leaf tissue at three timepoints identified 1,842 differentially expressed genes unique to the tolerant landrace, enriched for abscisic acid signaling and antioxidant pathways. Notably, three uncharacterized genes showed landrace-specific upregulation exceeding 8-fold and co-localized with a previously mapped drought-tolerance QTL, making them candidates for marker-assisted breeding. Our results suggest that stress-tolerance mechanisms conserved in landraces but lost during domestication remain an underexploited resource for climate-resilient tomato breeding.</span></div>
+          <p class="note" style="margin-top:6px">A made-up abstract written for this class, not a real paper.</p></li>
+        <li>Then ask for one sentence for a funding report:
+          <div class="follow"><span>Now summarise it in one sentence for the executive summary of a funding report.</span></div></li>
+      </ol>
+      <div class="check"><h3>Check against the original</h3><ul>
+        <li>Is the main finding still there: <b>three candidate genes</b>, <b>landrace vs commercial cultivar</b>, overlap with a <b>known QTL</b>?</li>
+        <li>Did any number change, or did a new one appear?</li>
+        <li>Did the one-sentence version promise more than the abstract does (e.g. “solves drought”)?</li></ul></div>
+    </div>
+  </article>
+
+  <!-- 3 -->
+  <article class="ex">
+    <div class="ex-head"><span class="num">3</span><h2>Are these references real?</h2>
+      <div class="meta"><span class="chip">Science</span><span class="chip t">8 min</span></div></div>
+    <div class="ex-body">
+      <p class="note" style="margin:0 0 10px"><b>Claudia's turn:</b> her supervisor warned her that chatbots invent references. She decides to test it.</p>
+      <ol class="steps">
+        <li>Ask for references on a topic close to your work. Turn web search <b>off</b> for this step if your account has it.
+          <div class="prompt"><span class="lbl">Prompt</span><button class="copy" type="button">Copy</button><span class="txt">Give me 3 key scientific papers on salt tolerance in olive trees, with authors, year, title, journal and DOI.</span></div>
+          <p class="note" style="margin-top:6px">Swap in your own topic if you prefer.</p></li>
+        <li>Look up each DOI: paste it after <b>https://doi.org/</b> in the browser, or search the title in <a href="https://pubmed.ncbi.nlm.nih.gov" target="_blank" rel="noopener">PubMed</a> or <a href="https://search.crossref.org" target="_blank" rel="noopener">Crossref Search</a>.</li>
+        <li>Tell Claude what you found and see how it responds:
+          <div class="follow"><span>The DOI for paper 2 leads to a different article. What happened?</span></div></li>
+      </ol>
+      <div class="check"><h3>For each reference, score it</h3><ul>
+        <li><b>Real and correct</b>: DOI, title, authors and year all match.</li>
+        <li><b>Mixed up</b>: the paper exists but some details are wrong (title, year, journal, a different DOI).</li>
+        <li><b>Invented</b>: no such paper.</li>
+        <li>Would you have noticed without checking?</li></ul></div>
+    </div>
+  </article>
+
+  <!-- bonus -->
+  <article class="ex">
+    <div class="ex-head"><span class="num">+</span><h2>Bonus: a task from your own week</h2>
+      <div class="meta"><span class="chip">Your work</span><span class="chip t">if time</span></div></div>
+    <div class="ex-body">
+      <p class="note" style="margin:0 0 10px"><b>Your turn, like Claudia:</b> pick one small task from your own week.</p>
+      <p>Pick something real but not confidential: an email you need to write, a protocol step to explain to a new student, a form to fill, a concept you want to understand. Write the prompt with the four parts from the slides:</p>
+      <div class="prompt"><span class="lbl">Template</span><button class="copy" type="button">Copy</button><span class="txt">Act as [role].
+I need [task] for [audience].
+Context: [the situation, paste the real text if you have it].
+Format: [length, tone, structure].
+Before you answer, ask me up to 3 questions if anything important is missing.</span></div>
+      <div class="check"><h3>Check</h3><ul>
+        <li>Did its questions help? What did it ask that you hadn't thought to say?</li>
+        <li>Is this something you'll try for real this week? Write it as your exit ticket.</li></ul></div>
+    </div>
+  </article>
+
+  <div class="foot">
+    <p>When you finish, go back to the class check-in page for the <b>After class</b> quiz, your exit ticket and your feedback.</p>
+    <p>Data rule of thumb: public text is fine; unpublished results, sequences and collaborators' data need the right account and settings; personal data and passwords never.</p>
+  </div>
+</div>
+  <div class="L" data-l="es" hidden>
+  <header>
+    <div class="eyebrow">IA, Claude y Ciencia · Clase 1 · Práctica</div>
+    <h1>Ejercicios de la Clase 1</h1>
+    <p class="lede" style="margin-top:8px">Trabajad en parejas, un portátil con Claude abierto (claude.ai; la cuenta gratuita sirve). Copiad cada prompt, ejecutadlo y haced el paso <b>Comprueba</b>. Ese paso es el ejercicio.</p>
+  </header>
+
+  <div class="rules">
+    <div class="rule"><b>Borrador, no respuesta</b>Trata cada primera respuesta como un borrador y pide al menos una revisión.</div>
+    <div class="rule"><b>Apunta lo que corregiste</b>Anota qué hizo mal, se inventó u omitió Claude. Lo comentamos al final.</div>
+    <div class="rule"><b>Nada privado</b>Usa los ejemplos de aquí, o tu propio trabajo solo si ya es público.</div>
+  </div>
+
+  <article class="ex">
+    <div class="ex-head"><span class="num">1</span><h2>De notas sueltas a un orden del día</h2>
+      <div class="meta"><span class="chip">Gestión</span><span class="chip t">7 min</span></div></div>
+    <div class="ex-body">
+      <p class="note" style="margin:0 0 10px"><b>Le toca a Claudia:</b> su laboratorio se reúne la semana que viene y nadie ha preparado el orden del día. Solo tiene estas notas sueltas.</p>
+      <ol class="steps">
+        <li>Pega las notas y pide un orden del día en condiciones.
+          <div class="prompt"><span class="lbl">Prompt</span><button class="copy" type="button">Copiar</button><span class="txt">Convierte estas notas sueltas en un orden del día claro para una reunión de laboratorio de 1 hora: puntos numerados, un tiempo para cada uno y quién lleva cada punto cuando sea obvio. Tono profesional y breve.
+
+reunion sobre el presupuesto del labo
+hay que hablar del equipo que necesitamos comprar
+alguien tiene que mirar el pedido de reactivos que no llego
+y hablar de quien va al congreso de noviembre
+una hora mas o menos</span></div></li>
+        <li>Pide un cambio. Elige uno:
+          <div class="follow"><span>Hazlo más corto.</span><span>Añade un punto final de ruegos y preguntas.</span><span>Escríbelo en inglés.</span><span>Conviértelo en un correo para el equipo.</span></div></li>
+      </ol>
+      <div class="check"><h3>Comprueba</h3><ul>
+        <li>¿Se ha inventado nombres, fechas, salas o importes que no estaban en tus notas?</li>
+        <li>¿Los tiempos suman 60 minutos?</li>
+        <li>¿Qué tendrías que completar todavía antes de enviarlo?</li></ul></div>
+    </div>
+  </article>
+
+  <article class="ex">
+    <div class="ex-head"><span class="num">2</span><h2>Resume un abstract y compruébalo</h2>
+      <div class="meta"><span class="chip">Ciencia</span><span class="chip t">7 min</span></div></div>
+    <div class="ex-body">
+      <p class="note" style="margin:0 0 10px"><b>Le toca a Claudia:</b> necesita este abstract para su TFM, pero tiene que explicárselo a alguien de fuera de la biología vegetal.</p>
+      <ol class="steps">
+        <li>Pide un resumen divulgativo. El abstract está en inglés, como la mayoría de los que leemos.
+          <div class="prompt"><span class="lbl">Prompt</span><button class="copy" type="button">Copiar</button><span class="txt">Resume este abstract en 3 puntos, en español, para alguien de fuera de la biología vegetal (por ejemplo, la administración del instituto). Sin jerga.
+
+Drought stress reduces yield in cultivated tomato (Solanum lycopersicum) primarily through impaired stomatal regulation and accelerated leaf senescence. Here we compared transcriptomic responses in a drought-tolerant landrace and a commercial cultivar under progressive water deficit. RNA-seq of leaf tissue at three timepoints identified 1,842 differentially expressed genes unique to the tolerant landrace, enriched for abscisic acid signaling and antioxidant pathways. Notably, three uncharacterized genes showed landrace-specific upregulation exceeding 8-fold and co-localized with a previously mapped drought-tolerance QTL, making them candidates for marker-assisted breeding. Our results suggest that stress-tolerance mechanisms conserved in landraces but lost during domestication remain an underexploited resource for climate-resilient tomato breeding.</span></div>
+          <p class="note" style="margin-top:6px">Un abstract inventado para esta clase, no un artículo real.</p></li>
+        <li>Después, pide una frase para un informe de financiación:
+          <div class="follow"><span>Ahora resúmelo en una frase para el resumen ejecutivo de un informe de financiación.</span></div></li>
+      </ol>
+      <div class="check"><h3>Comprueba con el original</h3><ul>
+        <li>¿Sigue estando el resultado principal: <b>tres genes candidatos</b>, <b>variedad local frente a variedad comercial</b>, coincidencia con un <b>QTL conocido</b>?</li>
+        <li>¿Ha cambiado alguna cifra, o ha aparecido alguna nueva?</li>
+        <li>¿La versión de una frase promete más de lo que dice el abstract (p. ej. «resuelve la sequía»)?</li></ul></div>
+    </div>
+  </article>
+
+  <article class="ex">
+    <div class="ex-head"><span class="num">3</span><h2>¿Son reales estas referencias?</h2>
+      <div class="meta"><span class="chip">Ciencia</span><span class="chip t">8 min</span></div></div>
+    <div class="ex-body">
+      <p class="note" style="margin:0 0 10px"><b>Le toca a Claudia:</b> su directora le avisó de que los chatbots se inventan referencias. Decide comprobarlo.</p>
+      <ol class="steps">
+        <li>Pide referencias sobre un tema cercano a tu trabajo. Si tu cuenta tiene búsqueda web, <b>desactívala</b> para este paso.
+          <div class="prompt"><span class="lbl">Prompt</span><button class="copy" type="button">Copiar</button><span class="txt">Dame 3 artículos científicos clave sobre tolerancia a la salinidad en olivo, con autores, año, título, revista y DOI.</span></div>
+          <p class="note" style="margin-top:6px">Cambia el tema por el tuyo si prefieres.</p></li>
+        <li>Busca cada DOI: pégalo después de <b>https://doi.org/</b> en el navegador, o busca el título en <a href="https://pubmed.ncbi.nlm.nih.gov" target="_blank" rel="noopener">PubMed</a> o <a href="https://search.crossref.org" target="_blank" rel="noopener">Crossref Search</a>.</li>
+        <li>Cuéntale a Claude lo que has encontrado y mira cómo responde:
+          <div class="follow"><span>El DOI del artículo 2 lleva a otro artículo distinto. ¿Qué ha pasado?</span></div></li>
+      </ol>
+      <div class="check"><h3>Puntúa cada referencia</h3><ul>
+        <li><b>Real y correcta</b>: DOI, título, autores y año coinciden.</li>
+        <li><b>Mezclada</b>: el artículo existe pero algún dato está mal (título, año, revista, otro DOI).</li>
+        <li><b>Inventada</b>: no existe tal artículo.</li>
+        <li>¿Te habrías dado cuenta sin comprobarlo?</li></ul></div>
+    </div>
+  </article>
+
+  <article class="ex">
+    <div class="ex-head"><span class="num">+</span><h2>Extra: una tarea de tu semana</h2>
+      <div class="meta"><span class="chip">Tu trabajo</span><span class="chip t">si da tiempo</span></div></div>
+    <div class="ex-body">
+      <p class="note" style="margin:0 0 10px"><b>Tu turno, como Claudia:</b> elige una tarea pequeña de tu semana.</p>
+      <p>Elige algo real pero no confidencial: un correo que tienes que escribir, un paso de un protocolo que explicar a un estudiante nuevo, un formulario que rellenar, un concepto que quieres entender. Escribe el prompt con las cuatro partes de las diapositivas:</p>
+      <div class="prompt"><span class="lbl">Plantilla</span><button class="copy" type="button">Copiar</button><span class="txt">Actúa como [rol].
+Necesito [tarea] para [público].
+Contexto: [la situación; pega el texto real si lo tienes].
+Formato: [extensión, tono, estructura].
+Antes de responder, hazme hasta 3 preguntas si falta algo importante.</span></div>
+      <div class="check"><h3>Comprueba</h3><ul>
+        <li>¿Te ayudaron sus preguntas? ¿Qué te preguntó que no se te había ocurrido decir?</li>
+        <li>¿Lo vas a probar de verdad esta semana? Escríbelo como tu ticket de salida.</li></ul></div>
+    </div>
+  </article>
+
+  <div class="foot">
+    <p>Al terminar, vuelve a la página de seguimiento de la clase para el cuestionario <b>Después de la clase</b>, tu ticket de salida y tu opinión.</p>
+    <p>Regla práctica sobre datos: el texto público, sí; los resultados no publicados, las secuencias y los datos de colaboradores necesitan la cuenta y los ajustes adecuados; los datos personales y las contraseñas, nunca.</p>
+  </div>
+</div>
+</div>
+
+<script>
+(() => {
+  let lang;
+  try { lang = localStorage.getItem("c1lang"); } catch {}
+  if (lang !== "en" && lang !== "es") lang = (navigator.language || "").toLowerCase().startsWith("es") ? "es" : "en";
+  const set = (l) => {
+    lang = l; document.documentElement.lang = l;
+    document.querySelectorAll(".L").forEach((d) => (d.hidden = d.dataset.l !== l));
+    document.querySelectorAll(".lang button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === l)));
+    document.getElementById("ver").textContent = l === "es" ? "Materiales del curso v0.13.1" : "Course materials v0.13.1";
+  };
+  document.querySelectorAll(".lang button").forEach((b) => b.addEventListener("click", () => {
+    set(b.dataset.lang); try { localStorage.setItem("c1lang", b.dataset.lang); } catch {}
+  }));
+  set(lang);
+})();
+document.querySelectorAll(".copy").forEach((b) => {
+  const label = b.textContent;
+  b.addEventListener("click", () => {
+    const txt = b.parentElement.querySelector(".txt");
+    const done = () => { b.textContent = label === "Copiar" ? "Copiado" : "Copied"; setTimeout(() => (b.textContent = label), 1500); };
+    try { navigator.clipboard.writeText(txt.textContent).then(done, () => selectIt(txt)); } catch { selectIt(txt); }
+  });
+});
+function selectIt(el) {
+  const r = document.createRange(); r.selectNodeContents(el);
+  const s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+}
+</script>
